@@ -71,43 +71,44 @@ mobileHeader.addEventListener('change', () => {
   }
 });
 
-// Markørerne bliver i dokumentets normale flow, også når kortene overlapper.
-const markers = [...document.querySelectorAll('[data-project-marker]')];
-const indicators = [...document.querySelectorAll('.project-pagination a')];
+// Markørerne optager hver sin række, mens alle projektpaneler deler den sticky flade.
+const showcase = document.querySelector('.project-showcase');
+const markers = [...showcase.querySelectorAll('[data-project-marker]')];
+const panels = markers.map(marker => marker.nextElementSibling);
+const indicators = [...showcase.querySelectorAll('.project-pagination a')];
+showcase.style.setProperty('--project-count', markers.length);
+markers.forEach((marker, index) => {
+  marker.style.gridRowStart = index + 1;
+});
 
-function updateIndicators() {
+function updateProject() {
   let current = 0;
   markers.forEach((marker, index) => {
-    if (marker.getBoundingClientRect().top <= window.innerHeight / 2) current = index;
+    if (marker.getBoundingClientRect().top <= document.documentElement.clientHeight / 2) current = index;
   });
   indicators.forEach((link, index) => {
+    panels[index].toggleAttribute('data-current', index === current);
     if (index === current) link.setAttribute('aria-current', 'step');
     else link.removeAttribute('aria-current');
   });
 }
 
 // Ved stor tekst eller zoom skal også den nederste del af kortet kunne nås.
-const panelSizes = new ResizeObserver(entries => {
-  for (const { target } of entries) {
-    target.toggleAttribute('data-expanded', target.offsetHeight > window.innerHeight + 1);
-  }
-});
-
-markers.forEach(marker => {
-  const panel = marker.nextElementSibling;
-  panelSizes.observe(panel);
-  panel.addEventListener('focusin', () => {
-    const top = marker.getBoundingClientRect().top;
-    if (getComputedStyle(panel).position === 'sticky' && Math.abs(top) > 2) {
-      marker.scrollIntoView({ block: 'start' });
-    }
+function updateProjectLayout() {
+  const fits = panels.every(panel => {
+    const viewportHeight = Number.parseFloat(getComputedStyle(panel).minHeight);
+    return panel.offsetHeight <= Math.ceil(viewportHeight);
   });
-});
+  showcase.toggleAttribute('data-pinned', fits);
+  updateProject();
+}
 
-window.addEventListener('scroll', updateIndicators, { passive: true });
-window.addEventListener('resize', updateIndicators);
-window.addEventListener('pageshow', updateIndicators);
-updateIndicators();
+const panelSizes = new ResizeObserver(updateProjectLayout);
+panels.forEach(panel => panelSizes.observe(panel));
+window.addEventListener('scroll', updateProject, { passive: true });
+window.addEventListener('resize', updateProjectLayout);
+window.addEventListener('pageshow', updateProjectLayout);
+updateProjectLayout();
 
 // Formularen simulerer prototypeforløbet lokalt. Ingen beskeder sendes eller gemmes.
 const form = document.querySelector('[data-contact-form]');
