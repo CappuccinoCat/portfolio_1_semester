@@ -76,6 +76,7 @@ const showcase = document.querySelector('.project-showcase');
 const markers = [...showcase.querySelectorAll('[data-project-marker]')];
 const panels = markers.map(marker => marker.nextElementSibling);
 const indicators = [...showcase.querySelectorAll('.project-pagination a')];
+const cta = document.querySelector('.projects__cta');
 showcase.style.setProperty('--project-steps', markers.length - 1);
 markers.forEach((marker, index) => {
   marker.style.gridRowStart = index + 1;
@@ -104,6 +105,11 @@ function updateProjectLayout() {
     return panel.offsetHeight <= Math.ceil(viewportHeight);
   });
   showcase.toggleAttribute('data-pinned', fits);
+  // Træk knappen op over den tomme plads under sidste kort, så afstanden følger CSS'ens padding.
+  const lastPanel = panels[panels.length - 1];
+  const emptySpace = lastPanel.getBoundingClientRect().bottom
+    - lastPanel.querySelector('.project-card').getBoundingClientRect().bottom;
+  cta.style.marginTop = fits ? `-${Math.max(0, emptySpace)}px` : '';
   updateProject();
 }
 
