@@ -64,7 +64,9 @@ portfolio/
 - Implementér udelukkende med HTML, CSS og Vanilla JavaScript. Hold implementeringen fri for frameworks, biblioteker, backend og databaser.
 - Indhent brugerens godkendelse, før du tilføjer funktionalitet, indhold eller projektkrav eller ændrer portfolioets visuelle identitet.
 - Hold uvedkommende filer og IDE-metadata uden for ændringerne. Ændr kun eksisterende funktionalitet, når den aktuelle opgave kræver det.
-- Foretag kun Git-commits, pushes eller deployment efter brugerens instruktion.
+- Afslut altid en større, færdiggjort ændring med en lokal Git-commit, når relevante kontroller er gennemført. Det gælder fx en ny funktion, en hel sektion eller en sammenhængende omarbejdning på tværs af filer.
+- Små rettelser som stavefejl, enkeltstående tekstændringer eller mindre justeringer kræver kun en commit, hvis brugeren beder om det.
+- Push eller deployment kræver fortsat brugerens instruktion.
 
 # 7. Test og kvalitet
 

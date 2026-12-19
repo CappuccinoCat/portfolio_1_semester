@@ -179,12 +179,23 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover { t
 .theme-toggle, .menu-toggle { width: 44px; height: 44px; border: 0; padding: 8px; background: transparent; place-items: center; }
 .theme-toggle { display: grid; margin-left: auto; }
 .theme-toggle img { width: 24px; }
+/* Tema-knap: cirkel-baggrund og ikonet drejer/vokser ved hover og tastaturfokus, så det er tydeligt, at man kan skifte tema. */
+.theme-toggle { border-radius: 50%; cursor: pointer; }
+.theme-toggle:focus-visible { background: #8c9bbb5c; }
+.theme-toggle:focus-visible img { transform: scale(1.2) rotate(-20deg); }
+[data-theme="dark"] .theme-toggle:focus-visible img { transform: scale(1.2) rotate(90deg); }
+@media (hover: hover) {
+  .theme-toggle:hover { background: #8c9bbb5c; }
+  .theme-toggle:hover img { transform: scale(1.2) rotate(-20deg); }
+  [data-theme="dark"] .theme-toggle:hover img { transform: scale(1.2) rotate(90deg); }
+}
+.theme-toggle:active { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle, .theme-toggle img { transition: background-color 150ms ease-out, transform 300ms ease-out; }
+}
 .info-box { display: grid; align-content: start; gap: 16px; border: 1px solid var(--border); padding: 20px; min-height: 230px; }
 .icon-card { display: flex; align-items: center; gap: 10px; padding: 5px 10px; border: 1px solid var(--border); min-width: 0; }
 .icon-card img { width: 35px; height: 35px; object-fit: contain; }
-@media (hover: hover) {
-  .info-box:hover, .icon-card:hover { border-color: var(--strong-border); }
-}
 .site-footer { --link-line: var(--primary); background: var(--footer); color: var(--footer-text); } /* Primær mod footeren: 3,6:1 (lys) og 10,6:1 (mørk). */
 .site-footer__inner { min-height: 156px; display: flex; align-items: center; font-weight: 700; }
 .site-footer__email { margin-left: auto; }
