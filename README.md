@@ -1,6 +1,6 @@
 # Charlotte Carstens’ portfolio
 
-Åbn `index.html` i PhpStorms browser-preview. Forsiden og casesiderne `mokkabar.html` og `naturklar.html` består af statisk HTML med fælles designværdier i `css/style.css` og fælles interaktioner i `js/script.js`. Casesider indlæser desuden `css/case.css`, som indeholder casekomponenterne og hver cases billedkompositioner. Portrætter, illustrationer, projektbilleder og ikoner ligger i `images/`. Skrifttyperne og deres licenser ligger i `assets/fonts/`.
+Åbn `index.html` i PhpStorms browser-preview. Forsiden og casesiderne `mokkabar.html`, `naturklar.html` og `horrorhouse.html` består af statisk HTML med fælles designværdier i `css/style.css` og fælles interaktioner i `js/script.js`. Casesider indlæser desuden `css/case.css`, som indeholder casekomponenterne og hver cases billedkompositioner. Portrætter, illustrationer, projektbilleder og ikoner ligger i `images/`. Skrifttyperne og deres licenser ligger i `assets/fonts/`.
 
 ## Komponenter
 
@@ -26,13 +26,13 @@ Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
 | Klasse | Anvendelse |
 | --- | --- |
 | `.text-link--back` | “Alle projekter” med venstrepil. Linker eksplicit til `index.html#projekter`. |
-| `.case-hero` | Casens intro: tilbagelink, H1, intro, handlinger (genbruger `.hero__actions`) og billede. På mobil står billedet før teksten. |
-| `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant. |
+| `.case-hero` | Casens intro: tilbagelink, H1, intro, handlinger (genbruger `.hero__actions`) og billede. På mobil står billedet før teksten. `.case-hero__role` er et valgfrit afsnit efter introen om egen rolle (HorrorHouse). |
+| `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant. `--back-bottom` beskærer det bagerste billede fra bunden (HorrorHouse). |
 | `.case-meta` | Projektfakta i en definitionsliste: vandret på desktop, to kolonner på mobil. |
 | `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
-| `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. Linjerne fyldes med orange (`--progress-line`) ved scroll (`--fill`), og cirklerne markeres i samme farve (`data-active`), begge sat af `js/script.js`. |
+| `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. Linjerne fyldes med orange (`--progress-line`) ved scroll (`--fill`), og cirklerne markeres i samme farve (`data-active`), begge sat af `js/script.js`. `.process--five` giver plads til fem trin (HorrorHouse). |
 | `.project-showcase--results` | Projektsekvensen brugt til casens resultater med bredere sidemargen. Genbruger `.project-panel` og `.project-marker`. |
-| `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer: MokkaBar bruger `--design`, `--access` og `--performance`, NaturKlar bruger `--journey`, `--code` og `--packing`. Billedlagene er `__shot--desktop`, `--phone`, `--before`, `--after`, `--code` og `--diagram` (grafik med kant). |
+| `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer: MokkaBar bruger `--design`, `--access` og `--performance`, NaturKlar bruger `--journey`, `--code` og `--packing`, HorrorHouse bruger `--identity`, `--animation`, `--focus` og `--quality`. Billedlagene er `__shot--desktop`, `--phone`, `--before`, `--after`, `--code`, `--diagram` (grafik med kant) og `--detail` (nærbillede over hovedbilledet, også som `<picture>`). |
 | `.screenshot-stack--centered` | Beskærer heroens forreste skærmbillede fra midten på mobil (NaturKlar) i stedet for fra toppen. |
 | `.case-actions`, `.case-reflection` | Gentagne projekthandlinger og refleksionssektionen. |
 
@@ -49,6 +49,8 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - MokkaBars destinationer er verificeret: live website `https://cappuccinocat.github.io/coffee-shop/` og GitHub `https://github.com/cappuccinocat/coffee-shop`.
 - NaturKlars destinationer er leveret af brugeren: live website `https://naturklar.cappuccinocat.dk` og GitHub `https://github.com/CappuccinoCat/NaturKlar`.
 - Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html`, `mokkabar.html` og `naturklar.html`. Søg efter `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
+- HorrorHouses live website og GitHub-repository er endnu ikke leveret. Knapperne i `horrorhouse.html` er markeret med `aria-disabled` og `TODO(horrorhouse)`.
+- HorrorHouses edderkopanimation vises som GIF (`images/horrorhouse-spider.gif`). Ved reduceret bevægelse vises i stedet et stillbillede (`images/horrorhouse-spider-still.webp`).
 
 ## Bevidste afvigelser fra Figma (NaturKlar)
 
@@ -60,3 +62,13 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Der findes ingen mørk mobilframe for NaturKlar. Mørkt tema på mobil er afledt af de fælles mørke tokens.
 - Resultatkortene følger de fælles casekomponenter: skiftevis billede til venstre og højre, grå skillelinjer i stedet for kortkanter og ingen prikindikatorer, som på MokkaBar.
 - Forbindelsespilene i “Fra brugerrejse til navigation” er Figmas originale stier, gemt uden eksportens baggrundsflader (`images/naturklar-journey-arrows.svg`).
+
+## Bevidste afvigelser fra Figma (HorrorHouse)
+
+- Figma-linket i opgaven peger på NaturKlars desktopframe (node 2303:2917). Siden er bygget efter HorrorHouse-framesene: desktop (node 2315:4424) og mobil (node 2339:3737).
+- Siden følger MokkaBars og NaturKlars opbygning: resultaterne skifter mellem billede til venstre og højre, grå skillelinjer i stedet for kortkanter og ingen prikindikatorer.
+- Nærbilledet i “UI-design og animation” er i Figma et udsnit af forsidens skærmbillede. Siden viser i stedet den leverede GIF af edderkopanimationen i samme placering.
+- Mobilframens resultatintro er NaturKlars tekst. Siden bruger HorrorHouse-teksten fra desktopframen.
+- Mobilframens procesoverskrift er “Processen”. Siden bruger desktopframens “Processen: Design Thinking” på alle skærmstørrelser.
+- Billedlag med navne som “mokkabar desktop” og “performance before” er identificeret ud fra indholdet og gemt med beskrivende navne (`horrorhouse-*.webp`).
+- Pilen i “Teknisk kvalitetssikring” er den samme skitsepil som hos MokkaBar (`images/sketch-arrow-curved.svg`), drejet 19,81° som i Figma.
