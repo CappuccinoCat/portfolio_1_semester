@@ -7,9 +7,9 @@
 | Klasse | Anvendelse |
 | --- | --- |
 | `.container`, `.section`, `.section-heading` | Fælles indholdsbredde, sideafstand og centreret sektionsoverskrift. |
-| `.site-header`, `.site-nav`, `.theme-toggle`, `.menu-toggle` | Navigation med ankerlinks, manuelt temavalg og mobilmenu. |
+| `.site-header`, `.site-nav`, `.theme-toggle`, `.menu-toggle` | Navigation med ankerlinks, manuelt temavalg og mobilmenu. Menulinks og logo får en tyk streg, der glider ind fra venstre ved hover/fokus. Linket til den sektion, der er i fokus, får `aria-current` (sat af `js/script.js`), og stregen bliver stående. |
 | `.button` | Fælles knap eller handlingslink. Brug `--primary` til den fyldte variant, `--secondary` til kontur, `--large` til projektsektionens kontaktlink og `--submit` til formularens fulde bredde. |
-| `.text-link` | Teksthandling med pil på projektkortet. |
+| `.text-link` | Teksthandling med pil på projektkortet. Understreger (også mail-links og “Alle projekter”) bliver tykkere ved hover. |
 | `.info-box`, `.icon-card` | Kompetence med ikon, overskrift og tekst, eller kompakt værktøjskort med ikon og navn. |
 | `.project-showcase`, `.project-panel`, `.project-card` | Projektsekvens, præsentation i vinduets højde og kort med billede, titel, metadata og handlinger. |
 | `.project-marker` | Ankermål i dokumentets normale flow (fx `#mokkabar`). Et link til markøren placerer kortet midt i vinduet. |
@@ -30,7 +30,7 @@ Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
 | `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant. |
 | `.case-meta` | Projektfakta i en definitionsliste: vandret på desktop, to kolonner på mobil. |
 | `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
-| `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. |
+| `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. Linjerne fyldes med orange (`--progress-line`) ved scroll (`--fill`), og cirklerne markeres i samme farve (`data-active`), begge sat af `js/script.js`. |
 | `.project-showcase--results` | Projektsekvensen brugt til casens resultater med bredere sidemargen. Genbruger `.project-panel` og `.project-marker`. |
 | `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer som `--design`, `--access` og `--performance`. |
 | `.case-actions`, `.case-reflection` | Gentagne projekthandlinger og refleksionssektionen. |

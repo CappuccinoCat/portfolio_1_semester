@@ -24,6 +24,13 @@ const navigation = document.getElementById('site-nav');
 const mobileHeader = window.matchMedia('(max-width: 800px)');
 const background = document.querySelectorAll('main, .site-footer, .skip-link');
 
+// Border og glaseffekt vises først, når siden er scrollet.
+function updateHeaderState() {
+  header.toggleAttribute('data-scrolled', window.scrollY > 0);
+}
+window.addEventListener('scroll', updateHeaderState, { passive: true });
+updateHeaderState();
+
 function setMenu(open) {
   document.body.classList.toggle('menu-open', open);
   menuToggle.setAttribute('aria-expanded', String(open));
@@ -37,6 +44,43 @@ menuToggle.addEventListener('click', () => {
   setMenu(open);
   if (!open) menuToggle.focus();
 });
+
+// Menulinket til den sektion, der er i fokus, markeres som aktivt (aria-current), så den tykke streg bliver stående.
+const sectionLinks = [...navigation.querySelectorAll('a[href]')].map(link => {
+  const url = new URL(link.href, window.location.href);
+  if (url.pathname !== window.location.pathname || !url.hash) return null;
+  const section = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+  return section ? { link, section } : null;
+}).filter(Boolean);
+let sectionUpdateQueued = false;
+
+function updateActiveSection() {
+  sectionUpdateQueued = false;
+  const line = window.innerHeight * 0.35;
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const current = atBottom
+    ? sectionLinks[sectionLinks.length - 1]
+    : sectionLinks.find(({ section }) => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+  sectionLinks.forEach(item => {
+    if (item === current) item.link.setAttribute('aria-current', 'location');
+    else item.link.removeAttribute('aria-current');
+  });
+}
+
+function queueActiveSectionUpdate() {
+  if (sectionUpdateQueued) return;
+  sectionUpdateQueued = true;
+  requestAnimationFrame(updateActiveSection);
+}
+
+if (sectionLinks.length) {
+  window.addEventListener('scroll', queueActiveSectionUpdate, { passive: true });
+  window.addEventListener('resize', queueActiveSectionUpdate);
+  updateActiveSection();
+}
 
 header.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
@@ -153,6 +197,62 @@ function setupCardTrack(track) {
 }
 
 document.querySelectorAll('[data-card-track]').forEach(setupCardTrack);
+
+// Proceslinjen fyldes med streg i --strong-border, efterhånden som der scrolles forbi trinene.
+function setupProcess(list) {
+  const steps = [...list.querySelectorAll('.process__step')];
+  const numbers = steps.map(step => step.querySelector('.process__number'));
+  let queued = false;
+
+  const clamp = value => Math.min(1, Math.max(0, value));
+
+  function updateProcess() {
+    queued = false;
+    const viewportHeight = window.innerHeight;
+    const first = numbers[0].getBoundingClientRect();
+    const second = numbers[1].getBoundingClientRect();
+    const vertical = second.top > first.top + 1;
+    const listRect = list.getBoundingClientRect();
+    const fills = [];
+
+    steps.slice(0, -1).forEach((step, index) => {
+      let fill;
+      if (vertical) {
+        // Mobil: linjen løber fra ét tals midte til det næstes.
+        const from = numbers[index].getBoundingClientRect();
+        const to = numbers[index + 1].getBoundingClientRect();
+        const start = from.top + from.height / 2;
+        const end = to.top + to.height / 2;
+        fill = clamp((viewportHeight * 0.6 - start) / (end - start));
+      } else {
+        // Desktop: de tre linjer fyldes efter hinanden, mens listen scrolles op gennem skærmen.
+        const progress = clamp((viewportHeight * 0.8 - listRect.top) / (viewportHeight * 0.5));
+        fill = clamp(progress * (steps.length - 1) - index);
+      }
+      step.style.setProperty('--fill', fill.toFixed(3));
+      fills.push(fill);
+    });
+
+    // Et trin markeres, når linjen foran det er nået helt frem. Det første markeres, når linjen starter.
+    steps.forEach((step, index) => {
+      const active = index === 0 ? fills[0] > 0 : fills[index - 1] >= 0.999;
+      step.toggleAttribute('data-active', active);
+    });
+  }
+
+  function queueUpdate() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(updateProcess);
+  }
+
+  window.addEventListener('scroll', queueUpdate, { passive: true });
+  window.addEventListener('resize', queueUpdate);
+  updateProcess();
+}
+
+const processList = document.querySelector('.process');
+if (processList) setupProcess(processList);
 
 // Formularen simulerer prototypeforløbet lokalt. Ingen beskeder sendes eller gemmes.
 const form = document.querySelector('[data-contact-form]');

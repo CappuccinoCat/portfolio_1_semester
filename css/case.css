@@ -3,8 +3,11 @@
 
 /* Back link: "Alle projekter" with a left arrow */
 .text-link--back { gap: 8px; padding-block: 20px; font-size: 1.125rem; line-height: 1.444; }
-.text-link--back span { text-decoration: underline; text-underline-offset: .2em; }
-.text-link--back:hover span { text-decoration-thickness: 2px; }
+.text-link--back span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.text-link--back:hover span { text-decoration-thickness: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .text-link--back span { transition: text-decoration-thickness 150ms ease-out; }
+}
 
 /* Case hero */
 .case-hero { overflow: clip; background: var(--surface); }
@@ -77,13 +80,14 @@
 .process__step h3 { margin-top: 24px; }
 .process__step p { max-width: 264px; margin-top: 10px; }
 .process__step:not(:last-child)::after {
-  content: ""; position: absolute; top: 35px; left: calc(50% + 65px); right: calc(-50% + 67px); height: 1px;
-  background: repeating-linear-gradient(90deg, var(--process-line, var(--muted)) 0 7.8px, transparent 7.8px 15.6px);
+  content: ""; position: absolute; top: 34px; left: calc(50% + 65px); right: calc(-50% + 67px); height: 2px;
+  /* Øverste lag: orange streg (--progress-line), der fyldes op via --fill (sættes af js/script.js ved scroll). Nederste lag: den grå streg. */
+  background:
+    repeating-linear-gradient(90deg, var(--progress-line) 0 7.8px, transparent 7.8px 15.6px) left top / calc(var(--fill, 0) * 100%) 100% no-repeat,
+    repeating-linear-gradient(90deg, var(--muted) 0 7.8px, transparent 7.8px 15.6px);
 }
-@media (hover: hover) {
-  .process__step:hover { --process-line: var(--strong-border); }
-  .process__step:hover .process__number { border-color: var(--strong-border); color: var(--text); }
-}
+/* Cirklen markeres i samme farve som linjen, når scroll-linjen har nået trinnet (data-active sættes af js/script.js). */
+.process__step[data-active] .process__number { border-color: var(--progress-line); color: var(--progress-line); }
 
 /* Results: reuses .project-showcase. Each result fades in from below and out at the top as you scroll.
    The --results modifier only widens the panel padding. */
@@ -197,8 +201,10 @@
   .case-process { padding-block: 81px; }
   .process { grid-template-columns: minmax(0, 1fr); gap: 23px; margin-top: 94px; }
   .process__step:not(:last-child)::after {
-    position: static; width: 1px; height: 187px; margin-top: 24px;
-    background: repeating-linear-gradient(180deg, var(--process-line, var(--muted)) 0 7.8px, transparent 7.8px 15.6px);
+    position: static; width: 2px; height: 187px; margin-top: 24px;
+    background:
+      repeating-linear-gradient(180deg, var(--progress-line) 0 7.8px, transparent 7.8px 15.6px) left top / 100% calc(var(--fill, 0) * 100%) no-repeat,
+      repeating-linear-gradient(180deg, var(--muted) 0 7.8px, transparent 7.8px 15.6px);
   }
 
   .case-results__intro { padding-block: 98px 80px; }
