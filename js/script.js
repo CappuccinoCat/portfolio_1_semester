@@ -22,13 +22,17 @@ const header = document.querySelector('.site-header');
 const menuToggle = header.querySelector('[data-menu-toggle]');
 const navigation = document.getElementById('site-nav');
 const mobileHeader = window.matchMedia('(max-width: 800px)');
-const background = document.querySelectorAll('main, .site-footer, .skip-link');
+const background = document.querySelectorAll('main, .site-footer, .skip-link, .scroll-top');
+const scrollTopLink = document.querySelector('[data-scroll-top]');
 
 // Border og glaseffekt vises først, når siden er scrollet.
+// Til toppen-knappen vises, når siden er scrollet mere end én skærmhøjde ned.
 function updateHeaderState() {
   header.toggleAttribute('data-scrolled', window.scrollY > 0);
+  scrollTopLink?.toggleAttribute('data-visible', window.scrollY > window.innerHeight);
 }
 window.addEventListener('scroll', updateHeaderState, { passive: true });
+window.addEventListener('resize', updateHeaderState);
 updateHeaderState();
 
 function setMenu(open) {

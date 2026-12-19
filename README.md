@@ -17,6 +17,7 @@
 | `.intro-text`, `.profile-facts` | Fremhævet introduktion og personlige oplysninger i en definitionsliste. |
 | `.contact-form`, `.form-field` | Kontaktformular med tilknyttede fejlbeskeder. `--name` placerer navnefelterne side om side. |
 | `.social-links`, `.site-footer`, `.logo` | Profillinks, sidefod og CC-link til toppen. Kontaktsektionen og footeren har samme markup på alle sider: ændres de, skal ændringen laves i `index.html`, `mokkabar.html`, `naturklar.html` og `horrorhouse.html`. |
+| `.scroll-top` | Rund “til toppen”-knap i primærfarven med mørk pil, fast nederst til højre på alle sider. Vises først, når siden er scrollet mere end én skærmhøjde ned (`data-visible` sat af `js/script.js`). |
 | `.visually-hidden`, `.skip-link` | Tilgængelige feltetiketter og tastaturgenvej til hovedindholdet. |
 
 ### Casekomponenter (`css/case.css`)

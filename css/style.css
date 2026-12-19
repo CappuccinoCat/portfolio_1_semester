@@ -174,7 +174,7 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]) { text-un
 a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover { text-decoration-thickness: 3px; text-decoration-color: var(--link-line); }
 .text-link:not(.text-link--back):not([aria-disabled="true"]):hover { text-decoration-line: underline; }
 @media (prefers-reduced-motion: no-preference) {
-  a:not(.logo, .button, .skip-link, .site-nav a) { transition: text-decoration-thickness 150ms ease-out; }
+  a:not(.logo, .button, .skip-link, .site-nav a, .scroll-top) { transition: text-decoration-thickness 150ms ease-out; }
 }
 .theme-toggle, .menu-toggle { width: 44px; height: 44px; border: 0; padding: 8px; background: transparent; place-items: center; }
 .theme-toggle { display: grid; margin-left: auto; }
@@ -199,6 +199,20 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover { t
 .site-footer { --link-line: var(--primary); background: var(--footer); color: var(--footer-text); } /* Primær mod footeren: 3,6:1 (lys) og 10,6:1 (mørk). */
 .site-footer__inner { min-height: 156px; display: flex; align-items: center; font-weight: 700; }
 .site-footer__email { margin-left: auto; }
+/* Til toppen-knap: står fast nederst til højre og vises først, når siden er scrollet en skærmhøjde ned (data-visible sættes af js/script.js).
+   Ligger under headeren, så mobilmenuen dækker den. */
+.scroll-top {
+  position: fixed; z-index: 7; right: var(--gutter); bottom: 24px;
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--primary); box-shadow: var(--shadow-m);
+  opacity: 0; visibility: hidden;
+}
+.scroll-top[data-visible] { opacity: 1; visibility: visible; }
+.scroll-top:hover, .scroll-top:active { background: var(--secondary); }
+.scroll-top img { width: 24px; transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-top { transition: opacity 200ms ease-out, visibility 200ms, background-color 150ms ease-out; }
+}
 
 /* Homepage layout */
 .hero { overflow: clip; background: var(--surface); }
@@ -446,6 +460,7 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
   address span + span { border: 0; padding: 0; }
   .site-footer__inner { min-height: 152px; flex-direction: column; justify-content: center; gap: 24px; font-size: .875rem; }
   .site-footer__email { display: none; }
+  .scroll-top { width: 48px; height: 48px; bottom: 16px; }
 }
 @media (max-width:360px) {
   .hero__actions .button { padding-inline: 10px; }
