@@ -1,0 +1,155 @@
+const root = document.documentElement;
+const themeToggle = document.querySelector('[data-theme-toggle]');
+
+function updateThemeControls() {
+  const action = root.dataset.theme === 'dark' ? 'Skift til lyst tema' : 'Skift til mørkt tema';
+  themeToggle.setAttribute('aria-label', action);
+  document.querySelectorAll('[data-dark-src]').forEach(image => {
+    image.src = root.dataset.theme === 'dark' ? image.dataset.darkSrc : image.dataset.lightSrc;
+  });
+}
+
+updateThemeControls();
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  updateThemeControls();
+  try {
+    localStorage.setItem('portfolio-theme', root.dataset.theme);
+  } catch { /* Temaet virker også, når browserlageret er blokeret. */ }
+});
+
+const header = document.querySelector('.site-header');
+const menuToggle = header.querySelector('[data-menu-toggle]');
+const navigation = document.getElementById('site-nav');
+const mobileHeader = window.matchMedia('(max-width: 800px)');
+const background = document.querySelectorAll('main, .site-footer, .skip-link');
+
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
+  background.forEach(element => { element.inert = open; });
+  if (open) navigation.querySelector('a').focus({ preventScroll: true });
+}
+
+menuToggle.addEventListener('click', () => {
+  const open = menuToggle.getAttribute('aria-expanded') === 'false';
+  setMenu(open);
+  if (!open) menuToggle.focus();
+});
+
+header.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !document.body.classList.contains('menu-open')) return;
+  setMenu(false);
+  const target = document.querySelector(link.hash);
+  if (target === document.body) header.querySelector('.logo').focus();
+  else target.focus({ preventScroll: true });
+});
+
+header.addEventListener('keydown', event => {
+  if (!document.body.classList.contains('menu-open')) return;
+  if (event.key === 'Escape') {
+    setMenu(false);
+    menuToggle.focus();
+  }
+  if (event.key !== 'Tab') return;
+  const logo = header.querySelector('.logo');
+  if (event.shiftKey && document.activeElement === logo) {
+    event.preventDefault();
+    menuToggle.focus();
+  } else if (!event.shiftKey && document.activeElement === menuToggle) {
+    event.preventDefault();
+    logo.focus();
+  }
+});
+
+mobileHeader.addEventListener('change', () => {
+  if (!mobileHeader.matches && document.body.classList.contains('menu-open')) {
+    setMenu(false);
+    navigation.querySelector('a').focus({ preventScroll: true });
+  }
+});
+
+// Markørerne bliver i dokumentets normale flow, også når kortene overlapper.
+const markers = [...document.querySelectorAll('[data-project-marker]')];
+const indicators = [...document.querySelectorAll('.project-pagination a')];
+
+function updateIndicators() {
+  let current = 0;
+  markers.forEach((marker, index) => {
+    if (marker.getBoundingClientRect().top <= window.innerHeight / 2) current = index;
+  });
+  indicators.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'step');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+// Ved stor tekst eller zoom skal også den nederste del af kortet kunne nås.
+const panelSizes = new ResizeObserver(entries => {
+  for (const { target } of entries) {
+    target.toggleAttribute('data-expanded', target.offsetHeight > window.innerHeight + 1);
+  }
+});
+
+markers.forEach(marker => {
+  const panel = marker.nextElementSibling;
+  panelSizes.observe(panel);
+  panel.addEventListener('focusin', () => {
+    const top = marker.getBoundingClientRect().top;
+    if (getComputedStyle(panel).position === 'sticky' && Math.abs(top) > 2) {
+      marker.scrollIntoView({ block: 'start' });
+    }
+  });
+});
+
+window.addEventListener('scroll', updateIndicators, { passive: true });
+window.addEventListener('resize', updateIndicators);
+window.addEventListener('pageshow', updateIndicators);
+updateIndicators();
+
+// Formularen simulerer prototypeforløbet lokalt. Ingen beskeder sendes eller gemmes.
+const form = document.querySelector('[data-contact-form]');
+const submit = form.querySelector('button');
+const status = form.querySelector('[role="status"]');
+const fields = [...form.querySelectorAll('input, textarea')];
+const requiredMessages = {
+  'first-name': 'Skriv dit fornavn.',
+  'last-name': 'Skriv dit efternavn.',
+  email: 'Skriv din e-mailadresse.',
+  message: 'Skriv en besked.'
+};
+
+function validateField(field) {
+  let message = '';
+  if (!field.value.trim()) message = requiredMessages[field.id];
+  else if (field.validity.typeMismatch) message = 'Skriv en gyldig e-mailadresse.';
+  field.setAttribute('aria-invalid', String(Boolean(message)));
+  document.getElementById(field.id + '-error').textContent = message;
+  return !message;
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const invalid = fields.filter(field => !validateField(field));
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
+  status.textContent = 'Tak for din besked!';
+  const check = document.createElement('img');
+  check.src = 'images/check.svg';
+  check.alt = '';
+  status.append(check);
+  status.tabIndex = -1;
+  status.focus({ preventScroll: true });
+  submit.hidden = true;
+});
+
+form.addEventListener('input', event => {
+  status.replaceChildren();
+  submit.hidden = false;
+  if (event.target.getAttribute('aria-invalid') === 'true') validateField(event.target);
+});
+submit.disabled = false;
