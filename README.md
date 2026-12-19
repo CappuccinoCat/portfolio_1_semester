@@ -47,15 +47,15 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Kontaktformularen simulerer prototypens kvittering lokalt. JavaScript kontrollerer felterne, stopper indsendelsen og viser “Tak for din besked!”. Beskeder hverken sendes eller gemmes. Redigering gør knappen tilgængelig igen.
 - Temavalget gemmes under nøglen `portfolio-theme` og følger med mellem forsiden og casesiderne.
 - MokkaBars destinationer er verificeret: live website `https://cappuccinocat.github.io/coffee-shop/` og GitHub `https://github.com/cappuccinocat/coffee-shop`.
-- NaturKlars live website og GitHub-repository er ikke verificeret endnu. Knapperne i casens hero og under resultaterne samt forsidens “Website” er derfor utilgængelige.
-- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html`, `mokkabar.html` og `naturklar.html`. Søg efter `TODO(naturklar)`, `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
+- NaturKlars destinationer er leveret af brugeren: live website `https://naturklar.cappuccinocat.dk` og GitHub `https://github.com/CappuccinoCat/NaturKlar`.
+- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html`, `mokkabar.html` og `naturklar.html`. Søg efter `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
 
 ## Bevidste afvigelser fra Figma (NaturKlar)
 
 - Mobilframens “Fra Figma til kode” indeholder et skærmbillede af MokkaBars mobilmenu (node 2339:3519). Siden bruger i stedet NaturKlars CSS-kodeudsnit fra desktopframen (node 2303:2981) i mobilkompositionens placering.
 - Mobilens temaknap peger i prototypen på MokkaBars mørke frame. Siden skifter tema på stedet med den fælles temaknap.
 - Billedlag med navne som “mokkabar desktop” og “performance before” er identificeret ud fra indholdet og gemt med beskrivende navne (`naturklar-*.webp`).
-- “Live website” og “GitHub” peger i mobilprototypen på urelaterede sektioner. De er utilgængelige, indtil verificerede adresser foreligger.
+- “Live website” og “GitHub” peger i mobilprototypen på urelaterede sektioner. Siden linker i stedet til projektets live website og GitHub-repository.
 - Kortstakkens klik-interaktion i prototypen er ufuldstændig og er ikke implementeret. Hover-varianten genbruger `.screenshot-stack`.
 - Der findes ingen mørk mobilframe for NaturKlar. Mørkt tema på mobil er afledt af de fælles mørke tokens.
 - Resultatkortene følger de fælles casekomponenter: skiftevis billede til venstre og højre, grå skillelinjer i stedet for kortkanter og ingen prikindikatorer, som på MokkaBar.
