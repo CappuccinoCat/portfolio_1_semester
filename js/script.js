@@ -122,7 +122,7 @@ window.addEventListener('pageshow', event => {
 
 // Each showcase (homepage projects, case results) is a column of cards in the normal page flow, close enough to see the next one.
 // The scroll position decides how clear each card is: the card in the middle of the view is fully visible,
-// cards further away fade and shrink slightly (see .project-panel in style.css).
+// cards further away fade and shrink (see .project-panel in style.css).
 function setupShowcase(showcase) {
   const markers = [...showcase.querySelectorAll('[data-project-marker]')];
   const panels = markers.map(marker => marker.nextElementSibling);

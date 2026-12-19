@@ -59,7 +59,7 @@
   --error: #982818;
   --hero-shape: url("../images/hero-shape.svg");
   --about-shape: url("../images/about-shape.svg");
-  --dots: rgba(26, 23, 28, .07);
+  --dots: rgba(26, 23, 28, .12);
   --mono: "JetBrains Mono", monospace;
   --heading: "PT Sans", sans-serif;
   --gutter: clamp(20px, 5.42vw, 78px);
@@ -91,7 +91,7 @@
   --error: #ffaba2;
   --hero-shape: url("../images/hero-shape-dark.svg");
   --about-shape: url("../images/about-shape-dark.svg");
-  --dots: rgba(242, 238, 245, .06);
+  --dots: rgba(242, 238, 245, .1);
   --shot-border: var(--border);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -225,6 +225,12 @@ strong { font-weight: 700; }
 .projects::before, .case-results::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .projects__intro { padding-block: 74px 48px; text-align: center; }
 .projects__intro p { margin: 18px auto 0; color: var(--muted); }
+/* Idéskitsen hører til hele projektsektionen og står ved overskriften, så den ikke toner ud med det første kort. */
+.projects__title { position: relative; display: inline-block; }
+.projects__idea {
+  position: absolute; left: calc(100% + 12px); bottom: 20%;
+  width: 92px; height: auto; aspect-ratio: 157 / 176; object-fit: cover; transform: rotate(20.36deg);
+}
 .project-showcase {
   --project-height: calc(100vh - var(--header-height));
   --project-height: calc(100svh - var(--header-height));
@@ -245,26 +251,19 @@ strong { font-weight: 700; }
 .project-panel {
   display: grid; place-items: center; padding: calc(var(--project-gap) / 2) var(--gutter);
 }
-/* Room above the first card for the idea sketch, which sticks out above the card's top edge. */
-.project-panel:has(.project-card__idea) { padding-top: min(12%, 154px); }
-/* The card in the middle of the view is clearest. Above and below it fades and shrinks slightly,
+/* The card in the middle of the view is clearest. Above and below it fades and shrinks (up to 20 %),
    following the scroll position. JavaScript sets --fade (0–1). */
 @media (prefers-reduced-motion: no-preference) {
   .project-panel {
     opacity: calc(1 - var(--fade, 0) * .7);
-    transform: scale(calc(1 - var(--fade, 0) * .08));
+    transform: scale(calc(1 - var(--fade, 0) * .2));
   }
   /* A card with keyboard focus is always fully clear. */
   .project-panel:has(:focus-visible) { opacity: 1; transform: none; }
 }
 .project-card { position: relative; width: min(82%,1058px); background: var(--card); border: 1px solid var(--border); }
-/* Idéskitsen ligger bag kortet og overlapper dets øverste kant som i Figma. */
-.project-card__idea {
-  position: absolute; z-index: -1; width: 14.8%; left: -7.5%; bottom: 100%;
-  aspect-ratio: 157 / 176; object-fit: cover; transform: translateY(12%);
-}
 .project-card__media { position: relative; isolation: isolate; }
-.project-card__image { display: block; aspect-ratio: 1058 / 501; max-height: 64vh; max-height: 64svh; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--card); box-shadow: var(--preview-shadow, none); }
+.project-card__image { display: block; aspect-ratio: 1058 / 501; max-height: 64vh; max-height: 64svh; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--card); }
 .project-card__image img { width: 100%; }
 /* Leaves room for the next card to peek up below: the whole card narrows with the image, so the
    screenshot keeps its proportions. At least 560 px wide; below that the peek gets smaller instead.
@@ -281,19 +280,16 @@ strong { font-weight: 700; }
 .project-card--horrorhouse { --preview-crop: -66.2%; }
 .project-card:has(:focus-visible) {
   --preview-transform: translateY(-10%) rotate(-4deg);
-  --preview-shadow: 0 14px 42px #14142b24;
 }
 @media (hover: hover) {
   .project-card:hover {
     --preview-transform: translateY(-10%) rotate(-4deg);
-    --preview-shadow: 0 14px 42px #14142b24;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .project-card__preview { transition: transform 300ms ease-out; }
-  .project-card__image { transition: box-shadow 300ms ease-out; }
 }
-/* Billedets hover-skygge må ikke falde ned over teksten og knapperne. */
+/* Teksten og knapperne ligger over bagbilledet. */
 .project-card__caption { position: relative; background: var(--card); min-height: 114px; padding: 22px 30px; display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
 .project-card__caption p { margin-top: 5px; }
 .project-card__actions { display: flex; align-items: center; gap: 28px; }
@@ -411,10 +407,11 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
   .projects__intro { padding-block: 68px 32px; }
   .projects__intro p { font-size: .875rem; }
   .project-card { width: min(100%,430px); }
-  .project-card__idea { width: 29%; left: 6%; }
-  .project-panel:has(.project-card__idea) { padding-top: 24%; }
+  /* Skitsen må ikke give vandret scroll på smalle skærme. */
+  .projects__intro { overflow-x: clip; }
+  .projects__idea { width: 52px; left: calc(100% - 30px); bottom: 55%; }
   .project-card__preview { display: none; }
-  .project-card__image { aspect-ratio: 362 / 375; max-height: 53svh; box-shadow: none; }
+  .project-card__image { aspect-ratio: 362 / 375; max-height: 53svh; }
   .project-card__caption { flex-direction: column; align-items: stretch; justify-content: center; min-height: 204px; gap: 22px; padding: 20px 16px; }
   .project-card__caption p { font-size: .875rem; line-height: 1.43; }
   .project-card__actions { flex-direction: row-reverse; justify-content: flex-end; gap: clamp(12px,8vw,47px); flex-wrap: wrap; }

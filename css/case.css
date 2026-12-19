@@ -40,19 +40,17 @@
   border: 1px solid var(--strong-border); background: var(--card);
 }
 .screenshot-stack__back { object-fit: cover; transform: var(--stack-back-transform, none); }
-.screenshot-stack__front { display: block; overflow: hidden; box-shadow: var(--stack-shadow, none); }
+.screenshot-stack__front { display: block; overflow: hidden; }
 .screenshot-stack__front img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 /* The back screenshot is cropped from the bottom instead of the middle (HorrorHouse). */
 .screenshot-stack--back-bottom .screenshot-stack__back { object-position: center bottom; }
 @media (hover: hover) {
   .screenshot-stack:hover {
     --stack-back-transform: translate(-2.17%, -19.5%) rotate(-3.34deg);
-    --stack-shadow: var(--shadow-l);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .screenshot-stack__back { transition: transform 300ms ease-out; }
-  .screenshot-stack__front { transition: box-shadow 300ms ease-out; }
 }
 
 /* Project facts */
@@ -93,8 +91,15 @@
 }
 /* Cirklen markeres i samme farve som linjen, når scroll-linjen har nået trinnet (data-active sættes af js/script.js). */
 .process__step[data-active] .process__number { border-color: var(--progress-line); color: var(--progress-line); }
-/* Fem trin (HorrorHouse, Design Thinking): bredere liste, så hvert trin bevarer sin tekstbredde. */
-.process--five { max-width: 1380px; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+/* Fem trin (HorrorHouse, Design Thinking). */
+.process--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (min-width: 1081px) {
+  /* Listen går ud i sidemargenen til 30 px fra skærmkanten (som i Figma) og bliver højst 1380 px bred. */
+  .process--five { max-width: none; margin-inline: max(calc((100% - 1380px) / 2), calc(30px - var(--gutter))); }
+  /* Luft mellem kolonnerne, så teksterne ikke flyder sammen. Stiplelinjen forlænges over mellemrummet til næste cirkel. */
+  .process--five { --step-gap: 40px; column-gap: var(--step-gap); }
+  .process--five .process__step:not(:last-child)::after { right: calc(-50% - var(--step-gap) + 67px); }
+}
 
 /* Results: reuses .project-showcase. Each result fades in from below and out at the top as you scroll.
    The --results modifier only widens the panel padding. */
@@ -141,6 +146,7 @@
 .result-card__shot--detail { overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-m); }
 .result-card__shot--detail img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center top); }
 .result-card__arrow { position: absolute; height: auto; }
+.result-card__text h3 { font-size: 1.625rem; line-height: 1.231; }
 .result-card__text p { margin-top: 26px; font-size: 1.125rem; line-height: 1.444; }
 .result-card__text h3 + p { margin-top: 18px; }
 
@@ -206,12 +212,22 @@
 @media (max-width: 1080px) {
   .case-meta__list { justify-content: flex-start; column-gap: 48px; }
   .result-card__text p { font-size: 1rem; line-height: 1.5; }
+
+  /* Tablet og mobil: processen står lodret, og stiplelinjerne løber ned mellem trinene. */
+  .process { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+  .process__step:not(:last-child)::after {
+    position: static; width: 2px; height: 187px; margin-top: 24px;
+    background:
+      repeating-linear-gradient(180deg, var(--progress-line) 0 7.8px, transparent 7.8px 15.6px) left top / 100% calc(var(--fill, 0) * 100%) no-repeat,
+      repeating-linear-gradient(180deg, var(--muted) 0 7.8px, transparent 7.8px 15.6px);
+  }
 }
-/* Five steps on tablets: smaller text and connectors closer to the circles, so the narrower columns still read well. */
-@media (min-width: 701px) and (max-width: 1080px) {
-  .process--five .process__step { padding-inline: 4px; }
+/* Five steps on small laptops: smaller text and connectors closer to the circles, so the narrower columns still read well. */
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .process--five { --step-gap: 24px; }
+  .process--five .process__step { padding-inline: 0; }
   .process--five .process__step p { font-size: .875rem; line-height: 1.43; }
-  .process--five .process__step:not(:last-child)::after { left: calc(50% + 45px); right: calc(-50% + 45px); }
+  .process--five .process__step:not(:last-child)::after { left: calc(50% + 45px); right: calc(-50% - var(--step-gap) + 45px); }
 }
 
 @media (max-width: 700px) {
@@ -265,13 +281,7 @@
   }
 
   .case-process { padding-block: 81px; }
-  .process { grid-template-columns: minmax(0, 1fr); gap: 23px; margin-top: 94px; }
-  .process__step:not(:last-child)::after {
-    position: static; width: 2px; height: 187px; margin-top: 24px;
-    background:
-      repeating-linear-gradient(180deg, var(--progress-line) 0 7.8px, transparent 7.8px 15.6px) left top / 100% calc(var(--fill, 0) * 100%) no-repeat,
-      repeating-linear-gradient(180deg, var(--muted) 0 7.8px, transparent 7.8px 15.6px);
-  }
+  .process { margin-top: 94px; }
 
   .case-results__intro { padding-block: 98px 80px; }
   .case-results__intro p { margin-top: 23px; font-size: 1rem; line-height: 1.5; }
@@ -280,6 +290,7 @@
   /* The text sits below the image, so the image leaves room for it and for the next card. */
   .result-card__media { width: min(100%, max(200px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 260px) * var(--media-ratio)))); margin-inline: auto; }
   .result-card__text { margin-top: 27px; }
+  .result-card__text h3 { font-size: 1.5rem; line-height: 1.25; }
   .result-card__text p { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
   .result-card__text h3 + p { margin-top: 18px; }
   .case-actions { padding: 77px var(--gutter) 121px; }
