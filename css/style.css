@@ -789,9 +789,10 @@ strong {
   border: 1px solid var(--border);
 }
 
+/* Billedet er et link til casesiden. "Læs mere" er det link, tastatur og skærmlæser bruger,
+   så billedlinket er skjult for dem (tabindex="-1" og aria-hidden i HTML). */
 .project-card__media {
-  position: relative;
-  isolation: isolate;
+  display: block;
 }
 
 .project-card__image {
@@ -821,54 +822,6 @@ strong {
   }
 }
 
-.project-card__preview {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  transform: var(--preview-transform, none);
-}
-
-.project-card__preview img {
-  position: relative;
-  top: var(--preview-crop);
-  width: 100%;
-}
-
-.project-card--mokkabar {
-  --preview-crop: -6%;
-}
-
-.project-card--naturklar {
-  --preview-crop: -35.3%;
-}
-
-[data-theme="dark"] .project-card--naturklar {
-  --preview-crop: -43.45%;
-}
-
-.project-card--horrorhouse {
-  --preview-crop: -66.2%;
-}
-
-.project-card:has(:focus-visible) {
-  --preview-transform: translateY(-10%) rotate(-4deg);
-}
-
-@media (hover: hover) {
-  .project-card:hover {
-    --preview-transform: translateY(-10%) rotate(-4deg);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .project-card__preview {
-    transition: transform 300ms ease-out;
-  }
-}
-
-/* Teksten og knapperne ligger over bagbilledet. */
 .project-card__caption {
   position: relative;
   background: var(--card);
@@ -1463,10 +1416,6 @@ address span + span {
     width: 52px;
     left: calc(100% - 30px);
     bottom: 55%;
-  }
-
-  .project-card__preview {
-    display: none;
   }
 
   .project-card__image {
