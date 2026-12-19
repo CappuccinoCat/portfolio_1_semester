@@ -38,19 +38,21 @@
 /* Shared foundations */
 :root {
   color-scheme: light;
-  --background: #fefcf8;
-  --surface: #f2efe8;
+  --background: #fff;
+  --surface: #f7f7f7;
   --text: #1c2632;
   --muted: #566372;
   --card: #fff;
-  --border: #b3b7b7b2;
+  --border: #b3b8c2b2;
   --strong-border: #0d1218;
-  --faded: #e7e6e3;
-  --primary: #f0a564;
-  --secondary: #e7bc96;
+  --faded: #ebedf0;
+  --primary: #ffb794;
+  --secondary: #f7a07c;
   --accent: #8c9bbb;
-  /* Mørkere orange, så proceslinjen kan ses på lys baggrund (3,9:1 mod --surface). */
-  --progress-line: #b85f0a;
+  /* Primær i samme nuance, men mørk nok til lys baggrund (3,3:1 mod --surface, 3,7:1 mod hvid). */
+  --progress-line: #d46025;
+  /* Understreg ved hover/fokus på links: samme farve som proceslinjen, så den har mindst 3:1 mod baggrunden i begge temaer. */
+  --link-line: var(--progress-line);
   --ink: #1c2632;
   --footer: #566372;
   --footer-text: #fff;
@@ -67,7 +69,7 @@
   --shadow-l: 0 14px 42px #14142b24;
   /* Frame around case screenshots. Dark mode uses the softer border, as in Figma. */
   --shot-border: var(--strong-border);
-  --track: #d9d9d9;
+  --track: var(--faded);
   /* Headeren er 113 px høj øverst og trækker sig 30 px op ved scroll. --header-height er den synlige højde. */
   --header-shrink: 30px;
   --header-height: 83px;
@@ -76,15 +78,16 @@
   color-scheme: dark;
   --background: #1b2128;
   --surface: #14181e;
-  --text: #f2efe8;
+  --text: #f7f7f7;
   --muted: #a3aebb;
   --card: #232b34;
   --border: #4a5560b2;
-  --strong-border: #f2efe8;
+  --strong-border: #f7f7f7;
   --progress-line: var(--primary);
   --faded: #252c35;
   --footer: #14181e;
-  --footer-text: #f2efe8;
+  --footer-text: #f7f7f7;
+  --track: #d9d9d9;
   --error: #ffaba2;
   --hero-shape: url("../images/hero-shape-dark.svg");
   --about-shape: url("../images/about-shape-dark.svg");
@@ -159,7 +162,7 @@ body:not(.menu-open) .site-header[data-scrolled] .logo { font-size: 1.75rem; }
 .site-nav a, .logo { position: relative; }
 .site-nav a::after, .logo::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -.2em; height: 3px;
-  background: currentColor; transform: scaleX(0); transform-origin: right;
+  background: var(--link-line); transform: scaleX(0); transform-origin: right;
 }
 .site-nav a:is(:hover, :focus-visible, [aria-current])::after, .logo:is(:hover, :focus-visible)::after { transform: scaleX(1); transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) {
@@ -167,7 +170,7 @@ body:not(.menu-open) .site-header[data-scrolled] .logo { font-size: 1.75rem; }
 }
 /* Links med understreg (i main og footer): understregen bliver tykkere ved hover. */
 a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]) { text-underline-offset: .2em; text-decoration-thickness: 1px; }
-a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover { text-decoration-thickness: 3px; }
+a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover { text-decoration-thickness: 3px; text-decoration-color: var(--link-line); }
 .text-link:not(.text-link--back):not([aria-disabled="true"]):hover { text-decoration-line: underline; }
 @media (prefers-reduced-motion: no-preference) {
   a:not(.logo, .button, .skip-link, .site-nav a) { transition: text-decoration-thickness 150ms ease-out; }
@@ -181,7 +184,7 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover { t
 @media (hover: hover) {
   .info-box:hover, .icon-card:hover { border-color: var(--strong-border); }
 }
-.site-footer { background: var(--footer); color: var(--footer-text); }
+.site-footer { --link-line: var(--primary); background: var(--footer); color: var(--footer-text); } /* Primær mod footeren: 3,6:1 (lys) og 10,6:1 (mørk). */
 .site-footer__inner { min-height: 156px; display: flex; align-items: center; font-weight: 700; }
 .site-footer__email { margin-left: auto; }
 
