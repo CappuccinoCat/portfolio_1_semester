@@ -337,6 +337,16 @@
   pointer-events: none;
 }
 
+/* I den fastlåste bunke lægger kortene sig oven på hinanden, så stregerne imellem dem er overflødige.
+   Kortene får i stedet en kant, så de kan skelnes fra hinanden. */
+.project-showcase--results[data-stack] .project-marker::before {
+  display: none;
+}
+
+.project-showcase--results[data-stack] .result-card {
+  border: 1px solid var(--border);
+}
+
 /* Every second result mirrors the layout: text on the left, images on the right. Below 701 px the card is one column, so nothing swaps. */
 @media (min-width: 701px) {
   .project-panel:nth-of-type(even) .result-card {

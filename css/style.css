@@ -756,19 +756,30 @@ strong {
   padding: calc(var(--project-gap) / 2) var(--gutter);
 }
 
-/* The card in the middle of the view is clearest. Above and below it fades and shrinks (up to 20 %),
-   following the scroll position. JavaScript sets --fade (0–1). */
-@media (prefers-reduced-motion: no-preference) {
-  .project-panel {
-    opacity: calc(1 - var(--fade, 0) * .7);
-    transform: scale(calc(1 - var(--fade, 0) * .2));
-  }
+/* Fastlåst bunke: JavaScript sætter data-stack, når alle kort kan være på skærmen, og bevægelse ikke er slået fra.
+   Hvert panel er én skærmhøjde og står fast under headeren, så det næste kort glider op over det forrige.
+   --stack (0, 1, 2 …) fortæller, hvor mange kort der ligger oven på kortet. Det skubbes så lidt bagud og op. */
+.project-showcase[data-stack] {
+  --stack-step: 18px;
+}
 
-  /* A card with keyboard focus is always fully clear. */
-  .project-panel:has(:focus-visible) {
-    opacity: 1;
-    transform: none;
-  }
+.project-showcase[data-stack] .project-panel {
+  position: sticky;
+  top: var(--header-height);
+  min-height: var(--project-height);
+  padding-block: 0;
+}
+
+.project-showcase[data-stack] .project-panel > * {
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--stack, 0) * var(--stack-step) * -1)) scale(calc(1 - var(--stack, 0) * .05));
+  filter: brightness(calc(1 - var(--stack, 0) * .08));
+}
+
+/* A card with keyboard focus is always fully clear. */
+.project-showcase[data-stack] .project-panel:has(:focus-visible) > * {
+  transform: none;
+  filter: none;
 }
 
 .project-card {
@@ -1667,4 +1678,120 @@ address span + span {
     width: 100%;
     max-height: min(53svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 210px));
   }
+}
+
+/* Animationer ved indlæsning og scroll.
+   Alt ligger bag prefers-reduced-motion, så siden står stille, når bevægelse er slået fra.
+   Der animeres kun opacity og translate (ikke transform), så elementernes egne rotationer bevares. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+}
+
+@keyframes word-light {
+  from {
+    opacity: .22;
+  }
+}
+
+@keyframes sketch-drift {
+  from {
+    translate: 0 40px;
+  }
+
+  to {
+    translate: 0 -40px;
+  }
+}
+
+/* Heroen toner ind, når siden indlæses: tekst først, derefter billederne. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__copy > *,
+  .hero__art,
+  .case-hero__copy > *,
+  .case-hero__art {
+    animation: rise-in 800ms cubic-bezier(.2, .8, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+
+  .hero__copy > :nth-child(2),
+  .case-hero__copy > :nth-child(2) {
+    --i: 1;
+  }
+
+  .hero__copy > :nth-child(3),
+  .case-hero__copy > :nth-child(3) {
+    --i: 2;
+  }
+
+  .case-hero__copy > :nth-child(4) {
+    --i: 3;
+  }
+
+  .hero__art,
+  .case-hero__art {
+    --i: 3;
+  }
+}
+
+/* Forskydning (--i), så kort på samme række kommer ind efter hinanden. */
+.services__grid > :nth-child(even) {
+  --i: 1;
+}
+
+.tools__grid > :nth-child(3n + 2) {
+  --i: 1;
+}
+
+.tools__grid > :nth-child(3n) {
+  --i: 2;
+}
+
+/* Scroll-drevne animationer: tidslinjen er elementets vej gennem skærmen (view()). */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Toner ind nedefra, mens elementet kommer ind på skærmen. */
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%);
+    }
+
+    /* Ord for ord: hvert ord lyser op, når det når op over den nederste del af skærmen. */
+    [data-words] .word {
+      animation: word-light linear both;
+      animation-timeline: view();
+      animation-range: cover calc(14% + var(--i) * .5%) cover calc(40% + var(--i) * .5%);
+    }
+
+    /* Skitserne glider lidt langsommere end siden (parallax). */
+    .about__tree,
+    .projects__idea,
+    .card-track__idea {
+      animation: sketch-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+/* Fallback uden scroll-drevne animationer: klassisk "toner ind", styret af IntersectionObserver i script.js. */
+.fx .reveal {
+  opacity: 0;
+  translate: 0 48px;
+  transition: opacity 700ms ease, translate 700ms ease;
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.fx .reveal.is-visible {
+  opacity: 1;
+  translate: none;
 }

@@ -9,6 +9,10 @@
     try {
       if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch { /* Første besøg eller utilgængeligt lager. */ }
+    // Browsere uden scroll-animationer i CSS (fx Firefox) får en lille fallback i script.js via klassen fx.
+    if (!CSS.supports('animation-timeline: view()') && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('fx');
+    }
   </script>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
@@ -53,24 +57,24 @@
       </div>
     </section>
     <section class="services section" id="kompetencer" tabindex="-1" aria-labelledby="services-title">
-      <h2 class="section-heading" id="services-title">Det kan jeg hjælpe med</h2>
+      <h2 class="section-heading reveal" id="services-title">Det kan jeg hjælpe med</h2>
       <ul class="services__grid">
-        <li class="info-box">
+        <li class="info-box reveal">
           <img src="images/pen-tool.svg" alt="" width="45" height="45">
           <h3>UI-design</h3>
           <p>Visuelt design af digitale brugerflader med fokus på layout, typografi og komponenter.</p>
         </li>
-        <li class="info-box">
+        <li class="info-box reveal">
           <img src="images/code.svg" alt="" width="45" height="45">
           <h3>Frontend-udvikling</h3>
           <p>Fra visuelt design til funktionelle, responsive websites.</p>
         </li>
-        <li class="info-box">
+        <li class="info-box reveal">
           <img src="images/accessibility.svg" alt="" width="45" height="45">
           <h3>Webtilgængelighed</h3>
           <p>Fokus på tilgængelighed, så hjemmesider kan anvendes af flest muligt.</p>
         </li>
-        <li class="info-box">
+        <li class="info-box reveal">
           <img src="images/gauge.svg" alt="" width="45" height="45">
           <h3>Teknisk SEO og performance</h3>
           <p>Optimering af websites sidestruktur, hastighed, og synlighed i søgemaskiner.</p>
@@ -80,10 +84,10 @@
     <section id="projekter" class="projects" aria-labelledby="projects-title" tabindex="-1">
       <div class="projects__intro section">
         <div class="projects__title">
-          <h2 class="section-heading" id="projects-title">Udvalgte studieprojekter</h2>
+          <h2 class="section-heading reveal" id="projects-title">Udvalgte studieprojekter</h2>
           <img class="projects__idea" src="images/idea-sketch.webp" alt="" width="314" height="393">
         </div>
-        <p>Et udvalg af projektcases fra min uddannelse som multimediedesigner</p>
+        <p class="reveal">Et udvalg af projektcases fra min uddannelse som multimediedesigner</p>
       </div>
       <div class="project-showcase">
         <div class="project-marker" id="mokkabar" tabindex="-1" data-project-marker></div>
@@ -152,16 +156,16 @@
       <div class="projects__cta"><a class="button button--primary button--large" href="#kontakt">Skal vi tale sammen? <img src="images/cta-arrow.svg" alt=""></a></div>
     </section>
     <section id="om-mig" class="about section" aria-labelledby="about-title" tabindex="-1">
-      <h2 class="section-heading" id="about-title">Om mig</h2>
+      <h2 class="section-heading reveal" id="about-title">Om mig</h2>
       <div class="container about__body">
-        <div class="about__art">
+        <div class="about__art reveal">
           <img src="images/tree-sketch.webp" alt="" class="about__tree" loading="lazy">
           <img src="images/charlotte-sketchbook.webp" alt="Charlotte tegner i sin skitsebog" class="about__portrait" width="595" height="604" loading="lazy">
         </div>
         <div class="about__copy">
-          <h3>Kreativ og nørdet hjerne</h3>
-          <p>Jeg har altid elsket at tegne, og i dag bruger jeg den kreative side sammen med kode, når jeg designer og bygger hjemmesider. <strong>Jeg søger en praktikplads</strong> i et digitalt team, hvor jeg kan udvikle mine kompetencer inden for <strong>UI-design</strong> og <strong>frontend-udvikling.</strong></p>
-          <dl class="profile-facts">
+          <h3 class="reveal">Kreativ og nørdet hjerne</h3>
+          <p data-words>Jeg har altid elsket at tegne, og i dag bruger jeg den kreative side sammen med kode, når jeg designer og bygger hjemmesider. <strong>Jeg søger en praktikplads</strong> i et digitalt team, hvor jeg kan udvikle mine kompetencer inden for <strong>UI-design</strong> og <strong>frontend-udvikling.</strong></p>
+          <dl class="profile-facts reveal">
             <div><dt>Fødselsdag</dt><dd>Marts, 1992</dd></div>
             <div><dt>Lokation</dt><dd>Sønderborg</dd></div>
             <div><dt>E-mail</dt><dd><a href="mailto:hej@email.dk">hej@email.dk</a></dd></div>
@@ -174,34 +178,34 @@
       </div>
     </section>
     <section id="vaerktoejer" class="tools section" aria-labelledby="tools-title" tabindex="-1">
-      <h2 class="section-heading" id="tools-title">Værktøjer og teknologier:</h2>
+      <h2 class="section-heading reveal" id="tools-title">Værktøjer og teknologier:</h2>
       <ul class="tools__grid">
-          <li class="icon-card"><img src="images/html.png" alt=""><span>HTML</span></li>
-          <li class="icon-card"><img src="images/css.png" alt=""><span>CSS</span></li>
-          <li class="icon-card"><img src="images/javascript.png" alt=""><span>JavaScript</span></li>
-          <li class="icon-card"><img src="images/tailwind.png" alt=""><span>Tailwind CSS</span></li>
-          <li class="icon-card"><img src="images/sparkles.svg" alt=""><span>ChatGPT &amp; Claude</span></li>
-          <li class="icon-card"><img src="images/figma.png" alt=""><span>Figma</span></li>
-          <li class="icon-card"><img src="images/github.png" alt="" class="theme-light"><img src="images/github-light.png" alt="" class="theme-dark"><span>Github</span></li>
-          <li class="icon-card"><img src="images/phpstorm.png" alt=""><span>PhpStorm</span></li>
-          <li class="icon-card"><img src="images/vscode.png" alt=""><span>VSCode</span></li>
-          <li class="icon-card"><img src="images/photoshop.png" alt=""><span>Photoshop</span></li>
-          <li class="icon-card"><img src="images/wordpress.png" alt=""><span>WordPress</span></li>
+          <li class="icon-card reveal"><img src="images/html.png" alt=""><span>HTML</span></li>
+          <li class="icon-card reveal"><img src="images/css.png" alt=""><span>CSS</span></li>
+          <li class="icon-card reveal"><img src="images/javascript.png" alt=""><span>JavaScript</span></li>
+          <li class="icon-card reveal"><img src="images/tailwind.png" alt=""><span>Tailwind CSS</span></li>
+          <li class="icon-card reveal"><img src="images/sparkles.svg" alt=""><span>ChatGPT &amp; Claude</span></li>
+          <li class="icon-card reveal"><img src="images/figma.png" alt=""><span>Figma</span></li>
+          <li class="icon-card reveal"><img src="images/github.png" alt="" class="theme-light"><img src="images/github-light.png" alt="" class="theme-dark"><span>Github</span></li>
+          <li class="icon-card reveal"><img src="images/phpstorm.png" alt=""><span>PhpStorm</span></li>
+          <li class="icon-card reveal"><img src="images/vscode.png" alt=""><span>VSCode</span></li>
+          <li class="icon-card reveal"><img src="images/photoshop.png" alt=""><span>Photoshop</span></li>
+          <li class="icon-card reveal"><img src="images/wordpress.png" alt=""><span>WordPress</span></li>
       </ul>
-      <h3>Hvad jeg er ved at lære:</h3>
+      <h3 class="reveal">Hvad jeg er ved at lære:</h3>
       <ul class="tools__grid">
-          <li class="icon-card"><img src="images/react.png" alt=""><span>React</span></li>
-          <li class="icon-card"><img src="images/php.png" alt=""><span>PHP</span></li>
-          <li class="icon-card"><img src="images/plug.svg" alt=""><span>API og databaser</span></li>
+          <li class="icon-card reveal"><img src="images/react.png" alt=""><span>React</span></li>
+          <li class="icon-card reveal"><img src="images/php.png" alt=""><span>PHP</span></li>
+          <li class="icon-card reveal"><img src="images/plug.svg" alt=""><span>API og databaser</span></li>
       </ul>
     </section>
     <section id="kontakt" class="contact section" aria-labelledby="contact-title" tabindex="-1">
       <div class="container contact__grid">
-        <div class="contact__identity">
+        <div class="contact__identity reveal">
           <img src="images/coffee.webp" alt="" class="contact__coffee" loading="lazy">
           <h2 id="contact-title">Kontakt</h2>
         </div>
-        <div class="contact__message">
+        <div class="contact__message reveal">
           <h2>Lad os tale sammen over en kop kaffe</h2>
           <p>Har du flere spørgsmål eller overvejer du at ansætte mig som din praktikant, kan du kontakte mig via formularen, e-mail eller telefonnummer.</p>
           <form class="contact-form" data-contact-form novalidate>
