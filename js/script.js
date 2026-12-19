@@ -71,96 +71,142 @@ mobileHeader.addEventListener('change', () => {
   }
 });
 
-// Markørerne optager hver sin række, mens alle projektpaneler deler den sticky flade.
-const showcase = document.querySelector('.project-showcase');
-const markers = [...showcase.querySelectorAll('[data-project-marker]')];
-const panels = markers.map(marker => marker.nextElementSibling);
-const indicators = [...showcase.querySelectorAll('.project-pagination a')];
-const cta = document.querySelector('.projects__cta');
-showcase.style.setProperty('--project-steps', markers.length - 1);
-markers.forEach((marker, index) => {
-  marker.style.gridRowStart = index + 1;
+// Close the menu when the browser restores a page from its history cache.
+window.addEventListener('pageshow', event => {
+  if (event.persisted && document.body.classList.contains('menu-open')) setMenu(false);
 });
 
-function updateProject() {
-  // Fastgjort skifter kortet halvvejs mellem to markører, ellers midt på skærmen.
-  const threshold = showcase.hasAttribute('data-pinned')
-    ? (markers[1].getBoundingClientRect().top - markers[0].getBoundingClientRect().top) / 2
-    : document.documentElement.clientHeight / 2;
-  let current = 0;
-  markers.forEach((marker, index) => {
-    if (marker.getBoundingClientRect().top <= threshold) current = index;
-  });
-  indicators.forEach((link, index) => {
-    panels[index].toggleAttribute('data-current', index === current);
-    if (index === current) link.setAttribute('aria-current', 'step');
-    else link.removeAttribute('aria-current');
-  });
+// Each showcase reads its own markers, panels and indicators.
+// Homepage: markers occupy one grid row each, while all panels share the sticky area.
+// .project-showcase--stack (case results): each panel sticks, and the next one scrolls up over it.
+function setupShowcase(showcase) {
+  const markers = [...showcase.querySelectorAll('[data-project-marker]')];
+  const panels = markers.map(marker => marker.nextElementSibling);
+  const indicators = [...showcase.querySelectorAll('.project-pagination a')];
+  const stacked = showcase.classList.contains('project-showcase--stack');
+  const pinAttribute = stacked ? 'data-stacked' : 'data-pinned';
+  // Only the homepage has a call to action directly after the showcase.
+  const cta = showcase.nextElementSibling?.matches('.projects__cta') ? showcase.nextElementSibling : null;
+  if (!stacked) {
+    showcase.style.setProperty('--project-steps', markers.length - 1);
+    markers.forEach((marker, index) => {
+      marker.style.gridRowStart = index + 1;
+    });
+  }
+
+  function updateProject() {
+    // Homepage: the card changes halfway between two markers. Stack: when the next panel covers half the screen.
+    // Without pinning, the change happens in the middle of the screen.
+    let threshold = document.documentElement.clientHeight / 2;
+    if (showcase.hasAttribute('data-pinned')) {
+      threshold = (markers[1].getBoundingClientRect().top - markers[0].getBoundingClientRect().top) / 2;
+    } else if (showcase.hasAttribute('data-stacked') && getComputedStyle(panels[0]).position === 'sticky') {
+      threshold = Number.parseFloat(getComputedStyle(panels[0]).top) + panels[0].offsetHeight / 2;
+    }
+    let current = 0;
+    markers.forEach((marker, index) => {
+      if (marker.getBoundingClientRect().top <= threshold) current = index;
+    });
+    indicators.forEach((link, index) => {
+      if (!stacked) panels[index].toggleAttribute('data-current', index === current);
+      if (index === current) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  // Ved stor tekst eller zoom skal også den nederste del af kortet kunne nås.
+  function updateProjectLayout() {
+    const fits = panels.every(panel => {
+      const viewportHeight = Number.parseFloat(getComputedStyle(panel).minHeight);
+      return panel.offsetHeight <= Math.ceil(viewportHeight);
+    });
+    showcase.toggleAttribute(pinAttribute, fits);
+    if (cta) {
+      // Træk knappen op over den tomme plads under sidste kort, så afstanden følger CSS'ens padding.
+      const lastPanel = panels[panels.length - 1];
+      const emptySpace = lastPanel.getBoundingClientRect().bottom
+        - lastPanel.querySelector('.project-card').getBoundingClientRect().bottom;
+      cta.style.marginTop = fits ? `-${Math.max(0, emptySpace)}px` : '';
+    }
+    updateProject();
+  }
+
+  const panelSizes = new ResizeObserver(updateProjectLayout);
+  panels.forEach(panel => panelSizes.observe(panel));
+  window.addEventListener('scroll', updateProject, { passive: true });
+  window.addEventListener('resize', updateProjectLayout);
+  window.addEventListener('pageshow', updateProjectLayout);
+  updateProjectLayout();
 }
 
-// Ved stor tekst eller zoom skal også den nederste del af kortet kunne nås.
-function updateProjectLayout() {
-  const fits = panels.every(panel => {
-    const viewportHeight = Number.parseFloat(getComputedStyle(panel).minHeight);
-    return panel.offsetHeight <= Math.ceil(viewportHeight);
-  });
-  showcase.toggleAttribute('data-pinned', fits);
-  // Træk knappen op over den tomme plads under sidste kort, så afstanden følger CSS'ens padding.
-  const lastPanel = panels[panels.length - 1];
-  const emptySpace = lastPanel.getBoundingClientRect().bottom
-    - lastPanel.querySelector('.project-card').getBoundingClientRect().bottom;
-  cta.style.marginTop = fits ? `-${Math.max(0, emptySpace)}px` : '';
-  updateProject();
+document.querySelectorAll('.project-showcase').forEach(setupShowcase);
+
+// Horizontal card track (mobile): the progress bar follows the native scroll position.
+function setupCardTrack(track) {
+  const viewport = track.querySelector('.card-track__viewport');
+  const progress = track.querySelector('.card-track__progress');
+
+  function updateTrack() {
+    const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+    const scrollable = maxScroll > 1;
+    // Only a scrollable track needs to be reachable with the keyboard (arrow keys scroll it).
+    if (scrollable) viewport.tabIndex = 0;
+    else viewport.removeAttribute('tabindex');
+    progress.style.setProperty('--progress', scrollable ? String(Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll))) : '0');
+  }
+
+  viewport.addEventListener('scroll', updateTrack, { passive: true });
+  new ResizeObserver(updateTrack).observe(viewport);
+  updateTrack();
 }
 
-const panelSizes = new ResizeObserver(updateProjectLayout);
-panels.forEach(panel => panelSizes.observe(panel));
-window.addEventListener('scroll', updateProject, { passive: true });
-window.addEventListener('resize', updateProjectLayout);
-window.addEventListener('pageshow', updateProjectLayout);
-updateProjectLayout();
+document.querySelectorAll('[data-card-track]').forEach(setupCardTrack);
 
 // Formularen simulerer prototypeforløbet lokalt. Ingen beskeder sendes eller gemmes.
 const form = document.querySelector('[data-contact-form]');
-const submit = form.querySelector('button');
-const status = form.querySelector('[role="status"]');
-const fields = [...form.querySelectorAll('input, textarea')];
-const requiredMessages = {
-  'first-name': 'Skriv dit fornavn.',
-  'last-name': 'Skriv dit efternavn.',
-  email: 'Skriv din e-mailadresse.',
-  message: 'Skriv en besked.'
-};
+if (form) setupContactForm(form);
 
-function validateField(field) {
-  let message = '';
-  if (!field.value.trim()) message = requiredMessages[field.id];
-  else if (field.validity.typeMismatch) message = 'Skriv en gyldig e-mailadresse.';
-  field.setAttribute('aria-invalid', String(Boolean(message)));
-  document.getElementById(field.id + '-error').textContent = message;
-  return !message;
-}
+function setupContactForm(form) {
+  const submit = form.querySelector('button');
+  const status = form.querySelector('[role="status"]');
+  const fields = [...form.querySelectorAll('input, textarea')];
+  const requiredMessages = {
+    'first-name': 'Skriv dit fornavn.',
+    'last-name': 'Skriv dit efternavn.',
+    email: 'Skriv din e-mailadresse.',
+    message: 'Skriv en besked.'
+  };
 
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  const invalid = fields.filter(field => !validateField(field));
-  if (invalid.length) {
-    invalid[0].focus();
-    return;
+  function validateField(field) {
+    let message = '';
+    if (!field.value.trim()) message = requiredMessages[field.id];
+    else if (field.validity.typeMismatch) message = 'Skriv en gyldig e-mailadresse.';
+    field.setAttribute('aria-invalid', String(Boolean(message)));
+    document.getElementById(field.id + '-error').textContent = message;
+    return !message;
   }
-  status.textContent = 'Tak for din besked!';
-  const check = document.createElement('img');
-  check.src = 'images/check.svg';
-  check.alt = '';
-  status.append(check);
-  status.tabIndex = -1;
-  status.focus({ preventScroll: true });
-  submit.hidden = true;
-});
 
-form.addEventListener('input', event => {
-  status.replaceChildren();
-  submit.hidden = false;
-  if (event.target.getAttribute('aria-invalid') === 'true') validateField(event.target);
-});
-submit.disabled = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const invalid = fields.filter(field => !validateField(field));
+    if (invalid.length) {
+      invalid[0].focus();
+      return;
+    }
+    status.textContent = 'Tak for din besked!';
+    const check = document.createElement('img');
+    check.src = 'images/check.svg';
+    check.alt = '';
+    status.append(check);
+    status.tabIndex = -1;
+    status.focus({ preventScroll: true });
+    submit.hidden = true;
+  });
+
+  form.addEventListener('input', event => {
+    status.replaceChildren();
+    submit.hidden = false;
+    if (event.target.getAttribute('aria-invalid') === 'true') validateField(event.target);
+  });
+  submit.disabled = false;
+}

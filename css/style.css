@@ -61,6 +61,11 @@
   --gutter: clamp(20px, 5.42vw, 78px);
   --gap: 20px;
   --pill: 50px;
+  --shadow-m: 0 8px 28px #14142b1a;
+  --shadow-l: 0 14px 42px #14142b24;
+  /* Frame around case screenshots. Dark mode uses the softer border, as in Figma. */
+  --shot-border: var(--strong-border);
+  --track: #d9d9d9;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -78,6 +83,7 @@
   --hero-shape: url("../images/hero-shape-dark.svg");
   --about-shape: url("../images/about-shape-dark.svg");
   --dots: rgba(242, 238, 245, .06);
+  --shot-border: var(--border);
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--text); font: 400 1rem/1.5 var(--mono); overflow-wrap: break-word; }
@@ -154,14 +160,14 @@ strong { font-weight: 700; }
 .services { padding-block: clamp(96px,10.9vw,157px); }
 .services__grid { max-width: 820px; display: grid; grid-template-columns: repeat(2,1fr); gap: 14px 20px; margin: 58px auto 0; }
 /* Prikmønster bag projekterne og kontaktsektionen */
-.contact, .projects::before {
+.contact, .projects::before, .case-results::before {
   background-image: radial-gradient(var(--dots) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
 }
 /* Projekternes prikker ligger fast i vinduet, så de står stille, mens karrusellen scroller.
    clip-path holder det faste lag inden for sektionen. */
-.projects { clip-path: inset(0); }
-.projects::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.projects, .case-results { clip-path: inset(0); }
+.projects::before, .case-results::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .projects__intro { padding-block: 74px 48px; text-align: center; }
 .projects__intro p { margin: 18px auto 0; color: var(--muted); }
 .project-showcase {

@@ -1,6 +1,6 @@
 # Charlotte Carstens’ portfolio
 
-Åbn `index.html` i PhpStorms browser-preview. Forsiden består af statisk HTML med fælles designværdier i `css/style.css` og interaktioner i `js/script.js`. Portrætter, illustrationer, projektbilleder og ikoner ligger i `images/`. Skrifttyperne og deres licenser ligger i `assets/fonts/`.
+Åbn `index.html` i PhpStorms browser-preview. Forsiden og casesiden `mokkabar.html` består af statisk HTML med fælles designværdier i `css/style.css` og fælles interaktioner i `js/script.js`. Casesider indlæser desuden `css/case.css`, som indeholder casekomponenterne og MokkaBars billedkompositioner. Portrætter, illustrationer, projektbilleder og ikoner ligger i `images/`. Skrifttyperne og deres licenser ligger i `assets/fonts/`.
 
 ## Komponenter
 
@@ -19,12 +19,32 @@
 | `.social-links`, `.site-footer`, `.logo` | Profillinks, sidefod og CC-link til toppen. |
 | `.visually-hidden`, `.skip-link` | Tilgængelige feltetiketter og tastaturgenvej til hovedindholdet. |
 
+### Casekomponenter (`css/case.css`)
+
+Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
+
+| Klasse | Anvendelse |
+| --- | --- |
+| `.text-link--back` | “Alle projekter” med venstrepil. Linker eksplicit til `index.html#projekter`. |
+| `.case-hero` | Casens intro: tilbagelink, H1, intro, handlinger (genbruger `.hero__actions`) og billede. På mobil står billedet før teksten. |
+| `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant. |
+| `.case-meta` | Projektfakta i en definitionsliste: vandret på desktop, to kolonner på mobil. |
+| `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
+| `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. |
+| `.project-showcase--stack` | Variant af projektsekvensen: hvert panel bliver sticky, og det næste glider op over det. Genbruger `.project-panel`, `.project-marker` og `.project-pagination`. |
+| `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer som `--design`, `--access` og `--performance`. |
+| `.case-actions`, `.case-reflection` | Gentagne projekthandlinger og refleksionssektionen. |
+
 H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold i 18/24 px. Mobilens sektionsoverskrifter bruger JetBrains Mono ExtraBold, mens korttitlerne bevarer PT Sans.
 
 ## Interaktioner
 
 - Første besøg starter i lyst tema. Sol-/måneknappen skifter tema på den åbne side. Det valgte tema gendannes fra `localStorage`, når lageret er tilgængeligt.
 - Projektmarkørerne fordeler scrollafstanden, mens kortene deler samme sticky position. Når næste markør passerer midten af vinduet, skifter kort og indikator direkte. Korte vinduer og kort, der vokser ud over vinduets højde, bruger almindelig sidescroll.
+- Casens resultater bruger samme JavaScript (`setupShowcase`) i stak-varianten. Hvert resultat fylder én vindueshøjde og bliver sticky, mens det næste scroller op over det. Indikatoren skifter, når næste resultat dækker halvdelen af vinduet. Korte vinduer og stor zoom bruger almindelig sidescroll.
+- Opgavekortene scroller vandret på mobil med native scroll. Fremdriftsbjælken følger scrollpositionen, og rækken kan nås med tabulatortasten og scrolles med piletasterne.
 - Hover giver kompetencebokse og værktøjskort den kraftigere kant fra Figma. Projektkortenes bagbillede bruger Figmas bevægelse på 300 ms. Ved reduceret bevægelse vises billedet med det samme.
 - Kontaktformularen simulerer prototypens kvittering lokalt. JavaScript kontrollerer felterne, stopper indsendelsen og viser “Tak for din besked!”. Beskeder hverken sendes eller gemmes. Redigering gør knappen tilgængelig igen.
-- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html`. Søg efter `TODO(mokkabar)`, `TODO(naturklar)`, `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
+- Temavalget gemmes under nøglen `portfolio-theme` og følger med mellem forsiden og casesiden.
+- MokkaBars destinationer er verificeret: live website `https://cappuccinocat.github.io/coffee-shop/` og GitHub `https://github.com/cappuccinocat/coffee-shop`.
+- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html` og `mokkabar.html`. Søg efter `TODO(naturklar)`, `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.

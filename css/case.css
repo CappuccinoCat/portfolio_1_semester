@@ -1,0 +1,241 @@
+/* Case-study pages. Loaded after style.css, which holds the shared tokens and components.
+   The first part contains reusable case components. The last part only places MokkaBar's screenshots. */
+
+/* Back link: "Alle projekter" with a left arrow */
+.text-link--back { gap: 8px; padding-block: 20px; font-size: 1.125rem; line-height: 1.444; }
+.text-link--back span { text-decoration: underline; text-underline-offset: .2em; }
+.text-link--back:hover span { text-decoration-thickness: 2px; }
+
+/* Case hero */
+.case-hero { overflow: clip; background: var(--surface); }
+.case-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 653fr) minmax(0, 613fr);
+  grid-template-areas: "back ." "copy art" "arrow .";
+  column-gap: 18px;
+  padding-block: 59px 45px;
+}
+.case-hero__back { grid-area: back; justify-self: start; }
+.case-hero__copy { grid-area: copy; align-self: center; margin-top: 81px; }
+.case-hero .intro-text { max-width: 600px; margin-top: 16px; }
+.case-hero .hero__actions { margin-top: 68px; }
+.case-hero__art { grid-area: art; position: relative; isolation: isolate; margin-top: 81px; }
+/* The background circle behind the screenshots */
+.case-hero__art::before {
+  content: ""; position: absolute; z-index: -1;
+  left: 11.93%; top: -11.23%; width: 95.42%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--faded);
+}
+.case-hero__arrow { grid-area: arrow; width: 40px; height: auto; margin: 69px 0 0 50.8%; }
+
+/* Screenshot stack: the back card tilts out on hover (Figma variant "hover") */
+.screenshot-stack { position: relative; aspect-ratio: 612 / 454; }
+.screenshot-stack__back, .screenshot-stack__front {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border: 1px solid var(--strong-border); background: var(--card);
+}
+.screenshot-stack__back { object-fit: cover; transform: var(--stack-back-transform, none); }
+.screenshot-stack__front { display: block; overflow: hidden; box-shadow: var(--stack-shadow, none); }
+.screenshot-stack__front img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+@media (hover: hover) {
+  .screenshot-stack:hover {
+    --stack-back-transform: translate(-2.17%, -19.5%) rotate(-3.34deg);
+    --stack-shadow: var(--shadow-l);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .screenshot-stack__back { transition: transform 300ms ease-out; }
+  .screenshot-stack__front { transition: box-shadow 300ms ease-out; }
+}
+
+/* Project facts */
+.case-meta { background: var(--faded); padding-block: 52px 64px; }
+.case-meta__list { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
+.case-meta__list dt { font-size: 1.125rem; font-weight: 800; line-height: 1.222; }
+.case-meta__list dd { margin-top: 5px; }
+
+/* Brief: info boxes in a row on desktop, a horizontal track on mobile */
+.case-brief { overflow-x: clip; padding-block: 176px 236px; }
+.info-box--compact { min-height: 180px; }
+.card-track { position: relative; isolation: isolate; max-width: 1240px; margin: 82px auto 0; }
+.card-track__idea {
+  position: absolute; z-index: -1; right: max(-80px, calc(var(--gutter) * -1)); bottom: calc(100% - 9px);
+  width: 131px; height: auto; aspect-ratio: 157 / 176; object-fit: cover; transform: rotate(20.36deg);
+}
+.card-track__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.card-track__progress { display: none; }
+
+/* Process: horizontal steps with dashed connectors, vertical on mobile */
+.case-process { background: var(--surface); padding-block: 124px 170px; }
+.process { max-width: 1276px; margin: 92px auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.process__step { position: relative; display: grid; justify-items: center; align-content: start; padding-inline: 8px; text-align: center; }
+.process__number {
+  display: grid; place-items: center; width: 70px; height: 70px;
+  border: 1px solid var(--border); border-radius: var(--pill);
+  color: var(--muted); font-size: 1.875rem; line-height: 1.6;
+}
+.process__step h3 { margin-top: 24px; }
+.process__step p { max-width: 264px; margin-top: 10px; }
+.process__step:not(:last-child)::after {
+  content: ""; position: absolute; top: 35px; left: calc(50% + 65px); right: calc(-50% + 67px); height: 1px;
+  background: repeating-linear-gradient(90deg, var(--process-line, var(--muted)) 0 7.8px, transparent 7.8px 15.6px);
+}
+@media (hover: hover) {
+  .process__step:hover { --process-line: var(--strong-border); }
+  .process__step:hover .process__number { border-color: var(--strong-border); color: var(--text); }
+}
+
+/* Results: reuses .project-showcase. The --stack modifier lets each panel stick
+   while the next one scrolls up over it. JavaScript sets data-stacked when the panels fit. */
+.case-results__intro { padding-block: 98px 64px; text-align: center; }
+.case-results__intro p { max-width: 734px; margin: 19px auto 0; color: var(--muted); font-size: 1.125rem; line-height: 1.444; }
+.project-showcase--stack .project-panel { padding-inline: max(var(--gutter), 60px); }
+@media (min-height: 591px) {
+  .project-showcase--stack[data-stacked] .project-panel { position: sticky; top: var(--header-height); }
+  /* Equal heights, so the card on top fully covers the one below. */
+  .project-showcase--stack[data-stacked] .result-card { min-height: min(667px, calc(var(--project-height) - 48px)); }
+}
+
+.result-card {
+  width: 100%; max-width: 1272px;
+  display: grid; grid-template-columns: minmax(0, 683fr) minmax(0, 410fr); align-items: center; column-gap: clamp(24px, 3.4vw, 48px);
+  padding: 28px clamp(24px, 7vw, 100px) 28px 31px;
+  background: var(--background); border: 1px solid var(--border);
+}
+.result-card__media {
+  position: relative; margin: 0;
+  /* Shrinks the composition on low screens, so the card stays within the viewport. */
+  width: min(100%, var(--media-width), calc((var(--project-height) - 106px) * var(--media-ratio)));
+  aspect-ratio: var(--media-ratio);
+}
+.result-card__shot {
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
+  object-fit: cover; object-position: var(--focus, center top); background: var(--card);
+}
+.result-card__shot--desktop, .result-card__shot--after { border: 1px solid var(--shot-border); }
+.result-card__shot--phone { border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-m); }
+.result-card__arrow { position: absolute; height: auto; }
+.result-card__text p { margin-top: 26px; font-size: 1.125rem; line-height: 1.444; }
+.result-card__text h3 + p { margin-top: 18px; }
+
+/* Repeated project actions below the results */
+.case-actions { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 50px var(--gutter) 88px; }
+
+/* Reflection */
+.case-reflection { background: var(--faded); padding-block: 73px; text-align: center; }
+.case-reflection p { max-width: 913px; margin: 52px auto 0; font-size: 1.125rem; line-height: 1.444; }
+.case-reflection .text-link--back { margin-top: 45px; }
+
+/* MokkaBar: screenshot compositions measured from Figma (percent of the composition box) */
+.result-card--design { --media-width: 506px; --media-ratio: .8282; }
+.result-card--design .result-card__shot--desktop { --x: 0%; --y: 0%; --w: 77.08%; --h: 100%; --focus: right top; }
+.result-card--design .result-card__shot--phone { --x: 70.16%; --y: 22.75%; --w: 29.84%; --h: 54.5%; box-shadow: -13px 8px 28px #14142b1a; }
+
+.result-card--access { --media-width: 516px; --media-ratio: .9365; }
+.result-card--access .result-card__shot--desktop { --x: 0%; --y: 0%; --w: 70.54%; --h: 90.2%; --focus: left top; }
+.result-card--access .result-card__shot--phone { --x: 55.23%; --y: 46.1%; --w: 44.77%; --h: 53.9%; }
+
+.result-card--performance { --media-width: 590px; --media-ratio: 1.1683; }
+.result-card--performance .result-card__shot--before { --x: 0%; --y: 9.11%; --w: 53.05%; --h: 60%; border: 1px solid var(--border); }
+.result-card--performance .result-card__shot--after { --x: 42.2%; --y: 12.28%; --w: 57.8%; --h: 59.4%; overflow: hidden; box-shadow: var(--shadow-m); }
+.result-card--performance .result-card__shot--after img { position: absolute; left: -21.03%; top: -9.78%; width: 142.05%; max-width: none; height: auto; }
+.result-card--performance .result-card__shot--code { --x: 26.61%; --y: 60.79%; --w: 42.54%; --h: 39.21%; box-shadow: 0 -8px 28px #14142b1c; }
+[data-theme="dark"] .result-card--performance .result-card__shot--code { border: 1px solid var(--border); }
+.result-card--performance .result-card__arrow { left: 39.66%; top: 0; width: 22.2%; }
+
+@media (max-width: 1080px) {
+  .case-meta__list { justify-content: flex-start; column-gap: 48px; }
+  .result-card__text p { font-size: 1rem; line-height: 1.5; }
+}
+
+@media (max-width: 700px) {
+  .text-link--back { font-size: .875rem; line-height: 1.43; }
+  .case-reflection .text-link--back { font-size: 1.125rem; line-height: 1.444; }
+
+  .case-hero__inner {
+    width: calc(100% - 36px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "back" "art" "copy";
+    padding-block: 0 54px;
+  }
+  .case-hero__art { margin: 27px 5px 0; }
+  .case-hero__art::before { left: 58%; top: -22.4%; width: 61.4%; }
+  .case-hero__copy { margin-top: 47px; }
+  .case-hero .intro-text { margin-top: 9px; }
+  .case-hero .hero__actions { margin-top: 42px; }
+  /* Unequal widths as in Figma, so "Live website" stays on one line on narrow phones. */
+  .case-hero .hero__actions .button { flex: 1 1 auto; white-space: nowrap; }
+  .case-hero__arrow { display: none; }
+  .screenshot-stack { aspect-ratio: 355 / 219; }
+  .screenshot-stack__back { display: none; }
+
+  .case-meta { padding-block: 18px; }
+  .case-meta__list {
+    width: 100%; display: grid; grid-template-columns: minmax(0, 217fr) minmax(0, 157fr);
+    gap: 44px 8px; padding-left: 20px;
+  }
+  .case-meta__list div { padding-right: 20px; }
+  .case-meta__list dt { font-size: 1rem; line-height: 1.25; }
+  .case-meta__list dd { font-size: .75rem; line-height: 1.333; }
+
+  .case-brief { padding-block: 70px 99px; }
+  .card-track { margin-top: 74px; }
+  .card-track__idea { right: auto; left: -9px; bottom: calc(100% - 16px); width: 82px; transform: rotate(-7.49deg); }
+  /* The track scrolls natively inside the section. Snap points keep each card aligned. */
+  .card-track__viewport {
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .card-track__viewport::-webkit-scrollbar { display: none; }
+  .card-track__list { display: flex; width: max-content; }
+  .card-track__list .info-box { width: min(315px, calc(100vw - 2 * var(--gutter) - 30px)); scroll-snap-align: start; }
+  .card-track__list h3 { font-family: var(--mono); font-size: 1rem; font-weight: 800; line-height: 1.875; }
+  .card-track__list p { font-size: .875rem; line-height: 1.43; }
+  .card-track__progress { display: block; position: relative; width: 98px; height: 12px; margin: 42px auto 0; border-radius: 20px; background: var(--track); }
+  .card-track__progress span {
+    position: absolute; inset-block: 0; left: 0; width: 55%; border-radius: inherit; background: var(--accent);
+    transform: translateX(calc(var(--progress, 0) * 81.48%));
+  }
+
+  .case-process { padding-block: 81px; }
+  .process { grid-template-columns: minmax(0, 1fr); gap: 23px; margin-top: 94px; }
+  .process__step:not(:last-child)::after {
+    position: static; width: 1px; height: 187px; margin-top: 24px;
+    background: repeating-linear-gradient(180deg, var(--process-line, var(--muted)) 0 7.8px, transparent 7.8px 15.6px);
+  }
+
+  .case-results__intro { padding-block: 98px 80px; }
+  .case-results__intro p { margin-top: 23px; font-size: 1rem; line-height: 1.5; }
+  .project-showcase--stack .project-panel { padding-inline: var(--gutter); }
+  .result-card { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; padding: 24px; }
+  .result-card__media { width: 100%; }
+  .result-card__text { margin-top: 27px; }
+  .result-card__text p { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
+  .result-card__text h3 + p { margin-top: 18px; }
+  .case-actions { padding: 77px var(--gutter) 121px; }
+  .case-actions .button { min-height: 56px; padding: 16px 36px; font-size: .875rem; }
+  .case-actions .button img { width: 24px; }
+
+  .case-reflection { padding-block: 84px 113px; }
+  .case-reflection p { margin-top: 52px; }
+  .case-reflection__break { display: block; height: 26px; }
+  .case-reflection .text-link--back { margin-top: 63px; }
+
+  .result-card--access { --media-ratio: 1.1362; }
+  .result-card--access .result-card__shot--desktop { --w: 78.86%; --h: 100%; --focus: center top; }
+  .result-card--access .result-card__shot--phone { --x: 52.05%; --y: 21.5%; --w: 47.95%; --h: 70.6%; }
+  .result-card--performance { --media-ratio: 1.1298; }
+  .result-card--performance .result-card__shot--before { --y: 14.39%; --w: 63.01%; --h: 68.8%; }
+  .result-card--performance .result-card__shot--after { --x: 31.37%; --y: 21.05%; --w: 68.62%; --h: 68.14%; }
+  .result-card--performance .result-card__shot--code { --x: 15.84%; --y: 73.33%; --w: 31.68%; --h: 26.67%; }
+  .result-card--performance .result-card__arrow { left: 47.2%; width: 31.06%; }
+}
+
+@media (min-width: 701px) and (max-height: 590px) {
+  /* Natural flow on short screens: the composition keeps its own size. */
+  .result-card__media { width: min(100%, var(--media-width)); }
+}
+@media (max-width: 700px) and (min-height: 591px) {
+  .project-showcase--stack[data-stacked] .result-card { min-height: calc(var(--project-height) - 48px); }
+}
