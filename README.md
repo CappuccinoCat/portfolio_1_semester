@@ -12,7 +12,7 @@
 | `.text-link` | Teksthandling med pil på projektkortet. |
 | `.info-box`, `.icon-card` | Kompetence med ikon, overskrift og tekst, eller kompakt værktøjskort med ikon og navn. |
 | `.project-showcase`, `.project-panel`, `.project-card` | Projektsekvens, præsentation i vinduets højde og kort med billede, titel, metadata og handlinger. |
-| `.project-marker`, `.project-pagination` | Ankermål i dokumentets normale flow og desktopindikatorer. |
+| `.project-marker` | Ankermål i dokumentets normale flow (fx `#mokkabar`). Et link til markøren placerer kortet midt i vinduet. |
 | `.project-card__preview` | Projektets dekorative bagbillede, der kommer frem ved hover eller synligt tastaturfokus på desktop. |
 | `.intro-text`, `.profile-facts` | Fremhævet introduktion og personlige oplysninger i en definitionsliste. |
 | `.contact-form`, `.form-field` | Kontaktformular med tilknyttede fejlbeskeder. `--name` placerer navnefelterne side om side. |
@@ -31,7 +31,7 @@ Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
 | `.case-meta` | Projektfakta i en definitionsliste: vandret på desktop, to kolonner på mobil. |
 | `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
 | `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. |
-| `.project-showcase--results` | Projektsekvensen brugt til casens resultater med bredere sidemargen. Genbruger `.project-panel`, `.project-marker` og `.project-pagination`. |
+| `.project-showcase--results` | Projektsekvensen brugt til casens resultater med bredere sidemargen. Genbruger `.project-panel` og `.project-marker`. |
 | `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer som `--design`, `--access` og `--performance`. |
 | `.case-actions`, `.case-reflection` | Gentagne projekthandlinger og refleksionssektionen. |
 
@@ -40,7 +40,7 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 ## Interaktioner
 
 - Første besøg starter i lyst tema. Sol-/måneknappen skifter tema på den åbne side. Det valgte tema gendannes fra `localStorage`, når lageret er tilgængeligt.
-- Projektsekvensen (`setupShowcase`) bruges både til forsidens projekter og casens resultater. Hvert kort ligger i sit eget panel på én vindueshøjde og scroller med siden. Scrollpositionen styrer løbende, hvor tydeligt kortet er. Kortet i midten af vinduet står helt klart. Over og under midten toner kortet ud, bliver lidt mindre og flytter sig lidt ekstra. Indikatoren viser kortet nærmest midten og linker til markøren før panelet. Ved reduceret bevægelse står alle kort helt klart. Kort, der er højere end vinduet, fx ved stor zoom, toner ikke ud.
+- Projektsekvensen (`setupShowcase`) bruges både til forsidens projekter og casens resultater. Kortene scroller med siden og står så tæt, at det næste kort titter frem i bunden af vinduet. Afstanden styres af `--project-gap`, og pladsen til det næste kort af `--project-peek`. Begge sidder på `.project-showcase` med mindre værdier på lave skærme og mobil. Billederne skaleres ned efter den plads, der er tilbage. Scrollpositionen styrer løbende, hvor tydeligt kortet er: kortet i midten af vinduet står helt klart, og over og under midten toner kortet ned og bliver lidt mindre. Et kort med tastaturfokus står altid klart. Ved reduceret bevægelse står alle kort helt klart, og kort, der er højere end vinduet, fx ved stor zoom, toner ikke ned.
 - Opgavekortene scroller vandret på mobil med native scroll. Fremdriftsbjælken følger scrollpositionen, og rækken kan nås med tabulatortasten og scrolles med piletasterne.
 - Hover giver kompetencebokse og værktøjskort den kraftigere kant fra Figma. Projektkortenes bagbillede bruger Figmas bevægelse på 300 ms. Ved reduceret bevægelse vises billedet med det samme.
 - Kontaktformularen simulerer prototypens kvittering lokalt. JavaScript kontrollerer felterne, stopper indsendelsen og viser “Tak for din besked!”. Beskeder hverken sendes eller gemmes. Redigering gør knappen tilgængelig igen.

@@ -99,8 +99,9 @@
 }
 .result-card__media {
   position: relative; margin: 0;
-  /* Shrinks the composition on low screens, so the card fits in the view with the next card peeking up below. */
-  width: min(100%, var(--media-width), calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 58px) * var(--media-ratio)));
+  /* Shrinks the composition on low screens, so the card fits in the view with the next card peeking up below.
+     At least 300 px wide; below that the peek gets smaller instead. */
+  width: min(100%, var(--media-width), max(300px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 58px) * var(--media-ratio))));
   aspect-ratio: var(--media-ratio);
 }
 .result-card__shot {
@@ -205,7 +206,7 @@
   .project-showcase--results .project-panel { padding-inline: var(--gutter); }
   .result-card { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; padding: 24px; }
   /* The text sits below the image, so the image leaves room for it and for the next card. */
-  .result-card__media { width: min(100%, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 260px) * var(--media-ratio))); margin-inline: auto; }
+  .result-card__media { width: min(100%, max(200px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 260px) * var(--media-ratio)))); margin-inline: auto; }
   .result-card__text { margin-top: 27px; }
   .result-card__text p { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
   .result-card__text h3 + p { margin-top: 18px; }

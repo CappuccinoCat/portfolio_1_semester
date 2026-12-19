@@ -174,12 +174,16 @@ strong { font-weight: 700; }
   --project-height: 100vh;
   --project-height: 100svh;
   /* Space between two cards: small enough that the next card peeks up at the bottom of the view. */
-  --project-gap: 32px;
+  --project-gap: 114px;
   /* Room kept free above and below the middle card; the next card shows in the lower part of it. */
   --project-peek: 80px;
   position: relative;
   isolation: isolate;
   overflow-x: clip;
+}
+/* Lower screens: less space between the cards, so the cards keep a useful size and the next one still peeks up. */
+@media (max-height: 860px) {
+  .project-showcase { --project-gap: 56px; --project-peek: 64px; }
 }
 .project-marker { height: 0; }
 /* The cards scroll with the page, one after the other. */
@@ -207,9 +211,12 @@ strong { font-weight: 700; }
 .project-card__media { position: relative; isolation: isolate; }
 .project-card__image { display: block; aspect-ratio: 1058 / 501; max-height: 64vh; max-height: 64svh; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--card); box-shadow: var(--preview-shadow, none); }
 .project-card__image img { width: 100%; }
-/* Leaves room for the next card to peek up below. Very low screens keep the larger image. */
+/* Leaves room for the next card to peek up below: the whole card narrows with the image, so the
+   screenshot keeps its proportions. At least 560 px wide; below that the peek gets smaller instead.
+   Very low screens keep the larger image. */
 @media (min-height: 591px) {
-  .project-card__image { max-height: min(64svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - var(--caption-space, 120px))); }
+  .project-card { width: min(82%, 1058px, max(560px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - var(--caption-space, 120px)) * 1058 / 501))); }
+  .project-card__image { max-height: none; }
 }
 .project-card__preview { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transform: var(--preview-transform, none); }
 .project-card__preview img { position: relative; top: var(--preview-crop); width: 100%; }
@@ -234,20 +241,9 @@ strong { font-weight: 700; }
 .project-card__caption { min-height: 114px; padding: 22px 30px; display: flex; align-items: center; justify-content: space-between; gap: var(--gap); }
 .project-card__caption p { margin-top: 5px; }
 .project-card__actions { display: flex; align-items: center; gap: 28px; }
+/* "Læs mere" stays on one line in narrower cards. */
+.project-card__actions .text-link { white-space: nowrap; }
 .text-link { font-size: .875rem; }
-.project-pagination {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  padding-block: max(0px, calc(50vh - 60px));
-  padding-block: max(0px, calc(50svh - 60px));
-}
-.project-pagination nav {
-  position: sticky; top: calc(50vh - 60px); top: calc(50svh - 60px);
-  display: grid; width: 38px; margin-left: auto;
-  margin-right: max(2%, calc((100% - 1340px)/2)); pointer-events: auto;
-}
-.project-pagination a { width: 38px; min-height: 36px; display: grid; place-items: center; }
-.project-pagination a::before { content: ""; width: 17px; height: 17px; background: var(--faded); border: 1px solid var(--muted); border-radius: var(--pill); }
-.project-pagination a[aria-current]::before { background: var(--primary); border-color: transparent; height: 44px; }
 /* Ligger over det fastgjorte panel, når knappen trækkes op mod sidste kort. */
 .projects__cta { position: relative; z-index: 2; text-align: center; padding: 120px var(--gutter) 98px; }
 .about, .tools { background: var(--surface); }
@@ -347,9 +343,9 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
   .services__grid { grid-template-columns: 1fr; max-width: 400px; gap: 16px; margin-top: 58px; }
   .projects__intro { padding-block: 68px 32px; }
   .projects__intro p { font-size: .875rem; }
-  .project-pagination { display: none; }
   .project-card { width: min(100%,430px); }
   .project-card__idea { width: 29%; left: 6%; }
+  .project-panel:has(.project-card__idea) { padding-top: 24%; }
   .project-card__preview { display: none; }
   .project-card__image { aspect-ratio: 362 / 375; max-height: 53svh; box-shadow: none; }
   .project-card__caption { flex-direction: column; align-items: stretch; justify-content: center; min-height: 204px; gap: 22px; padding: 20px 16px; }
@@ -392,6 +388,7 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
 }
 /* Mobile: a smaller peek, and the image shrinks so the next card still shows on low phones. */
 @media (max-width:700px) and (min-height:591px) {
-  .project-showcase { --project-peek: 56px; }
-  .project-card__image { max-height: min(53svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 210px)); }
+  .project-showcase { --project-gap: 64px; --project-peek: 56px; }
+  /* The image keeps the card's full width and is cropped at the bottom, like the original mobile design. */
+  .project-card__image { width: 100%; max-height: min(53svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 210px)); }
 }

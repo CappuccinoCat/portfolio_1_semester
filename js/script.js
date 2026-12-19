@@ -82,11 +82,9 @@ window.addEventListener('pageshow', event => {
 function setupShowcase(showcase) {
   const markers = [...showcase.querySelectorAll('[data-project-marker]')];
   const panels = markers.map(marker => marker.nextElementSibling);
-  const indicators = [...showcase.querySelectorAll('.project-pagination a')];
   // Only the homepage has a call to action directly after the showcase.
   const cta = showcase.nextElementSibling?.matches('.projects__cta') ? showcase.nextElementSibling : null;
   let cards = [];
-  let current = -1;
 
   function updateShowcase() {
     if (document.body.classList.contains('menu-open')) return;
@@ -94,25 +92,13 @@ function setupShowcase(showcase) {
     const viewTop = Math.max(0, header.getBoundingClientRect().bottom);
     const viewHeight = window.innerHeight - viewTop;
     const middle = viewTop + viewHeight / 2;
-    let nearest = 0;
-    let nearestDistance = Infinity;
     panels.forEach((panel, index) => {
       // The marker and the layout sizes give the card's place without its scaling.
       const card = cards[index];
       const distance = (markers[index].getBoundingClientRect().top + card.offset + card.height / 2 - middle) / viewHeight;
-      if (Math.abs(distance) < nearestDistance) {
-        nearest = index;
-        nearestDistance = Math.abs(distance);
-      }
       // Fully clear near the middle, faintest one view away. Cards taller than the view stay clear.
       const amount = card.fits ? Math.min(1, Math.max(0, (Math.abs(distance) - 0.08) / 0.92)) : 0;
       panel.style.setProperty('--fade', amount.toFixed(3));
-    });
-    if (nearest === current) return;
-    current = nearest;
-    indicators.forEach((link, index) => {
-      if (index === current) link.setAttribute('aria-current', 'step');
-      else link.removeAttribute('aria-current');
     });
   }
 
@@ -123,7 +109,7 @@ function setupShowcase(showcase) {
       const height = panel.firstElementChild.offsetHeight;
       return { height, offset: Number.parseFloat(getComputedStyle(panel).paddingTop), fits: height <= viewHeight };
     });
-    // The indicators link to the markers: the margin places the card in the middle of the view.
+    // Links to a marker (e.g. #mokkabar) place the card in the middle of the view.
     markers.forEach((marker, index) => {
       const card = cards[index];
       marker.style.scrollMarginTop = card.fits ? `${(viewHeight - card.height) / 2 - card.offset}px` : '';
