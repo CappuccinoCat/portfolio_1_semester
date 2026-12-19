@@ -137,6 +137,10 @@ img { display: block; max-width: 100%; }
 .button--large img { width: 30px; }
 .logo { font: 800 2.25rem/1 var(--mono); text-decoration: none; }
 html { scroll-padding-top: var(--header-height); }
+/* Interne links (#...) scroller blødt til målet. Ved reduceret bevægelse springer siden direkte. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 .site-header { position: sticky; top: calc(var(--header-shrink) * -1); z-index: 8; background: var(--surface); border-bottom: 1px solid transparent; }
 .site-header[data-scrolled] {
   border-bottom-color: var(--border);
