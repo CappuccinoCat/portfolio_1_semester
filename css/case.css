@@ -85,15 +85,11 @@
   .process__step:hover .process__number { border-color: var(--strong-border); color: var(--text); }
 }
 
-/* Results: reuses .project-showcase. Each result slides in from below as you scroll.
+/* Results: reuses .project-showcase. Each result fades in from below and out at the top as you scroll.
    The --results modifier only widens the panel padding. */
 .case-results__intro { padding-block: 98px 64px; text-align: center; }
 .case-results__intro p { max-width: 734px; margin: 19px auto 0; color: var(--muted); font-size: 1.125rem; line-height: 1.444; }
 .project-showcase--results .project-panel { padding-inline: max(var(--gutter), 60px); }
-@media (min-width: 701px) and (min-height: 591px) {
-  /* Figma's card height, limited to the viewport. */
-  .project-showcase--results[data-pinned] .result-card { min-height: min(667px, calc(var(--project-height) - 48px)); }
-}
 
 .result-card {
   width: 100%; max-width: 1272px;
@@ -103,8 +99,8 @@
 }
 .result-card__media {
   position: relative; margin: 0;
-  /* Shrinks the composition on low screens, so the card stays within the viewport. */
-  width: min(100%, var(--media-width), calc((var(--project-height) - 106px) * var(--media-ratio)));
+  /* Shrinks the composition on low screens, so the card fits in the view with the next card peeking up below. */
+  width: min(100%, var(--media-width), calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 58px) * var(--media-ratio)));
   aspect-ratio: var(--media-ratio);
 }
 .result-card__shot {
@@ -208,7 +204,8 @@
   .case-results__intro p { margin-top: 23px; font-size: 1rem; line-height: 1.5; }
   .project-showcase--results .project-panel { padding-inline: var(--gutter); }
   .result-card { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; padding: 24px; }
-  .result-card__media { width: 100%; }
+  /* The text sits below the image, so the image leaves room for it and for the next card. */
+  .result-card__media { width: min(100%, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 260px) * var(--media-ratio))); margin-inline: auto; }
   .result-card__text { margin-top: 27px; }
   .result-card__text p { margin-top: 24px; font-size: 1rem; line-height: 1.5; }
   .result-card__text h3 + p { margin-top: 18px; }
@@ -234,4 +231,7 @@
 @media (min-width: 701px) and (max-height: 590px) {
   /* Natural flow on short screens: the composition keeps its own size. */
   .result-card__media { width: min(100%, var(--media-width)); }
+}
+@media (max-width: 700px) and (max-height: 590px) {
+  .result-card__media { width: 100%; }
 }

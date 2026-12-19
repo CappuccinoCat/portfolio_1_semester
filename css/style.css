@@ -173,43 +173,30 @@ strong { font-weight: 700; }
 .project-showcase {
   --project-height: 100vh;
   --project-height: 100svh;
-  /* Scrollafstand mellem to projektkort, mens karrusellen er fastgjort. */
-  --project-step: 50vh;
-  --project-step: 50svh;
-  /* Panels next to the active one wait one screen above or below it and slide in as a strip. */
-  --project-travel: 100vh;
-  --project-travel: 100svh;
+  /* Space between two cards: small enough that the next card peeks up at the bottom of the view. */
+  --project-gap: 32px;
+  /* Room kept free above and below the middle card; the next card shows in the lower part of it. */
+  --project-peek: 80px;
   position: relative;
   isolation: isolate;
   overflow-x: clip;
 }
 .project-marker { height: 0; }
+/* The cards scroll with the page, one after the other. */
 .project-panel {
-  min-height: var(--project-height);
-  display: grid; place-items: center; padding: 24px var(--gutter);
+  display: grid; place-items: center; padding: calc(var(--project-gap) / 2) var(--gutter);
 }
-@media (min-height: 591px) {
-  .project-showcase[data-pinned] {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(var(--project-steps), var(--project-step)) var(--project-height);
+/* Room above the first card for the idea sketch, which sticks out above the card's top edge. */
+.project-panel:has(.project-card__idea) { padding-top: min(12%, 154px); }
+/* The card in the middle of the view is clearest. Above and below it fades and shrinks slightly,
+   following the scroll position. JavaScript sets --fade (0–1). */
+@media (prefers-reduced-motion: no-preference) {
+  .project-panel {
+    opacity: calc(1 - var(--fade, 0) * .7);
+    transform: scale(calc(1 - var(--fade, 0) * .08));
   }
-  .project-showcase[data-pinned] .project-marker { grid-column: 1; align-self: start; }
-  .project-showcase[data-pinned] .project-panel {
-    grid-area: 1 / 1 / -1 / 2;
-    position: sticky; top: 0; align-self: start;
-    /* --offset is the panel's distance from the active one (set by JavaScript). */
-    transform: translateY(calc(clamp(-1, var(--offset, 0), 1) * var(--project-travel)));
-  }
-  /* Det aktive kort ligger øverst, så hover rammer det synlige kort og ikke det sidste i stakken. */
-  .project-showcase[data-pinned] .project-panel[data-current] { z-index: 1; }
-  .project-showcase[data-pinned] .project-panel:not([data-current]) { pointer-events: none; }
-}
-/* data-animate is added after the first layout, so the panels do not slide into place on page load. */
-@media (min-height: 591px) and (prefers-reduced-motion: no-preference) {
-  .project-showcase[data-pinned][data-animate] :is(.project-panel, .project-card__idea) {
-    transition: transform 700ms cubic-bezier(.65, 0, .35, 1);
-  }
+  /* A card with keyboard focus is always fully clear. */
+  .project-panel:has(:focus-visible) { opacity: 1; transform: none; }
 }
 .project-card { position: relative; width: min(82%,1058px); background: var(--card); border: 1px solid var(--border); }
 /* Idéskitsen ligger bag kortet og overlapper dets øverste kant som i Figma. */
@@ -220,6 +207,10 @@ strong { font-weight: 700; }
 .project-card__media { position: relative; isolation: isolate; }
 .project-card__image { display: block; aspect-ratio: 1058 / 501; max-height: 64vh; max-height: 64svh; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--card); box-shadow: var(--preview-shadow, none); }
 .project-card__image img { width: 100%; }
+/* Leaves room for the next card to peek up below. Very low screens keep the larger image. */
+@media (min-height: 591px) {
+  .project-card__image { max-height: min(64svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - var(--caption-space, 120px))); }
+}
 .project-card__preview { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transform: var(--preview-transform, none); }
 .project-card__preview img { position: relative; top: var(--preview-crop); width: 100%; }
 .project-card--mokkabar { --preview-crop: -6%; }
@@ -305,6 +296,8 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
   .site-header__bar { gap: 28px; }
   .site-nav a { font-size: 1rem; }
   .project-card__caption { align-items: start; flex-direction: column; }
+  /* The stacked caption is taller, so the image leaves more room for the next card. */
+  .project-card { --caption-space: 165px; }
   .about__body { gap: 4%; }
   .profile-facts div { grid-template-columns: 114px 1fr; }
   .hero__actions { gap: 10px; }
@@ -396,4 +389,9 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
   .hero__actions .button { padding-inline: 10px; }
   .tools__grid { gap: 8px; }
   .icon-card { flex-wrap: wrap; }
+}
+/* Mobile: a smaller peek, and the image shrinks so the next card still shows on low phones. */
+@media (max-width:700px) and (min-height:591px) {
+  .project-showcase { --project-peek: 56px; }
+  .project-card__image { max-height: min(53svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 210px)); }
 }
