@@ -96,8 +96,8 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--text); font: 400 1rem/1.5 var(--mono); overflow-wrap: break-word; }
-h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
-ul { padding: 0; list-style: none; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
 h1, h2, h3, h4 { font-family: var(--heading); line-height: 1.15; }
 h1 { font-size: clamp(2.5rem, 4.17vw, 3.75rem); line-height: 1.167; }
 h2 { font-size: 2.75rem; line-height: 1.09; }

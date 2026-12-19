@@ -59,7 +59,8 @@
 
 /* Brief: info boxes in a row on desktop, a horizontal track on mobile */
 .case-brief { overflow-x: clip; padding-block: 176px 236px; }
-.info-box--compact { min-height: 180px; }
+/* Baggrunden dækker idéskitsen, så den ligger bag kortene og ikke skinner igennem. */
+.info-box--compact { min-height: 180px; background: var(--background); }
 .card-track { position: relative; isolation: isolate; max-width: 1240px; margin: 82px auto 0; }
 .card-track__idea {
   position: absolute; z-index: -1; right: max(-80px, calc(var(--gutter) * -1)); bottom: calc(100% - 9px);
