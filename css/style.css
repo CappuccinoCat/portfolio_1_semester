@@ -156,6 +156,9 @@ strong { font-weight: 700; }
 .project-showcase {
   --project-height: 100vh;
   --project-height: 100svh;
+  /* Scrollafstand mellem to projektkort, mens karrusellen er fastgjort. */
+  --project-step: 50vh;
+  --project-step: 50svh;
   position: relative;
   isolation: isolate;
   overflow-x: clip;
@@ -169,14 +172,16 @@ strong { font-weight: 700; }
   .project-showcase[data-pinned] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(var(--project-count), var(--project-height));
+    grid-template-rows: repeat(var(--project-steps), var(--project-step)) var(--project-height);
   }
   .project-showcase[data-pinned] .project-marker { grid-column: 1; align-self: start; }
   .project-showcase[data-pinned] .project-panel {
     grid-area: 1 / 1 / -1 / 2;
     position: sticky; top: 0; align-self: start;
   }
-  .project-showcase[data-pinned] .project-panel:not([data-current]) { visibility: hidden; }
+  /* Det aktive kort ligger øverst, så hover rammer det synlige kort og ikke det sidste i stakken. */
+  .project-showcase[data-pinned] .project-panel[data-current] { z-index: 1; }
+  .project-showcase[data-pinned] .project-panel:not([data-current]) { visibility: hidden; pointer-events: none; }
 }
 .project-card { position: relative; width: min(82%,1058px); background: var(--card); border: 1px solid var(--border); }
 .project-card__idea { position: absolute; width: 15%; left: -7.5%; bottom: 99%; }

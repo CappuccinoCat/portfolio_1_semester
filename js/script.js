@@ -76,15 +76,19 @@ const showcase = document.querySelector('.project-showcase');
 const markers = [...showcase.querySelectorAll('[data-project-marker]')];
 const panels = markers.map(marker => marker.nextElementSibling);
 const indicators = [...showcase.querySelectorAll('.project-pagination a')];
-showcase.style.setProperty('--project-count', markers.length);
+showcase.style.setProperty('--project-steps', markers.length - 1);
 markers.forEach((marker, index) => {
   marker.style.gridRowStart = index + 1;
 });
 
 function updateProject() {
+  // Fastgjort skifter kortet halvvejs mellem to markører, ellers midt på skærmen.
+  const threshold = showcase.hasAttribute('data-pinned')
+    ? (markers[1].getBoundingClientRect().top - markers[0].getBoundingClientRect().top) / 2
+    : document.documentElement.clientHeight / 2;
   let current = 0;
   markers.forEach((marker, index) => {
-    if (marker.getBoundingClientRect().top <= document.documentElement.clientHeight / 2) current = index;
+    if (marker.getBoundingClientRect().top <= threshold) current = index;
   });
   indicators.forEach((link, index) => {
     panels[index].toggleAttribute('data-current', index === current);
