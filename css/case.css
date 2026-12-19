@@ -85,15 +85,14 @@
   .process__step:hover .process__number { border-color: var(--strong-border); color: var(--text); }
 }
 
-/* Results: reuses .project-showcase. The --stack modifier lets each panel stick
-   while the next one scrolls up over it. JavaScript sets data-stacked when the panels fit. */
+/* Results: reuses .project-showcase. Each result slides in from below as you scroll.
+   The --results modifier only widens the panel padding. */
 .case-results__intro { padding-block: 98px 64px; text-align: center; }
 .case-results__intro p { max-width: 734px; margin: 19px auto 0; color: var(--muted); font-size: 1.125rem; line-height: 1.444; }
-.project-showcase--stack .project-panel { padding-inline: max(var(--gutter), 60px); }
-@media (min-height: 591px) {
-  .project-showcase--stack[data-stacked] .project-panel { position: sticky; top: var(--header-height); }
-  /* Equal heights, so the card on top fully covers the one below. */
-  .project-showcase--stack[data-stacked] .result-card { min-height: min(667px, calc(var(--project-height) - 48px)); }
+.project-showcase--results .project-panel { padding-inline: max(var(--gutter), 60px); }
+@media (min-width: 701px) and (min-height: 591px) {
+  /* Figma's card height, limited to the viewport. */
+  .project-showcase--results[data-pinned] .result-card { min-height: min(667px, calc(var(--project-height) - 48px)); }
 }
 
 .result-card {
@@ -207,7 +206,7 @@
 
   .case-results__intro { padding-block: 98px 80px; }
   .case-results__intro p { margin-top: 23px; font-size: 1rem; line-height: 1.5; }
-  .project-showcase--stack .project-panel { padding-inline: var(--gutter); }
+  .project-showcase--results .project-panel { padding-inline: var(--gutter); }
   .result-card { grid-template-columns: minmax(0, 1fr); align-items: start; align-content: start; padding: 24px; }
   .result-card__media { width: 100%; }
   .result-card__text { margin-top: 27px; }
@@ -235,7 +234,4 @@
 @media (min-width: 701px) and (max-height: 590px) {
   /* Natural flow on short screens: the composition keeps its own size. */
   .result-card__media { width: min(100%, var(--media-width)); }
-}
-@media (max-width: 700px) and (min-height: 591px) {
-  .project-showcase--stack[data-stacked] .result-card { min-height: calc(var(--project-height) - 48px); }
 }

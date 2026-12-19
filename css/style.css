@@ -176,6 +176,9 @@ strong { font-weight: 700; }
   /* Scrollafstand mellem to projektkort, mens karrusellen er fastgjort. */
   --project-step: 50vh;
   --project-step: 50svh;
+  /* Panels next to the active one wait one screen above or below it and slide in as a strip. */
+  --project-travel: 100vh;
+  --project-travel: 100svh;
   position: relative;
   isolation: isolate;
   overflow-x: clip;
@@ -195,10 +198,18 @@ strong { font-weight: 700; }
   .project-showcase[data-pinned] .project-panel {
     grid-area: 1 / 1 / -1 / 2;
     position: sticky; top: 0; align-self: start;
+    /* --offset is the panel's distance from the active one (set by JavaScript). */
+    transform: translateY(calc(clamp(-1, var(--offset, 0), 1) * var(--project-travel)));
   }
   /* Det aktive kort ligger øverst, så hover rammer det synlige kort og ikke det sidste i stakken. */
   .project-showcase[data-pinned] .project-panel[data-current] { z-index: 1; }
-  .project-showcase[data-pinned] .project-panel:not([data-current]) { visibility: hidden; pointer-events: none; }
+  .project-showcase[data-pinned] .project-panel:not([data-current]) { pointer-events: none; }
+}
+/* data-animate is added after the first layout, so the panels do not slide into place on page load. */
+@media (min-height: 591px) and (prefers-reduced-motion: no-preference) {
+  .project-showcase[data-pinned][data-animate] :is(.project-panel, .project-card__idea) {
+    transition: transform 700ms cubic-bezier(.65, 0, .35, 1);
+  }
 }
 .project-card { position: relative; width: min(82%,1058px); background: var(--card); border: 1px solid var(--border); }
 /* Idéskitsen ligger bag kortet og overlapper dets øverste kant som i Figma. */

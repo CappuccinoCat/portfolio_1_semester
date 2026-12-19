@@ -76,39 +76,38 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && document.body.classList.contains('menu-open')) setMenu(false);
 });
 
-// Each showcase reads its own markers, panels and indicators.
-// Homepage: markers occupy one grid row each, while all panels share the sticky area.
-// .project-showcase--stack (case results): each panel sticks, and the next one scrolls up over it.
+// Each showcase (homepage projects, case results) reads its own markers, panels and indicators.
+// Markers occupy one grid row each, while all panels share the sticky area. Scrolling past half a step
+// makes the next panel active: it slides up from below while the previous one leaves at the top.
 function setupShowcase(showcase) {
   const markers = [...showcase.querySelectorAll('[data-project-marker]')];
   const panels = markers.map(marker => marker.nextElementSibling);
   const indicators = [...showcase.querySelectorAll('.project-pagination a')];
-  const stacked = showcase.classList.contains('project-showcase--stack');
-  const pinAttribute = stacked ? 'data-stacked' : 'data-pinned';
   // Only the homepage has a call to action directly after the showcase.
   const cta = showcase.nextElementSibling?.matches('.projects__cta') ? showcase.nextElementSibling : null;
-  if (!stacked) {
-    showcase.style.setProperty('--project-steps', markers.length - 1);
-    markers.forEach((marker, index) => {
-      marker.style.gridRowStart = index + 1;
-    });
-  }
+  let current = -1;
+  showcase.style.setProperty('--project-steps', markers.length - 1);
+  markers.forEach((marker, index) => {
+    marker.style.gridRowStart = index + 1;
+  });
 
   function updateProject() {
-    // Homepage: the card changes halfway between two markers. Stack: when the next panel covers half the screen.
-    // Without pinning, the change happens in the middle of the screen.
+    // Pinned: the panel changes halfway between two markers. Otherwise in the middle of the screen.
     let threshold = document.documentElement.clientHeight / 2;
     if (showcase.hasAttribute('data-pinned')) {
       threshold = (markers[1].getBoundingClientRect().top - markers[0].getBoundingClientRect().top) / 2;
-    } else if (showcase.hasAttribute('data-stacked') && getComputedStyle(panels[0]).position === 'sticky') {
-      threshold = Number.parseFloat(getComputedStyle(panels[0]).top) + panels[0].offsetHeight / 2;
     }
-    let current = 0;
+    let active = 0;
     markers.forEach((marker, index) => {
-      if (marker.getBoundingClientRect().top <= threshold) current = index;
+      if (marker.getBoundingClientRect().top <= threshold) active = index;
+    });
+    if (active === current) return;
+    current = active;
+    panels.forEach((panel, index) => {
+      panel.toggleAttribute('data-current', index === current);
+      panel.style.setProperty('--offset', index - current);
     });
     indicators.forEach((link, index) => {
-      if (!stacked) panels[index].toggleAttribute('data-current', index === current);
       if (index === current) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
@@ -120,16 +119,36 @@ function setupShowcase(showcase) {
       const viewportHeight = Number.parseFloat(getComputedStyle(panel).minHeight);
       return panel.offsetHeight <= Math.ceil(viewportHeight);
     });
-    showcase.toggleAttribute(pinAttribute, fits);
+    if (fits !== showcase.hasAttribute('data-pinned')) {
+      // Panels jump to their new place when the layout changes, and only slide once it has settled.
+      showcase.removeAttribute('data-animate');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        showcase.toggleAttribute('data-animate', showcase.hasAttribute('data-pinned'));
+      }));
+    }
+    showcase.toggleAttribute('data-pinned', fits);
     if (cta) {
       // Træk knappen op over den tomme plads under sidste kort, så afstanden følger CSS'ens padding.
+      // The card is centred in its panel; layout sizes ignore the slide transform.
       const lastPanel = panels[panels.length - 1];
-      const emptySpace = lastPanel.getBoundingClientRect().bottom
-        - lastPanel.querySelector('.project-card').getBoundingClientRect().bottom;
+      const emptySpace = (lastPanel.clientHeight - lastPanel.firstElementChild.offsetHeight) / 2;
       cta.style.marginTop = fits ? `-${Math.max(0, emptySpace)}px` : '';
     }
     updateProject();
   }
+
+  // Keyboard focus in a panel outside the view scrolls the page to that panel, so it slides in.
+  showcase.addEventListener('focusin', event => {
+    const index = panels.findIndex(panel => panel.contains(event.target));
+    if (index < 0) return;
+    // Waits for the browser's own focus scrolling, then corrects the position.
+    requestAnimationFrame(() => {
+      if (!showcase.hasAttribute('data-pinned')) return;
+      const box = event.target.getBoundingClientRect();
+      const inView = box.top >= header.getBoundingClientRect().bottom && box.bottom <= window.innerHeight;
+      if (index !== current || !inView) markers[index].scrollIntoView({ block: 'start' });
+    });
+  });
 
   const panelSizes = new ResizeObserver(updateProjectLayout);
   panels.forEach(panel => panelSizes.observe(panel));
