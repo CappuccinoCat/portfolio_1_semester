@@ -441,6 +441,8 @@ address span + span { border-left: 1px solid var(--border); padding-left: 20px; 
   .contact__coffee { width: 96px; height: 112px; }
   .contact__message { width: 100%; padding: 8px var(--gutter) 55px; }
   .contact__details { order: 1; gap: 24px; padding: 35px var(--gutter); background: var(--footer); color: var(--footer-text); }
+  /* Profil- og kontaktlinks står på footerfarven på mobil og får derfor footerens fokusfarve. */
+  .contact__details :focus-visible { outline-color: var(--footer-text); }
   .social-links .theme-light { display: none; }
   .social-links .theme-dark { display: block; }
   address { flex-direction: column; gap: 8px; }

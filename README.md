@@ -16,7 +16,7 @@
 | `.project-card__preview` | Projektets dekorative bagbillede, der kommer frem ved hover eller synligt tastaturfokus på desktop. |
 | `.intro-text`, `.profile-facts` | Fremhævet introduktion og personlige oplysninger i en definitionsliste. |
 | `.contact-form`, `.form-field` | Kontaktformular med tilknyttede fejlbeskeder. `--name` placerer navnefelterne side om side. |
-| `.social-links`, `.site-footer`, `.logo` | Profillinks, sidefod og CC-link til toppen. |
+| `.social-links`, `.site-footer`, `.logo` | Profillinks, sidefod og CC-link til toppen. Kontaktsektionen og footeren har samme markup på alle sider: ændres de, skal ændringen laves i `index.html`, `mokkabar.html`, `naturklar.html` og `horrorhouse.html`. |
 | `.visually-hidden`, `.skip-link` | Tilgængelige feltetiketter og tastaturgenvej til hovedindholdet. |
 
 ### Casekomponenter (`css/case.css`)
@@ -48,8 +48,8 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Temavalget gemmes under nøglen `portfolio-theme` og følger med mellem forsiden og casesiderne.
 - MokkaBars destinationer er verificeret: live website `https://cappuccinocat.github.io/coffee-shop/` og GitHub `https://github.com/cappuccinocat/coffee-shop`.
 - NaturKlars destinationer er leveret af brugeren: live website `https://naturklar.cappuccinocat.dk` og GitHub `https://github.com/CappuccinoCat/NaturKlar`.
-- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html`, `mokkabar.html` og `naturklar.html`. Søg efter `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
-- HorrorHouses live website og GitHub-repository er endnu ikke leveret. Knapperne i `horrorhouse.html` er markeret med `aria-disabled` og `TODO(horrorhouse)`.
+- Profillinks: GitHub `https://github.com/CappuccinoCat`. LinkedIn bruger midlertidigt `#` og er markeret med `TODO(social)`.
+- HorrorHouses live website og GitHub-repository er endnu ikke leveret. Knapperne er markeret med `aria-disabled` og `TODO(horrorhouse)` i `index.html` og `horrorhouse.html`. Erstat dem med almindelige links, når destinationerne er verificeret.
 - HorrorHouses edderkopanimation vises som GIF (`images/horrorhouse-spider.gif`). Ved reduceret bevægelse vises i stedet et stillbillede (`images/horrorhouse-spider-still.webp`).
 
 ## Bevidste afvigelser fra Figma (NaturKlar)
