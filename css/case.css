@@ -1,5 +1,5 @@
 /* Case-study pages. Loaded after style.css, which holds the shared tokens and components.
-   The first part contains reusable case components. The last part only places MokkaBar's screenshots. */
+   The first part contains reusable case components. The last part only places each case's screenshots. */
 
 /* Back link: "Alle projekter" with a left arrow */
 .text-link--back { gap: 8px; padding-block: 20px; font-size: 1.125rem; line-height: 1.444; }
@@ -129,7 +129,7 @@
   position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h);
   object-fit: cover; object-position: var(--focus, center top); background: var(--card);
 }
-.result-card__shot--desktop, .result-card__shot--after { border: 1px solid var(--shot-border); }
+.result-card__shot--desktop, .result-card__shot--after, .result-card__shot--diagram { border: 1px solid var(--shot-border); }
 .result-card__shot--phone { border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-m); }
 .result-card__arrow { position: absolute; height: auto; }
 .result-card__text p { margin-top: 26px; font-size: 1.125rem; line-height: 1.444; }
@@ -159,6 +159,20 @@
 .result-card--performance .result-card__shot--code { --x: 26.61%; --y: 60.79%; --w: 42.54%; --h: 39.21%; box-shadow: 0 -8px 28px #14142b1c; }
 [data-theme="dark"] .result-card--performance .result-card__shot--code { border: 1px solid var(--border); }
 .result-card--performance .result-card__arrow { left: 39.66%; top: 0; width: 22.2%; }
+
+/* NaturKlar: screenshot compositions measured from Figma (percent of the composition box) */
+.result-card--journey { --media-width: 561px; --media-ratio: 1.0788; }
+.result-card--journey .result-card__shot--diagram { --x: .89%; --y: 0%; --w: 97.86%; --h: 30.58%; --focus: center; }
+.result-card--journey .result-card__shot--desktop { --x: 0%; --y: 39.81%; --w: 100%; --h: 60.19%; --focus: center; }
+.result-card--journey .result-card__arrow { left: 23.86%; top: 30.98%; width: 51.16%; }
+
+.result-card--code { --media-width: 596px; --media-ratio: 1.0936; }
+.result-card--code .result-card__shot--desktop { --x: 0%; --y: 0%; --w: 79.03%; --h: 100%; }
+.result-card--code .result-card__shot--code { --x: 45.13%; --y: 15.78%; --w: 54.87%; --h: 66.24%; --focus: left top; border: 1px solid var(--border); box-shadow: -15px 8px 28px #14142b1a; }
+
+.result-card--packing { --media-width: 520px; --media-ratio: 1.0612; }
+.result-card--packing .result-card__shot--desktop { --x: 0%; --y: 0%; --w: 92.69%; --h: 84.29%; }
+.result-card--packing .result-card__shot--phone { --x: 72.5%; --y: 38.78%; --w: 27.5%; --h: 61.22%; border-color: var(--shot-border); box-shadow: -6px 8px 28px #14142b1a; }
 
 @media (max-width: 1080px) {
   .case-meta__list { justify-content: flex-start; column-gap: 48px; }
@@ -250,6 +264,19 @@
   .result-card--performance .result-card__shot--after { --x: 31.37%; --y: 21.05%; --w: 68.62%; --h: 68.14%; }
   .result-card--performance .result-card__shot--code { --x: 15.84%; --y: 73.33%; --w: 31.68%; --h: 26.67%; }
   .result-card--performance .result-card__arrow { left: 47.2%; width: 31.06%; }
+
+  /* NaturKlar mobile. The code screenshot sits in the slot that Figma's mobile frame gives the front image. */
+  .screenshot-stack--centered .screenshot-stack__front img { object-position: center; }
+  .result-card--journey { --media-ratio: .927; }
+  .result-card--journey .result-card__shot--diagram { --x: .66%; --w: 99.02%; --h: 26.44%; }
+  .result-card--journey .result-card__shot--desktop { --y: 48.02%; --h: 51.98%; }
+  .result-card--journey .result-card__arrow { left: 3.61%; top: 32.22%; width: 94.1%; }
+  .result-card--code { --media-ratio: 1.1362; }
+  .result-card--code .result-card__shot--desktop { --w: 78.86%; }
+  .result-card--code .result-card__shot--code { --x: 52.05%; --y: 21.5%; --w: 47.95%; --h: 70.61%; box-shadow: var(--shadow-m); }
+  .result-card--packing { --media-ratio: 1.249; }
+  .result-card--packing .result-card__shot--desktop { --w: 72.03%; --h: 77.11%; }
+  .result-card--packing .result-card__shot--phone { --x: 63.34%; --y: 5.22%; --w: 36.66%; --h: 94.78%; box-shadow: var(--shadow-m); }
 }
 
 @media (min-width: 701px) and (max-height: 590px) {

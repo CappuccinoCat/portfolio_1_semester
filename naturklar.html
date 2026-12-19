@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="da" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NaturKlar – case om responsivt website | Charlotte Carstens</title>
+  <meta name="description" content="Casestudie: NaturKlar er et responsivt website til nybegyndere i friluftslivet, udviklet fra koncept og Figma-design til fungerende frontend.">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch { /* Første besøg eller utilgængeligt lager. */ }
+  </script>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/case.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Gå til indhold</a>
+  <header class="site-header">
+    <div class="container site-header__bar">
+      <a class="logo" href="index.html" aria-label="CC – til forsiden">CC</a>
+      <nav class="site-nav" id="site-nav" aria-label="Hovedmenu">
+        <ul>
+          <li><a href="index.html#kompetencer">Kompetencer</a></li>
+          <li><a href="index.html#projekter">Projekter</a></li>
+          <li><a href="index.html#om-mig">Om mig</a></li>
+          <li><a href="index.html#vaerktoejer">Værktøjer</a></li>
+          <li><a class="site-nav__contact" href="#kontakt">Kontakt<span class="mobile-only"> mig <img src="images/arrow-right.svg" alt=""></span></a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Skift til mørkt tema" data-theme-toggle><img src="images/moon.svg" alt="" class="theme-light"><img src="images/sun.svg" alt="" class="theme-dark"></button>
+      <button class="menu-toggle" type="button" aria-label="Åbn menu" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
+        <span class="menu-toggle__open"><img src="images/menu.svg" alt="" class="theme-light"><img src="images/menu-light.svg" alt="" class="theme-dark"></span><span class="menu-toggle__close" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="case-study" tabindex="-1">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div class="container case-hero__inner">
+        <a class="text-link text-link--back case-hero__back" href="index.html#projekter"><img src="images/arrow-left.svg" alt="" class="theme-light"><img src="images/arrow-left-light.svg" alt="" class="theme-dark"><span>Alle projekter</span></a>
+        <div class="case-hero__copy">
+          <h1 id="case-title">NaturKlar</h1>
+          <p class="intro-text">Responsivt website til nybegyndere i friluftslivet, udviklet fra koncept og Figma-design til fungerende frontend.</p>
+          <div class="hero__actions">
+            <!-- TODO(naturklar): Erstat med almindelige links, når live website og GitHub-repository er verificeret. Figma-prototypens klik på knapperne peger på urelaterede sektioner og bruges ikke. -->
+            <a class="button button--primary" role="link" aria-disabled="true" aria-label="Live website – endnu ikke tilgængeligt">Live website <img src="images/arrow-out.svg" alt=""></a>
+            <a class="button button--secondary" role="link" aria-disabled="true" aria-label="GitHub – endnu ikke tilgængeligt">GitHub</a>
+          </div>
+        </div>
+        <div class="case-hero__art">
+          <div class="screenshot-stack screenshot-stack--centered">
+            <img class="screenshot-stack__back" src="images/naturklar-detail.webp" alt="" width="1600" height="1231">
+            <picture class="screenshot-stack__front">
+              <img src="images/naturklar.webp" alt="NaturKlars forside med overskriften ”Bliv klar til din første nat i naturen.”" width="1800" height="1385">
+            </picture>
+          </div>
+        </div>
+        <img class="case-hero__arrow" src="images/sketch-arrow-down.svg" alt="" width="40" height="91">
+      </div>
+    </section>
+
+    <section class="case-meta" aria-labelledby="meta-title">
+      <h2 class="visually-hidden" id="meta-title">Projektfakta</h2>
+      <dl class="container case-meta__list">
+        <div><dt>Rolle</dt><dd>UI/UX · frontend</dd></div>
+        <div><dt>Type</dt><dd>Studieprojekt</dd></div>
+        <div><dt>Teknologier</dt><dd>HTML · CSS · JavaScript</dd></div>
+        <div><dt>Værktøjer</dt><dd>Figma · AI · PhpStorm · Github</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-brief section" id="opgaven" aria-labelledby="brief-title">
+      <h2 class="section-heading" id="brief-title">Opgaven</h2>
+      <div class="card-track" data-card-track>
+        <img class="card-track__idea" src="images/idea-sketch.webp" alt="" width="314" height="393">
+        <div class="card-track__viewport" role="region" aria-label="Opgave, målgruppe og formål">
+          <ul class="card-track__list">
+            <li class="info-box info-box--compact">
+              <h3>Opgaven</h3>
+              <p>Designe og udvikle et responsivt website, der introducerer begyndere til friluftslivet.</p>
+            </li>
+            <li class="info-box info-box--compact">
+              <h3>Målgruppe</h3>
+              <p>Voksne, der ønsker at dyrke friluftsliv, men endnu ikke har erfaring med at overnatte i naturen.</p>
+            </li>
+            <li class="info-box info-box--compact">
+              <h3>Formål</h3>
+              <p>At gøre forberedelsen til den første sheltertur enkel og overskuelig.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="card-track__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <section class="case-process section" id="processen" aria-labelledby="process-title">
+      <h2 class="section-heading" id="process-title">Processen</h2>
+      <ol class="process">
+        <li class="process__step">
+          <span class="process__number" aria-hidden="true">01</span>
+          <h3>Research og brugerrejse</h3>
+          <p>Identifikation af målgruppens behov gennem deskresearch, personaer og user journey mapping.</p>
+        </li>
+        <li class="process__step">
+          <span class="process__number" aria-hidden="true">02</span>
+          <h3>UI-design</h3>
+          <p>Visuel identitet, genbrugelige komponenter og responsivt high-fidelity-design i Figma.</p>
+        </li>
+        <li class="process__step">
+          <span class="process__number" aria-hidden="true">03</span>
+          <h3>Frontend-udvikling</h3>
+          <p>AI-assisteret implementering af Figma-designet med semantisk HTML, CSS og JavaScript.</p>
+        </li>
+        <li class="process__step">
+          <span class="process__number" aria-hidden="true">04</span>
+          <h3>Test og iteration</h3>
+          <p>Manuelle kodejusteringer og forbedring af responsivitet, kontraster og brugergrænseflader.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="case-results" id="resultatet" aria-labelledby="results-title">
+      <div class="case-results__intro section">
+        <h2 class="section-heading" id="results-title">Resultatet</h2>
+        <p>Et responsivt website med fem sider, der guider brugeren fra første interesse til forberedelse af sin første sheltertur.</p>
+      </div>
+      <div class="project-showcase project-showcase--results">
+        <div class="project-marker" id="resultat-navigation" tabindex="-1" data-project-marker></div>
+        <article class="project-panel" aria-labelledby="result-navigation-title">
+          <div class="result-card result-card--journey">
+            <figure class="result-card__media">
+              <img class="result-card__shot result-card__shot--diagram" src="images/naturklar-journey-solutions.webp" alt="Brugerrejsens pain points – informationsoverload, usikkerhed om rute og overnatning og tvivl om nødvendigt udstyr – ved siden af designløsningerne: overskuelig begynderguide, trinvis turplanlægning og interaktiv pakkeliste" width="1100" height="313" loading="lazy">
+              <img class="result-card__arrow" src="images/naturklar-journey-arrows.svg" alt="" width="287" height="31">
+              <img class="result-card__shot result-card__shot--desktop" src="images/naturklar-three-steps.webp" alt="NaturKlars sektion ”Bliv klar på 3 trin” med kortene Begynderguide, Planlæg turen og Pak udstyret smart" width="1200" height="673" loading="lazy">
+            </figure>
+            <div class="result-card__text">
+              <h3 id="result-navigation-title">Fra brugerrejse til navigation</h3>
+              <p>Brugerrejsen afdækkede et behov for færre valg og mere overskuelig information.</p>
+              <p>Det blev omsat til en navigation med tre sammenhængende trin: <strong>forstå</strong>, <strong>planlæg</strong> og <strong>pak</strong>.</p>
+            </div>
+          </div>
+        </article>
+        <div class="project-marker" id="resultat-kode" tabindex="-1" data-project-marker></div>
+        <article class="project-panel" aria-labelledby="result-code-title">
+          <div class="result-card result-card--code">
+            <figure class="result-card__media">
+              <img class="result-card__shot result-card__shot--desktop" src="images/naturklar-grid-design.webp" alt="NaturKlars design i Figma med et 12-kolonners grid lagt over sektionerne ”Start enkelt og lær undervejs” og ”Bliv klar på 3 trin”" width="960" height="1112" loading="lazy">
+              <img class="result-card__shot result-card__shot--code" src="images/naturklar-css-code.webp" alt="CSS-kode for knapkomponenterne .btn, .btn--primary og .btn--secondary, der bruger CSS-variabler" width="720" height="796" loading="lazy">
+            </figure>
+            <div class="result-card__text">
+              <h3 id="result-code-title">Fra Figma til kode</h3>
+              <p>Den visuelle identitet kombinerer naturlige farver og læsevenlig typografi med et 12-kolonners grid.</p>
+              <p>Designet blev omsat til kode med genbrugelige CSS-komponenter og variabler.</p>
+            </div>
+          </div>
+        </article>
+        <div class="project-marker" id="resultat-ui" tabindex="-1" data-project-marker></div>
+        <article class="project-panel" aria-labelledby="result-ui-title">
+          <div class="result-card result-card--packing">
+            <figure class="result-card__media">
+              <img class="result-card__shot result-card__shot--desktop" src="images/naturklar-packing-list-desktop.webp" alt="NaturKlars pakkeliste på desktop med afkrydsede punkter og handlingerne ”Print pakkelisten” og ”Nulstil alle afkrydsninger”" width="1000" height="856" loading="lazy">
+              <img class="result-card__shot result-card__shot--phone" src="images/naturklar-packing-list-mobile.webp" alt="NaturKlars pakkeliste vist på en mobilskærm" width="320" height="674" loading="lazy">
+            </figure>
+            <div class="result-card__text">
+              <h3 id="result-ui-title">Interaktivt og responsivt UI</h3>
+              <p>Pakkelisten kan afkrydses, nulstilles og printes.</p>
+              <p>På mobil er udvalgte kort tilpasset med horisontal scrolling for at reducere sidens længde og skabe bedre overblik.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="case-actions">
+        <!-- TODO(naturklar): Samme destinationer som i casens hero. -->
+        <a class="button button--primary button--large" role="link" aria-disabled="true" aria-label="Live website – endnu ikke tilgængeligt">Live website <img src="images/arrow-out.svg" alt=""></a>
+        <a class="button button--secondary button--large" role="link" aria-disabled="true" aria-label="GitHub – endnu ikke tilgængeligt">GitHub</a>
+      </div>
+    </section>
+
+    <section class="case-reflection section" id="refleksion" aria-labelledby="reflection-title">
+      <h2 class="section-heading" id="reflection-title">Hvad jeg lærte undervejs</h2>
+      <p>Jeg lærte, at en struktureret tilgang til AI-assisteret udvikling med tydelige krav og én side ad gangen gør kodeprocessen mere håndterbar.<span class="case-reflection__break"></span> Samtidig erfarede jeg, at designet kræver løbende tilpasninger under implementeringen, særligt i forhold til mobilvisning.</p>
+      <a class="text-link text-link--back" href="index.html#projekter"><img src="images/arrow-left.svg" alt="" class="theme-light"><img src="images/arrow-left-light.svg" alt="" class="theme-dark"><span>Alle projekter</span></a>
+    </section>
+
+    <section id="kontakt" class="contact section" aria-labelledby="contact-title" tabindex="-1">
+      <div class="container contact__grid">
+        <div class="contact__identity">
+          <img src="images/coffee.webp" alt="" class="contact__coffee" loading="lazy">
+          <h2 id="contact-title">Kontakt</h2>
+        </div>
+        <div class="contact__message">
+          <h2>Lad os tale sammen over en kop kaffe</h2>
+          <p>Har du flere spørgsmål eller overvejer du at ansætte mig som din praktikant, kan du kontakte mig via formularen, e-mail eller telefonnummer.</p>
+          <form class="contact-form" data-contact-form novalidate>
+            <div class="form-field form-field--name">
+              <label class="visually-hidden" for="first-name">Fornavn</label>
+              <input id="first-name" type="text" autocomplete="given-name" placeholder="Fornavn" required aria-describedby="first-name-error">
+              <small id="first-name-error"></small>
+            </div>
+            <div class="form-field form-field--name">
+              <label class="visually-hidden" for="last-name">Efternavn</label>
+              <input id="last-name" type="text" autocomplete="family-name" placeholder="Efternavn" required aria-describedby="last-name-error">
+              <small id="last-name-error"></small>
+            </div>
+            <div class="form-field">
+              <label class="visually-hidden" for="email">E-mail</label>
+              <input id="email" type="email" autocomplete="email" placeholder="E-mail" required aria-describedby="email-error">
+              <small id="email-error"></small>
+            </div>
+            <div class="form-field">
+              <label class="visually-hidden" for="message">Besked</label>
+              <textarea id="message" rows="4" placeholder="Besked" required aria-describedby="message-error"></textarea>
+              <small id="message-error"></small>
+            </div>
+            <button type="submit" class="button button--primary button--submit" disabled>Send din besked <img src="images/send.svg" alt=""></button>
+            <div class="contact-form__status" role="status"></div>
+          </form>
+        </div>
+        <div class="contact__details">
+          <!-- TODO(social): Tilføj verificerede profiladresser. -->
+          <ul class="social-links" aria-label="Sociale profiler">
+            <li><a role="link" aria-disabled="true" aria-label="GitHub – endnu ikke tilgængelig"><img src="images/github.png" alt="" class="theme-light"><img src="images/github-light.png" alt="" class="theme-dark"></a></li>
+            <li><a role="link" aria-disabled="true" aria-label="LinkedIn – endnu ikke tilgængelig"><img src="images/linkedin.png" alt="" class="theme-light"><img src="images/linkedin-light.png" alt="" class="theme-dark"></a></li>
+          </ul>
+          <address><span><strong>Mail:</strong> <a href="mailto:hej@email.dk">hej@email.dk</a></span> <span><strong>Tlf.:</strong> <a href="tel:+4512345678">+45 12 34 56 78</a></span></address>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="logo" href="#top" aria-label="CC – til toppen">CC</a>
+      <p>© 2026 Charlotte Carstens</p>
+      <a class="site-footer__email" href="mailto:hej@email.dk">hej@email.dk</a>
+    </div>
+  </footer>
+</body>
+</html>

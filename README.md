@@ -1,6 +1,6 @@
 # Charlotte Carstens’ portfolio
 
-Åbn `index.html` i PhpStorms browser-preview. Forsiden og casesiden `mokkabar.html` består af statisk HTML med fælles designværdier i `css/style.css` og fælles interaktioner i `js/script.js`. Casesider indlæser desuden `css/case.css`, som indeholder casekomponenterne og MokkaBars billedkompositioner. Portrætter, illustrationer, projektbilleder og ikoner ligger i `images/`. Skrifttyperne og deres licenser ligger i `assets/fonts/`.
+Åbn `index.html` i PhpStorms browser-preview. Forsiden og casesiderne `mokkabar.html` og `naturklar.html` består af statisk HTML med fælles designværdier i `css/style.css` og fælles interaktioner i `js/script.js`. Casesider indlæser desuden `css/case.css`, som indeholder casekomponenterne og hver cases billedkompositioner. Portrætter, illustrationer, projektbilleder og ikoner ligger i `images/`. Skrifttyperne og deres licenser ligger i `assets/fonts/`.
 
 ## Komponenter
 
@@ -32,7 +32,8 @@ Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
 | `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
 | `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på mobil. Linjerne fyldes med orange (`--progress-line`) ved scroll (`--fill`), og cirklerne markeres i samme farve (`data-active`), begge sat af `js/script.js`. |
 | `.project-showcase--results` | Projektsekvensen brugt til casens resultater med bredere sidemargen. Genbruger `.project-panel` og `.project-marker`. |
-| `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer som `--design`, `--access` og `--performance`. |
+| `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer: MokkaBar bruger `--design`, `--access` og `--performance`, NaturKlar bruger `--journey`, `--code` og `--packing`. Billedlagene er `__shot--desktop`, `--phone`, `--before`, `--after`, `--code` og `--diagram` (grafik med kant). |
+| `.screenshot-stack--centered` | Beskærer heroens forreste skærmbillede fra midten på mobil (NaturKlar) i stedet for fra toppen. |
 | `.case-actions`, `.case-reflection` | Gentagne projekthandlinger og refleksionssektionen. |
 
 H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold i 18/24 px. Mobilens sektionsoverskrifter bruger JetBrains Mono ExtraBold, mens korttitlerne bevarer PT Sans.
@@ -44,6 +45,18 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Opgavekortene scroller vandret på mobil med native scroll. Fremdriftsbjælken følger scrollpositionen, og rækken kan nås med tabulatortasten og scrolles med piletasterne.
 - Hover giver kompetencebokse og værktøjskort den kraftigere kant fra Figma. Projektkortenes bagbillede bruger Figmas bevægelse på 300 ms. Ved reduceret bevægelse vises billedet med det samme.
 - Kontaktformularen simulerer prototypens kvittering lokalt. JavaScript kontrollerer felterne, stopper indsendelsen og viser “Tak for din besked!”. Beskeder hverken sendes eller gemmes. Redigering gør knappen tilgængelig igen.
-- Temavalget gemmes under nøglen `portfolio-theme` og følger med mellem forsiden og casesiden.
+- Temavalget gemmes under nøglen `portfolio-theme` og følger med mellem forsiden og casesiderne.
 - MokkaBars destinationer er verificeret: live website `https://cappuccinocat.github.io/coffee-shop/` og GitHub `https://github.com/cappuccinocat/coffee-shop`.
-- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html` og `mokkabar.html`. Søg efter `TODO(naturklar)`, `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
+- NaturKlars live website og GitHub-repository er ikke verificeret endnu. Knapperne i casens hero og under resultaterne samt forsidens “Website” er derfor utilgængelige.
+- Afventende destinationer er markeret med `aria-disabled` og TODO-kommentarer i `index.html`, `mokkabar.html` og `naturklar.html`. Søg efter `TODO(naturklar)`, `TODO(horrorhouse)` eller `TODO(social)`. Erstat de utilgængelige handlinger med almindelige links, når destinationerne er verificeret.
+
+## Bevidste afvigelser fra Figma (NaturKlar)
+
+- Mobilframens “Fra Figma til kode” indeholder et skærmbillede af MokkaBars mobilmenu (node 2339:3519). Siden bruger i stedet NaturKlars CSS-kodeudsnit fra desktopframen (node 2303:2981) i mobilkompositionens placering.
+- Mobilens temaknap peger i prototypen på MokkaBars mørke frame. Siden skifter tema på stedet med den fælles temaknap.
+- Billedlag med navne som “mokkabar desktop” og “performance before” er identificeret ud fra indholdet og gemt med beskrivende navne (`naturklar-*.webp`).
+- “Live website” og “GitHub” peger i mobilprototypen på urelaterede sektioner. De er utilgængelige, indtil verificerede adresser foreligger.
+- Kortstakkens klik-interaktion i prototypen er ufuldstændig og er ikke implementeret. Hover-varianten genbruger `.screenshot-stack`.
+- Der findes ingen mørk mobilframe for NaturKlar. Mørkt tema på mobil er afledt af de fælles mørke tokens.
+- Resultatkortene følger de fælles casekomponenter: skiftevis billede til venstre og højre, grå skillelinjer i stedet for kortkanter og ingen prikindikatorer, som på MokkaBar.
+- Forbindelsespilene i “Fra brugerrejse til navigation” er Figmas originale stier, gemt uden eksportens baggrundsflader (`images/naturklar-journey-arrows.svg`).

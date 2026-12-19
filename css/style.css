@@ -130,8 +130,8 @@ img { display: block; max-width: 100%; }
 .button--primary:is(a[href],button:enabled):hover { background: var(--secondary); }
 .button--primary:is(a[href],button:enabled):active { background: var(--secondary); }
 .button--secondary { border-color: var(--strong-border); color: var(--text); }
-.button--secondary:hover { background: #8c9bbb5c; }
-.button--secondary:active { background: var(--accent); color: var(--ink); }
+.button--secondary:is(a[href],button:enabled):hover { background: #8c9bbb5c; }
+.button--secondary:is(a[href],button:enabled):active { background: var(--accent); color: var(--ink); }
 .button--large { font-size: 1.5rem; padding: 16px 40px; }
 .button img, .text-link img { width: 24px; height: auto; }
 .button--large img { width: 30px; }
