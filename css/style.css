@@ -907,6 +907,7 @@ strong {
 
 .about__body {
   width: 100%;
+  max-width: 1284px;
   display: grid;
   grid-template-columns: 46.4% 1fr;
   align-items: start;
