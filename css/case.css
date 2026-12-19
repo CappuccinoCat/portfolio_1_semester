@@ -100,7 +100,23 @@
   width: 100%; max-width: 1272px;
   display: grid; grid-template-columns: minmax(0, 683fr) minmax(0, 410fr); align-items: center; column-gap: clamp(24px, 3.4vw, 48px);
   padding: 28px clamp(24px, 7vw, 100px) 28px 31px;
-  background: var(--background); border: 1px solid var(--border);
+  background: var(--background);
+}
+/* A full-width grey rule sits between two cards, on the marker between their panels. Each panel has the same space
+   above and below its card, so the card ends up in the vertical middle between the rules. The rule is positioned,
+   so it does not change the marker's height (js/script.js measures from the marker). */
+.project-showcase--results .project-marker { position: relative; }
+.project-showcase--results .project-marker:not(:first-child)::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1px solid var(--border); pointer-events: none;
+}
+/* Every second result mirrors the layout: text on the left, images on the right. Below 701 px the card is one column, so nothing swaps. */
+@media (min-width: 701px) {
+  .project-panel:nth-of-type(even) .result-card {
+    grid-template-columns: minmax(0, 410fr) minmax(0, 683fr);
+    padding: 28px 31px 28px clamp(24px, 7vw, 100px);
+  }
+  .project-panel:nth-of-type(even) .result-card__text { order: -1; }
+  .project-panel:nth-of-type(even) .result-card__media { justify-self: end; }
 }
 .result-card__media {
   position: relative; margin: 0;
