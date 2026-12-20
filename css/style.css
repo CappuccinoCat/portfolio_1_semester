@@ -518,6 +518,11 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover {
   min-height: 230px;
 }
 
+/* Kompetenceboksene: teksten fylder den ledige højde, så "Se det i:" står nederst og flugter på tværs af rækken. */
+.services .info-box {
+  grid-template-rows: auto auto 1fr auto;
+}
+
 /* Links fra en kompetence til de projektresultater, der dokumenterer den. */
 .info-box .info-box__proof {
   font-size: .875rem;
