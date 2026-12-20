@@ -54,6 +54,12 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - HorrorHouses destinationer er leveret af brugeren: live website `https://horrorhouse.cappuccinocat.dk/` og GitHub `https://github.com/CappuccinoCat/Tema-3`.
 - HorrorHouses edderkopanimation vises som GIF (`images/horrorhouse-spider.gif`). Ved reduceret bevægelse vises i stedet et stillbillede (`images/horrorhouse-spider-still.webp`).
 
+## Deling (Open Graph)
+
+- Hver side har `og:`-metadata i `<head>` med absolutte URL'er på `https://portfolio.cappuccinocat.dk`. Titel og beskrivelse er de samme som sidens `<title>` og `meta name="description"`. Ændres de, skal `og:title` og `og:description` rettes tilsvarende.
+- Delingsbillederne er JPG i 1200 × 630 px: `images/og-forside.jpg`, `og-mokkabar.jpg`, `og-naturklar.jpg` og `og-horrorhouse.jpg`. De er lavet af portrættet og casenes forsidebilleder med portfolioens farver og skrifttyper. `og:image:alt` beskriver billedet.
+- Ved nyt delingsbillede eller ændret tekst cacher LinkedIn den gamle forhåndsvisning. Opdatér den i LinkedIns Post Inspector.
+
 ## Bevidste afvigelser fra Figma (NaturKlar)
 
 - Mobilframens “Fra Figma til kode” indeholder et skærmbillede af MokkaBars mobilmenu (node 2339:3519). Siden bruger i stedet NaturKlars CSS-kodeudsnit fra desktopframen (node 2303:2981) i mobilkompositionens placering.
