@@ -100,6 +100,9 @@
   </script>
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Skrifterne til logo og mobiloverskrift (800) og introtekst (200) bruges øverst på alle sider og hentes derfor med det samme. -->
+  <link rel="preload" href="assets/fonts/jetbrains-mono-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-200.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/case.css">
   <script src="js/script.js" defer></script>
@@ -145,9 +148,9 @@
         </div>
         <div class="case-hero__art">
           <div class="screenshot-stack screenshot-stack--centered">
-            <img class="screenshot-stack__back" src="images/naturklar-detail.webp" alt="" width="1600" height="1231">
+            <img class="screenshot-stack__back" src="images/naturklar-detail.webp" alt="" width="1300" height="1000">
             <picture class="screenshot-stack__front">
-              <img src="images/naturklar.webp" alt="NaturKlars forside med overskriften ”Bliv klar til din første nat i naturen.”" width="1800" height="1385" fetchpriority="high">
+              <img src="images/naturklar.webp" alt="NaturKlars forside med overskriften ”Bliv klar til din første nat i naturen.”" width="1300" height="1000" fetchpriority="high">
             </picture>
           </div>
         </div>
@@ -169,7 +172,7 @@
     <section class="case-brief section" id="opgaven" aria-labelledby="brief-title">
       <h2 class="section-heading reveal" id="brief-title">Opgaven</h2>
       <div class="card-track reveal" data-card-track>
-        <img class="card-track__idea" src="images/idea-sketch.webp" alt="" width="314" height="393">
+        <img class="card-track__idea" src="images/idea-sketch.webp" alt="" width="314" height="393" loading="lazy">
         <section class="card-track__viewport" aria-label="Opgave, målgruppe og formål">
           <ul class="card-track__list">
             <li class="info-box info-box--compact">

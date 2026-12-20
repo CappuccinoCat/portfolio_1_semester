@@ -94,6 +94,9 @@
   </script>
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Skrifterne til logo og mobiloverskrift (800) og introtekst (200) bruges øverst på alle sider og hentes derfor med det samme. -->
+  <link rel="preload" href="assets/fonts/jetbrains-mono-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-200.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/case.css">
   <script src="js/script.js" defer></script>
@@ -136,7 +139,7 @@
         </div>
         <div class="case-hero__art">
           <div class="screenshot-stack">
-            <img class="screenshot-stack__back" src="images/mokkabar-detail.webp" alt="" width="1600" height="1153">
+            <img class="screenshot-stack__back" src="images/mokkabar-detail.webp" alt="" width="1300" height="937">
             <picture class="screenshot-stack__front">
               <source media="(max-width: 700px)" srcset="images/mokkabar-mobile.webp" width="804" height="1244">
               <img src="images/mokkabar-hero-front.webp" alt="MokkaBars forside med overskriften ”Kaffe, der får dig lyst til at blive.”" width="1300" height="1380" fetchpriority="high">
@@ -161,7 +164,7 @@
     <section class="case-brief section" id="opgaven" aria-labelledby="brief-title">
       <h2 class="section-heading reveal" id="brief-title">Opgaven</h2>
       <div class="card-track reveal" data-card-track>
-        <img class="card-track__idea" src="images/idea-sketch.webp" alt="" width="314" height="393">
+        <img class="card-track__idea" src="images/idea-sketch.webp" alt="" width="314" height="393" loading="lazy">
         <section class="card-track__viewport" aria-label="Opgave, målgruppe og formål">
           <ul class="card-track__list">
             <li class="info-box info-box--compact">

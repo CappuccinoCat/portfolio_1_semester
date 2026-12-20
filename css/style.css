@@ -1,41 +1,49 @@
+/* Skrifttyper: WOFF2 er komprimeret (ca. 63 % mindre end TTF) og bruges af alle moderne browsere.
+   TTF står som reserve, hvis WOFF2 ikke kan indlæses. font-display: swap viser teksten med det samme i en systemskrift. */
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono-200.ttf") format("truetype");
+  src: url("../assets/fonts/jetbrains-mono-200.woff2") format("woff2"),
+    url("../assets/fonts/jetbrains-mono-200.ttf") format("truetype");
   font-weight: 200;
   font-display: swap;
 }
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono-400.ttf") format("truetype");
+  src: url("../assets/fonts/jetbrains-mono-400.woff2") format("woff2"),
+    url("../assets/fonts/jetbrains-mono-400.ttf") format("truetype");
   font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono-700.ttf") format("truetype");
+  src: url("../assets/fonts/jetbrains-mono-700.woff2") format("woff2"),
+    url("../assets/fonts/jetbrains-mono-700.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("../assets/fonts/jetbrains-mono-800.ttf") format("truetype");
+  src: url("../assets/fonts/jetbrains-mono-800.woff2") format("woff2"),
+    url("../assets/fonts/jetbrains-mono-800.ttf") format("truetype");
   font-weight: 800;
   font-display: swap;
 }
 
 @font-face {
   font-family: "PT Sans";
-  src: url("../assets/fonts/pt-sans-700.ttf") format("truetype");
+  src: url("../assets/fonts/pt-sans-700.woff2") format("woff2"),
+    url("../assets/fonts/pt-sans-700.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Oswald";
-  src: url("../assets/fonts/oswald-700.ttf") format("truetype");
+  src: url("../assets/fonts/oswald-700.woff2") format("woff2"),
+    url("../assets/fonts/oswald-700.ttf") format("truetype");
   font-weight: 700;
   font-display: swap;
 }
@@ -312,13 +320,13 @@ div[tabindex="-1"]:focus-visible {
 
 .logo {
   font: 800 2.25rem/1 var(--mono);
+  color: var(--secondary);
   text-decoration: none;
 }
 
 html {
   scroll-padding-top: var(--header-height);
 }
-  color: var(--secondary);
 
 /* Interne links (#...) scroller blødt til målet. Ved reduceret bevægelse springer siden direkte. */
 @media (prefers-reduced-motion: no-preference) {
@@ -554,13 +562,13 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover {
   min-height: 156px;
   display: flex;
   align-items: center;
+  gap: 24px;
   font-weight: 700;
 }
 
 .site-footer__email {
   margin-left: auto;
 }
-  gap: 24px;
 
 /* Til toppen-knap: står fast nederst til højre og vises først, når siden er scrollet en skærmhøjde ned (data-visible sættes af js/script.js).
    Når kontaktsektionen kommer ind i billedet, løftes knappen med --scroll-top-lift, så den stopper over sektionen.
@@ -1004,13 +1012,13 @@ strong {
 
 .contact__grid {
   width: 100%;
+  max-width: 1284px;
   display: grid;
   grid-template-columns: 44% 42%;
   grid-template-rows: auto 1fr;
   justify-content: space-between;
 }
 
-  max-width: 1284px;
 .contact__message,
 .contact__details {
   grid-column: 1;
@@ -1593,14 +1601,14 @@ address {
 
   .contact__details {
     order: 1;
+    align-items: center;
+    text-align: center;
     gap: 24px;
     padding: 35px var(--gutter);
     background: var(--footer);
     color: var(--footer-text);
   }
 
-    align-items: center;
-    text-align: center;
   /* Profil- og kontaktlinks står på footerfarven på mobil og får derfor footerens fokusfarve. */
   .contact__details :focus-visible {
     outline-color: var(--footer-text);

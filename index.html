@@ -127,6 +127,9 @@
   </script>
   <link rel="icon" href="images/favicon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Skrifterne til logo og mobiloverskrift (800) og introtekst (200) bruges øverst på alle sider og hentes derfor med det samme. -->
+  <link rel="preload" href="assets/fonts/jetbrains-mono-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-200.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/script.js" defer></script>
 </head>
@@ -163,7 +166,7 @@
           </div>
         </div>
         <div class="hero__art">
-          <img src="images/charlotte-portrait.webp" alt="Charlotte Carstens med hånden under hagen" class="hero__portrait" width="941" height="1672" fetchpriority="high">
+          <img src="images/charlotte-portrait.webp" srcset="images/charlotte-portrait-600.webp 600w, images/charlotte-portrait.webp 941w" sizes="(max-width: 700px) 200px, 534px" alt="Charlotte Carstens med hånden under hagen" class="hero__portrait" width="941" height="1672" fetchpriority="high">
           <img src="images/browser-sketch.webp" alt="" class="hero__sketch">
         </div>
       </div>
@@ -178,7 +181,7 @@
           <div class="project-card__media">
             <picture class="project-card__image">
               <source media="(max-width: 700px)" srcset="images/mokkabar-mobile.webp">
-              <img src="images/mokkabar.webp" alt="Forsiden på MokkaBar" width="1800" height="1939" loading="lazy">
+              <img src="images/mokkabar.webp" alt="Forsiden på MokkaBar" width="1100" height="1185" loading="lazy">
             </picture>
           </div>
           <div class="project-card__caption">
@@ -192,7 +195,7 @@
           <div class="project-card__media">
             <picture class="project-card__image">
               <source media="(max-width: 700px)" srcset="images/naturklar-forest.webp">
-              <img src="images/naturklar.webp" alt="Forsiden på NaturKlar" width="1800" height="1385" loading="lazy" data-light-src="images/naturklar.webp" data-dark-src="images/naturklar-forest.webp">
+              <img src="images/naturklar.webp" alt="Forsiden på NaturKlar" width="1300" height="1000" loading="lazy" data-light-src="images/naturklar.webp" data-dark-src="images/naturklar-forest.webp">
             </picture>
           </div>
           <div class="project-card__caption">
@@ -205,7 +208,7 @@
         <article class="project-card project-card--horrorhouse project-card--wide reveal" id="horrorhouse" aria-labelledby="horrorhouse-title">
           <div class="project-card__media">
             <picture class="project-card__image">
-              <img src="images/horrorhouse.webp" alt="Forsiden på HorrorHouse" width="1304" height="4096" loading="lazy">
+              <img src="images/horrorhouse.webp" alt="Forsiden på HorrorHouse" width="1304" height="1600" loading="lazy">
             </picture>
           </div>
           <div class="project-card__caption">

@@ -72,6 +72,13 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Eksterne links (`https://…`) åbner i ny fane med `target="_blank"` og `rel="noopener noreferrer"`, og deres `aria-label` slutter med “(åbner i ny fane)”. Gælder også LinkedIn-linket, når `#` erstattes med den rigtige adresse.
 - E-mail og telefonnummer må ikke tilføjes i JSON-LD, før de er rettet fra pladsholderne.
 
+## Performance
+
+- Skrifttyperne findes som WOFF2 og TTF i `assets/fonts/`. `@font-face` nævner WOFF2 først og TTF som reserve. WOFF2-filerne er tabsfrit konverteret (samme glyffer, tegnsæt og vægte). Upload begge formater.
+- JetBrains Mono 800 (logo, mobiloverskrifter) og 200 (introtekst) preloades i `<head>` på alle sider, fordi de bruges øverst på siden. `crossorigin` er påkrævet, ellers hentes fonten to gange. Preload ikke flere fonte, da de ellers konkurrerer med heroens billede.
+- Billeder er højst ca. dobbelt så brede som deres største visning. Forsidens portræt har `srcset` med en 600 px-version (`charlotte-portrait-600.webp`) til mobil. `horrorhouse.webp` er beskåret til den øverste del (1304 × 1600 px), fordi kun den vises. Skal billedet vises længere ned, skal det eksporteres igen fra den fulde skærmdump.
+- Ved nye eller ændrede billeder skal `width`/`height` i HTML svare til filens faktiske mål.
+
 ## Bevidste afvigelser fra Figma (NaturKlar)
 
 - Mobilframens “Fra Figma til kode” indeholder et skærmbillede af MokkaBars mobilmenu (node 2339:3519). Siden bruger i stedet NaturKlars CSS-kodeudsnit fra desktopframen (node 2303:2981) i mobilkompositionens placering.
