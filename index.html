@@ -25,8 +25,8 @@
       <a class="logo" href="#top" aria-label="CC – til toppen">CC</a>
       <nav class="site-nav" id="site-nav" aria-label="Hovedmenu">
         <ul>
-          <li><a href="#kompetencer">Kompetencer</a></li>
           <li><a href="#projekter">Projekter</a></li>
+          <li><a href="#kompetencer">Kompetencer</a></li>
           <li><a href="#om-mig">Om mig</a></li>
           <li><a href="#vaerktoejer">Værktøjer</a></li>
           <li><a class="site-nav__contact" href="#kontakt">Kontakt<span class="mobile-only"> mig <img src="images/arrow-right.svg" alt=""></span></a></li>
@@ -55,31 +55,6 @@
           <img src="images/browser-sketch.webp" alt="" class="hero__sketch">
         </div>
       </div>
-    </section>
-    <section class="services section" id="kompetencer" tabindex="-1" aria-labelledby="services-title">
-      <h2 class="section-heading reveal" id="services-title">Det kan jeg hjælpe med</h2>
-      <ul class="services__grid">
-        <li class="info-box reveal">
-          <img src="images/pen-tool.svg" alt="" width="45" height="45">
-          <h3>UI-design</h3>
-          <p>Visuelt design af digitale brugerflader med fokus på layout, typografi og komponenter.</p>
-        </li>
-        <li class="info-box reveal">
-          <img src="images/code.svg" alt="" width="45" height="45">
-          <h3>Frontend-udvikling</h3>
-          <p>Fra visuelt design til funktionelle, responsive websites.</p>
-        </li>
-        <li class="info-box reveal">
-          <img src="images/accessibility.svg" alt="" width="45" height="45">
-          <h3>Webtilgængelighed</h3>
-          <p>Fokus på tilgængelighed, så hjemmesider kan anvendes af flest muligt.</p>
-        </li>
-        <li class="info-box reveal">
-          <img src="images/gauge.svg" alt="" width="45" height="45">
-          <h3>Teknisk SEO og performance</h3>
-          <p>Optimering af websites sidestruktur, hastighed, og synlighed i søgemaskiner.</p>
-        </li>
-      </ul>
     </section>
     <section id="projekter" class="projects" aria-labelledby="projects-title" tabindex="-1">
       <div class="projects__intro section">
@@ -137,6 +112,31 @@
       </div>
       <div class="projects__cta"><a class="button button--primary button--large" href="#kontakt">Skal vi tale sammen? <img src="images/cta-arrow.svg" alt=""></a></div>
     </section>
+    <section class="services section" id="kompetencer" tabindex="-1" aria-labelledby="services-title">
+      <h2 class="section-heading reveal" id="services-title">Det kan jeg hjælpe med</h2>
+      <ul class="services__grid">
+        <li class="info-box reveal">
+          <img src="images/pen-tool.svg" alt="" width="45" height="45">
+          <h3>UI-design</h3>
+          <p>Visuelt design af digitale brugerflader med fokus på layout, typografi og komponenter.</p>
+        </li>
+        <li class="info-box reveal">
+          <img src="images/code.svg" alt="" width="45" height="45">
+          <h3>Frontend-udvikling</h3>
+          <p>Fra visuelt design til funktionelle, responsive websites.</p>
+        </li>
+        <li class="info-box reveal">
+          <img src="images/accessibility.svg" alt="" width="45" height="45">
+          <h3>Webtilgængelighed</h3>
+          <p>Fokus på tilgængelighed, så hjemmesider kan anvendes af flest muligt.</p>
+        </li>
+        <li class="info-box reveal">
+          <img src="images/gauge.svg" alt="" width="45" height="45">
+          <h3>Teknisk SEO og performance</h3>
+          <p>Optimering af websites sidestruktur, hastighed, og synlighed i søgemaskiner.</p>
+        </li>
+      </ul>
+    </section>
     <section id="om-mig" class="about section" aria-labelledby="about-title" tabindex="-1">
       <h2 class="section-heading reveal" id="about-title">Om mig</h2>
       <div class="container about__body">
@@ -187,7 +187,7 @@
           <h2 id="contact-title">Kontakt</h2>
         </div>
         <div class="contact__message reveal">
-          <h2>Lad os tale sammen over en kop kaffe</h2>
+          <h3 class="contact__title">Lad os tale sammen over en kop kaffe</h3>
           <p>Har du flere spørgsmål eller overvejer du at ansætte mig som din praktikant, kan du kontakte mig via formularen, e-mail eller telefonnummer.</p>
           <form class="contact-form" data-contact-form novalidate>
             <div class="form-field form-field--name">
@@ -218,7 +218,7 @@
           <ul class="social-links" aria-label="Sociale profiler">
             <li><a href="https://github.com/CappuccinoCat" aria-label="GitHub"><img src="images/github.png" alt="" class="theme-light"><img src="images/github-light.png" alt="" class="theme-dark"></a></li>
             <!-- TODO(social): Indsæt LinkedIn-profilens adresse i stedet for #. -->
-            <li><a href="#" aria-label="LinkedIn"><img src="images/linkedin.png" alt="" class="theme-light"><img src="images/linkedin-light.png" alt="" class="theme-dark"></a></li>
+            <li><a href="#" aria-label="LinkedIn" data-placeholder-link><img src="images/linkedin.png" alt="" class="theme-light"><img src="images/linkedin-light.png" alt="" class="theme-dark"></a></li>
           </ul>
           <address><span><strong>Mail:</strong> <a href="mailto:hej@email.dk">hej@email.dk</a></span> <span><strong>Tlf.:</strong> <a href="tel:+4512345678">+45 12 34 56 78</a></span></address>
         </div>

@@ -24,13 +24,23 @@ const navigation = document.getElementById('site-nav');
 const mobileHeader = window.matchMedia('(max-width: 800px)');
 const background = document.querySelectorAll('main, .site-footer, .skip-link, .scroll-top');
 const scrollTopLink = document.querySelector('[data-scroll-top]');
+const contactSection = document.getElementById('kontakt');
 
 // Border og glaseffekt vises først, når siden er scrollet.
-// Til toppen-knappen vises, når siden er scrollet mere end én skærmhøjde ned.
+// Til toppen-knappen vises, når siden er scrollet mere end én skærmhøjde ned,
+// og løftes op, så den stopper lige over kontaktsektionen i stedet for at ligge oven på den.
 function updateHeaderState() {
   header.toggleAttribute('data-scrolled', window.scrollY > 0);
-  scrollTopLink?.toggleAttribute('data-visible', window.scrollY > window.innerHeight);
+  if (!scrollTopLink) return;
+  scrollTopLink.toggleAttribute('data-visible', window.scrollY > window.innerHeight);
+  const contactOverlap = contactSection ? window.innerHeight - contactSection.getBoundingClientRect().top : 0;
+  scrollTopLink.style.setProperty('--scroll-top-lift', `${Math.max(0, contactOverlap)}px`);
 }
+
+// LinkedIn-linket er en pladsholder: det kan hovers og fokuseres, men fører ingen steder hen.
+document.querySelectorAll('[data-placeholder-link]').forEach(link => {
+  link.addEventListener('click', event => event.preventDefault());
+});
 window.addEventListener('scroll', updateHeaderState, { passive: true });
 window.addEventListener('resize', updateHeaderState);
 updateHeaderState();

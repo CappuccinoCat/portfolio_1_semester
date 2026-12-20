@@ -146,7 +146,9 @@ h1 {
   line-height: 1.167;
 }
 
-h2 {
+/* Kontaktsektionens underoverskrift er en h3, men har samme udseende som en h2. */
+h2,
+.contact__title {
   font-size: 2.75rem;
   line-height: 1.09;
 }
@@ -542,12 +544,14 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover {
 }
 
 /* Til toppen-knap: står fast nederst til højre og vises først, når siden er scrollet en skærmhøjde ned (data-visible sættes af js/script.js).
+   Når kontaktsektionen kommer ind i billedet, løftes knappen med --scroll-top-lift, så den stopper over sektionen.
    Ligger under headeren, så mobilmenuen dækker den. */
 .scroll-top {
   position: fixed;
   z-index: 7;
   right: var(--gutter);
   bottom: 24px;
+  transform: translateY(calc(-1 * var(--scroll-top-lift, 0px)));
   display: grid;
   place-items: center;
   width: 56px;
@@ -1316,7 +1320,8 @@ address span + span {
   }
 
   h1,
-  h2 {
+  h2,
+  .contact__title {
     font-family: var(--mono);
     font-weight: 800;
   }
@@ -1326,7 +1331,8 @@ address span + span {
     line-height: 1.5625;
   }
 
-  h2 {
+  h2,
+  .contact__title {
     font-size: 1.875rem;
     line-height: 1.2;
   }
