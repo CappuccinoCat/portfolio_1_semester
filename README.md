@@ -11,9 +11,9 @@
 | `.button` | Fælles knap eller handlingslink. Brug `--primary` til den fyldte variant, `--secondary` til kontur, `--large` til projektsektionens kontaktlink og `--submit` til formularens fulde bredde. |
 | `.text-link` | Teksthandling med pil på projektkortet. Understreger (også mail-links og “Alle projekter”) bliver tykkere ved hover. |
 | `.info-box`, `.icon-card` | Kompetence med ikon, overskrift og tekst, eller kompakt værktøjskort med ikon og navn. |
-| `.project-showcase`, `.project-panel`, `.project-card` | Projektsekvens, præsentation i vinduets højde og kort med billede, titel, metadata og handlinger. |
-| `.project-marker` | Ankermål i dokumentets normale flow (fx `#mokkabar`). Et link til markøren placerer kortet midt i vinduet. |
-| `.project-card__preview` | Projektets dekorative bagbillede, der kommer frem ved hover eller synligt tastaturfokus på desktop. |
+| `.project-grid`, `.project-card` | Forsidens projekter: to kort side om side og ét bredt kort (`.project-card--wide`) nederst, som stakkes på mobil. Kortet har billede (`__media`/`__image`), titel og metadata (`__caption`) samt ét link “Se casen” (`__link`), hvis klikflade dækker hele kortet. Billedet skifter til mobilversion under 700 px. |
+| `.projects__cta`, `.projects__idea` | Kontaktknappen under projekterne med idéskitsen placeret lodret midt for knappen. |
+| `.reveal` | Elementet toner ind nedefra, når det kommer til syne (se Interaktioner). `--i` forskyder elementer på samme række. |
 | `.intro-text`, `.profile-facts` | Fremhævet introduktion og personlige oplysninger i en definitionsliste. |
 | `.contact-form`, `.form-field` | Kontaktformular med tilknyttede fejlbeskeder. `--name` placerer navnefelterne side om side. |
 | `.social-links`, `.site-footer`, `.logo` | Profillinks, sidefod og CC-link til toppen. Kontaktsektionen og footeren har samme markup på alle sider: ændres de, skal ændringen laves i `index.html`, `mokkabar.html`, `naturklar.html` og `horrorhouse.html`. |
@@ -26,26 +26,27 @@ Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
 
 | Klasse | Anvendelse |
 | --- | --- |
-| `.text-link--back` | “Alle projekter” med venstrepil. Linker eksplicit til `index.html#projekter`. |
-| `.case-hero` | Casens intro: tilbagelink, H1, intro, handlinger (genbruger `.hero__actions`) og billede. På mobil står billedet før teksten. `.case-hero__role` er et valgfrit afsnit efter introen om egen rolle (HorrorHouse). |
-| `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant. `--back-bottom` beskærer det bagerste billede fra bunden (HorrorHouse). |
+| `.text-link--back` | Pil-link til “Forrige projekt” (venstrepil) eller “Næste projekt” (højrepil). Pilen og understregningen følger temaet. |
+| `.case-hero`, `.case-hero__nav` | Casens intro: forrige/næste-projekt øverst (`__nav`, ligger foran heroens baggrundscirkel), H1, intro, handlinger (genbruger `.hero__actions`; NaturKlar og HorrorHouse har også en Figma-knap) og billede. På mobil står billedet før teksten. `.case-hero__role` er afsnittet efter introen om egen rolle og findes på alle tre cases. |
+| `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant, ved tryk på touchskærme (`is-open`) og én gang automatisk, efter heroen er tonet ind. `--back-bottom` beskærer det bagerste billede fra bunden (HorrorHouse). |
 | `.case-meta` | Projektfakta i en definitionsliste: vandret på desktop, to kolonner på mobil. |
 | `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
 | `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på tablet og mobil (til og med 1080 px). Linjerne fyldes med orange (`--progress-line`) ved scroll (`--fill`), og cirklerne markeres i samme farve (`data-active`), begge sat af `js/script.js`. `.process--five` giver plads til fem trin (HorrorHouse). |
-| `.project-showcase--results` | Projektsekvensen brugt til casens resultater med bredere sidemargen. Genbruger `.project-panel` og `.project-marker`. |
+| `.project-showcase--results` | Casens resultater som en lodret række af kort med bredere sidemargen. Bruger `.project-panel` og `.project-marker` (markøren tegner den grå skillelinje mellem kortene). Hvert `.result-card` toner ind med `.reveal`. |
 | `.result-card` | Resultat med billedkomposition og forklarende tekst. Kompositionen styres af modifikatorer: MokkaBar bruger `--design`, `--access` og `--performance`, NaturKlar bruger `--journey`, `--code` og `--packing`, HorrorHouse bruger `--identity`, `--animation`, `--focus` og `--quality`. Billedlagene er `__shot--desktop`, `--phone`, `--before`, `--after`, `--code`, `--diagram` (grafik med kant) og `--detail` (nærbillede over hovedbilledet, også som `<picture>`). |
 | `.screenshot-stack--centered` | Beskærer heroens forreste skærmbillede fra midten på mobil (NaturKlar) i stedet for fra toppen. |
-| `.case-actions`, `.case-reflection` | Gentagne projekthandlinger og refleksionssektionen. |
+| `.case-actions`, `.case-reflection`, `.case-pager` | Gentagne projekthandlinger, refleksionssektionen og forrige/næste-projekt nederst (`.case-pager`, samme links som øverst i heroen). |
 
 H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold i 18/24 px. Mobilens sektionsoverskrifter bruger JetBrains Mono ExtraBold, mens korttitlerne bevarer PT Sans.
 
 ## Interaktioner
 
 - Første besøg starter i lyst tema. Sol-/måneknappen skifter tema på den åbne side. Det valgte tema gendannes fra `localStorage`, når lageret er tilgængeligt.
-- Projektsekvensen (`setupShowcase`) bruges både til forsidens projekter og casens resultater. Kortene scroller med siden og står så tæt, at det næste kort titter frem i bunden af vinduet. Afstanden styres af `--project-gap`, og pladsen til det næste kort af `--project-peek`. Begge sidder på `.project-showcase` med mindre værdier på lave skærme og mobil. Billederne skaleres ned efter den plads, der er tilbage. Scrollpositionen styrer løbende, hvor tydeligt kortet er: kortet i midten af vinduet står helt klart, og over og under midten toner kortet ned og bliver op til 20 % mindre. Et kort med tastaturfokus står altid klart. Ved reduceret bevægelse står alle kort helt klart, og kort, der er højere end vinduet, fx ved stor zoom, toner ikke ned.
+- Scroll-animationer: elementer med `.reveal` toner ind nedefra, mens de kommer ind på skærmen, og teksten i “Om mig” (`data-words`) lyser op ord for ord. Skitserne (`.about__tree`, `.projects__idea`, `.card-track__idea`) glider lidt langsommere end siden. Alt er rent CSS med `animation-timeline: view()`, og heroen toner ind ved indlæsning. Ord-opdelingen laves af `js/script.js`. I browsere uden understøttelse (fx Firefox) får `<html>` klassen `fx`, og `IntersectionObserver` i `js/script.js` toner `.reveal`-elementerne ind én gang. Ved reduceret bevægelse står alt stille og er synligt.
+- Casenes hero: det bagerste skærmbillede vipper ud og ind én gang kort efter indlæsning, så det er tydeligt, at der er et billede bagved. Derefter vipper det ved hover (desktop) eller tryk (touch).
 - Opgavekortene scroller vandret på mobil med native scroll. Fremdriftsbjælken følger scrollpositionen, og rækken kan nås med tabulatortasten og scrolles med piletasterne.
-- Hover giver kompetencebokse og værktøjskort den kraftigere kant fra Figma. Projektkortenes bagbillede bruger Figmas bevægelse på 300 ms. Ved reduceret bevægelse vises billedet med det samme.
-- Kontaktformularen simulerer prototypens kvittering lokalt. JavaScript kontrollerer felterne, stopper indsendelsen og viser “Tak for din besked!”. Beskeder hverken sendes eller gemmes. Redigering gør knappen tilgængelig igen.
+- Hover giver kompetencebokse og værktøjskort den kraftigere kant fra Figma. Projektkortene på forsiden er klikbare på hele fladen, og “Se casen” får synligt fokus, når kortet nås med tastaturet.
+- Kontaktformularen simulerer prototypens kvittering lokalt. JavaScript kontrollerer felterne, stopper indsendelsen og viser “Tak for din besked!”. Beskeder hverken sendes eller gemmes. Redigering gør knappen tilgængelig igen. Felterne har skriftstørrelse 16 px på touchskærme, så iOS ikke zoomer ind.
 - Temavalget gemmes under nøglen `portfolio-theme` og følger med mellem forsiden og casesiderne.
 - MokkaBars destinationer er verificeret: live website `https://cappuccinocat.github.io/coffee-shop/` og GitHub `https://github.com/cappuccinocat/coffee-shop`.
 - NaturKlars destinationer er leveret af brugeren: live website `https://naturklar.cappuccinocat.dk` og GitHub `https://github.com/CappuccinoCat/NaturKlar`.
@@ -59,7 +60,7 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Mobilens temaknap peger i prototypen på MokkaBars mørke frame. Siden skifter tema på stedet med den fælles temaknap.
 - Billedlag med navne som “mokkabar desktop” og “performance before” er identificeret ud fra indholdet og gemt med beskrivende navne (`naturklar-*.webp`).
 - “Live website” og “GitHub” peger i mobilprototypen på urelaterede sektioner. Siden linker i stedet til projektets live website og GitHub-repository.
-- Kortstakkens klik-interaktion i prototypen er ufuldstændig og er ikke implementeret. Hover-varianten genbruger `.screenshot-stack`.
+- Kortstakkens klik-interaktion i prototypen er ufuldstændig. Siden bruger hover-varianten fra `.screenshot-stack` og lader den på touchskærme åbne og lukke ved tryk.
 - Der findes ingen mørk mobilframe for NaturKlar. Mørkt tema på mobil er afledt af de fælles mørke tokens.
 - Resultatkortene følger de fælles casekomponenter: skiftevis billede til venstre og højre, grå skillelinjer i stedet for kortkanter og ingen prikindikatorer, som på MokkaBar.
 - Forbindelsespilene i “Fra brugerrejse til navigation” er Figmas originale stier, gemt uden eksportens baggrundsflader (`images/naturklar-journey-arrows.svg`).
