@@ -431,6 +431,12 @@
   padding: 50px var(--gutter) 88px;
 }
 
+/* GitHub and Figma stay together, so when space runs out they wrap as a pair below "Live website". */
+.button-group {
+  display: flex;
+  gap: inherit;
+}
+
 /* Reflection */
 .case-reflection {
   background: var(--faded);
@@ -809,6 +815,15 @@
   .case-hero .hero__actions .button {
     flex: 1 1 auto;
     white-space: nowrap;
+  }
+
+  /* With three buttons, GitHub and Figma get their own row, so "Live website" spans the full width above. */
+  .case-hero .button-group {
+    flex: 1 1 100%;
+  }
+
+  .case-hero .button-group .button {
+    flex: 1 1 0;
   }
 
   .case-hero__arrow {
