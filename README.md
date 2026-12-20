@@ -67,6 +67,7 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Favicon: `images/favicon.png` (192 × 192) og `images/apple-touch-icon.png` (180 × 180) viser “CC” i JetBrains Mono ExtraBold på primærfarven.
 - Forsidens portræt og casenes forreste skærmbillede har `fetchpriority="high"`. Billeder under skærmbrættet har `loading="lazy"` og `width`/`height`.
 - Knapperne “Live website”, “GitHub” og “Figma” har `aria-label` med projektnavnet, så de er entydige uden for deres sammenhæng.
+- Eksterne links (`https://…`) åbner i ny fane med `target="_blank"` og `rel="noopener noreferrer"`, og deres `aria-label` slutter med “(åbner i ny fane)”. Gælder også LinkedIn-linket, når `#` erstattes med den rigtige adresse.
 - E-mail og telefonnummer må ikke tilføjes i JSON-LD, før de er rettet fra pladsholderne.
 
 ## Bevidste afvigelser fra Figma (NaturKlar)
