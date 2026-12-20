@@ -810,6 +810,7 @@ strong {
 
 .project-card__image img {
   width: 100%;
+  height: auto;
 }
 
 .project-card__caption {
@@ -910,6 +911,7 @@ strong {
 .about__tree {
   position: absolute;
   width: 24%;
+  height: auto;
   top: 18%;
   left: 0;
   transform: rotate(6deg);
