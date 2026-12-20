@@ -856,12 +856,13 @@ strong {
   padding: 120px var(--gutter) 98px;
 }
 
-/* Idéskitsen står nederst til venstre for "Skal vi tale sammen?"-knappen, så den ikke gentager hero-skitsen lige under heroen.
-   right regnes fra midten, hvor knappen står centreret. */
+/* Idéskitsen svæver til venstre for "Skal vi tale sammen?"-knappen, så den ikke gentager hero-skitsen lige under heroen.
+   right regnes fra midten, hvor knappen står centreret.
+   top: skitsens midte flugter med knappens lodrette midte (120px padding + halv knaphøjde 32px - halv skitsehøjde ca. 52px). */
 .projects__idea {
   position: absolute;
   right: calc(50% + 200px);
-  bottom: 48px;
+  top: 100px;
   width: 92px;
   height: auto;
   aspect-ratio: 157 / 176;
