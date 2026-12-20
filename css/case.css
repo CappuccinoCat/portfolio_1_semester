@@ -34,14 +34,17 @@
 .case-hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 653fr) minmax(0, 613fr);
-  grid-template-areas: "back ." "copy art" "arrow .";
+  grid-template-areas: "back back" "copy art" "arrow .";
   column-gap: 18px;
   padding-block: 59px 45px;
 }
 
-.case-hero__back {
+/* Previous/next links at the top, mirroring the pager at the bottom */
+.case-hero__nav {
   grid-area: back;
-  justify-self: start;
+  display: flex;
+  justify-content: space-between;
+  column-gap: 32px;
 }
 
 .case-hero__copy {
@@ -801,6 +804,10 @@
 
   .case-pager {
     column-gap: 32px;
+  }
+
+  .case-hero__nav {
+    column-gap: 16px;
   }
 
   .case-pager .text-link--back {
