@@ -60,6 +60,14 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - Delingsbillederne er JPG i 1200 × 630 px: `images/og-forside.jpg`, `og-mokkabar.jpg`, `og-naturklar.jpg` og `og-horrorhouse.jpg`. De er lavet af portrættet og casenes forsidebilleder med portfolioens farver og skrifttyper. `og:image:alt` beskriver billedet.
 - Ved nyt delingsbillede eller ændret tekst cacher LinkedIn den gamle forhåndsvisning. Opdatér den i LinkedIns Post Inspector.
 
+## SEO
+
+- Hver side har egen `<title>` og `meta description`, `robots`-meta, `rel="canonical"` (samme adresse som `og:url`) og JSON-LD i `<head>`. Forsiden har `WebSite` og `Person` (kun oplysninger, der står på siden), casesiderne har `WebPage`.
+- `robots.txt` tillader alle og peger på `sitemap.xml`, som lister de fire offentlige sider. Kommer der en ny side, skal den tilføjes i `sitemap.xml`, med egen `canonical` og `og:`-metadata.
+- Forsidens portræt og casenes forreste skærmbillede har `fetchpriority="high"`. Billeder under skærmbrættet har `loading="lazy"` og `width`/`height`.
+- Knapperne “Live website”, “GitHub” og “Figma” har `aria-label` med projektnavnet, så de er entydige uden for deres sammenhæng.
+- E-mail og telefonnummer må ikke tilføjes i JSON-LD, før de er rettet fra pladsholderne.
+
 ## Bevidste afvigelser fra Figma (NaturKlar)
 
 - Mobilframens “Fra Figma til kode” indeholder et skærmbillede af MokkaBars mobilmenu (node 2339:3519). Siden bruger i stedet NaturKlars CSS-kodeudsnit fra desktopframen (node 2303:2981) i mobilkompositionens placering.
