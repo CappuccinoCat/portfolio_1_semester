@@ -1413,6 +1413,16 @@ address {
     margin-top: 58px;
   }
 
+  /* Mindre brødtekst og lidt mindre indre afstand, så de lange ord i monospace-teksten
+     fylder bredden i kortene og ikke efterlader et stort tomt felt i højre side. */
+  .services .info-box {
+    padding: 20px 16px;
+  }
+
+  .services .info-box p {
+    font-size: .965rem;
+  }
+
   .projects__intro {
     padding-block: 68px 32px;
   }
