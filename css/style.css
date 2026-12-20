@@ -791,8 +791,8 @@ strong {
   grid-column: 1 / -1;
 }
 
-/* Billedet er et link til casesiden. "Læs mere" er det link, tastatur og skærmlæser bruger,
-   så billedlinket er skjult for dem (tabindex="-1" og aria-hidden i HTML). */
+/* Billedet er et link til casesiden med eget navn (aria-label i HTML).
+   "Læs mere" er det link, tastaturet bruger, så billedlinket er taget ud af tab-rækkefølgen (tabindex="-1"). */
 .project-card__media {
   display: block;
 }
