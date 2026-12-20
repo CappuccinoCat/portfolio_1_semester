@@ -52,7 +52,7 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 - NaturKlars destinationer er leveret af brugeren: live website `https://naturklar.cappuccinocat.dk` og GitHub `https://github.com/CappuccinoCat/NaturKlar`.
 - Profillinks: GitHub `https://github.com/CappuccinoCat`. LinkedIn bruger midlertidigt `#` og er markeret med `TODO(social)`.
 - HorrorHouses destinationer er leveret af brugeren: live website `https://horrorhouse.cappuccinocat.dk/` og GitHub `https://github.com/CappuccinoCat/Tema-3`.
-- HorrorHouses edderkopanimation vises som GIF (`images/horrorhouse-spider.gif`). Ved reduceret bevægelse vises i stedet et stillbillede (`images/horrorhouse-spider-still.webp`).
+- HorrorHouses edderkopanimation vises som animeret WebP (`images/horrorhouse-spider.webp`, 757 KB mod 5,8 MB som GIF). Ved reduceret bevægelse vises i stedet et stillbillede (`images/horrorhouse-spider-still.webp`).
 
 ## Deling (Open Graph)
 
