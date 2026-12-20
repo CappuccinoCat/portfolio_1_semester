@@ -870,7 +870,7 @@ strong {
   height: auto;
   aspect-ratio: 157 / 176;
   object-fit: cover;
-  transform: rotate(-20.36deg) scaleX(-1);
+  transform: rotate(-20.36deg);
 }
 
 .about,
