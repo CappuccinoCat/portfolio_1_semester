@@ -291,7 +291,7 @@
   }
 }
 
-/* Results: reuses .project-showcase. Each result fades in from below and out at the top as you scroll.
+/* Results: reuses .project-showcase. Each result card fades in from below (.reveal), as elsewhere on the page.
    The --results modifier only widens the panel padding. */
 .case-results__intro {
   padding-block: 98px 64px;
@@ -323,7 +323,7 @@
 
 /* A full-width grey rule sits between two cards, on the marker between their panels. Each panel has the same space
    above and below its card, so the card ends up in the vertical middle between the rules. The rule is positioned,
-   so it does not change the marker's height (js/script.js measures from the marker). */
+   so it does not change the marker's height. */
 .project-showcase--results .project-marker {
   position: relative;
 }
@@ -336,16 +336,6 @@
   right: 0;
   border-top: 1px solid var(--border);
   pointer-events: none;
-}
-
-/* I den fastlåste bunke lægger kortene sig oven på hinanden, så stregerne imellem dem er overflødige.
-   Kortene får i stedet en kant, så de kan skelnes fra hinanden. */
-.project-showcase--results[data-stack] .project-marker::before {
-  display: none;
-}
-
-.project-showcase--results[data-stack] .result-card {
-  border: 1px solid var(--border);
 }
 
 /* Every second result mirrors the layout: text on the left, images on the right. Below 701 px the card is one column, so nothing swaps. */

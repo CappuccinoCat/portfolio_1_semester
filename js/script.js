@@ -134,92 +134,6 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && document.body.classList.contains('menu-open')) setMenu(false);
 });
 
-// Each showcase (case results) is a column of cards.
-// When every card fits in the view, the showcase becomes a pinned stack: each panel sticks below the header,
-// and the next card slides up over the previous one (see .project-showcase[data-stack] in style.css).
-// Otherwise (reduced motion, large text or zoom) the cards simply scroll with the page.
-const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-
-function setupShowcase(showcase) {
-  const markers = [...showcase.querySelectorAll('[data-project-marker]')];
-  const panels = markers.map(marker => marker.nextElementSibling);
-  let cards = [];
-  let panelHeights = [];
-  let stacked = false;
-  let queued = false;
-
-  const clamp = value => Math.min(1, Math.max(0, value));
-
-  function updateShowcase() {
-    queued = false;
-    if (!stacked || document.body.classList.contains('menu-open')) return;
-    // Kortene står fast lige under headeren.
-    const viewTop = Math.max(0, header.getBoundingClientRect().bottom);
-    // How far each card has slid up over the one before it: 0 = below the view, 1 = fully in place.
-    // The markers stay in the normal page flow, so they show where the panels would be without sticky.
-    const covered = markers.map((marker, index) => {
-      if (index === 0) return 0;
-      const previousHeight = panelHeights[index - 1];
-      return clamp((viewTop + previousHeight - marker.getBoundingClientRect().top) / previousHeight);
-    });
-    panels.forEach((panel, index) => {
-      // Alle kort efter dette tæller med, så de nederste kort i bunken ligger længst tilbage.
-      const stack = covered.slice(index + 1).reduce((sum, value) => sum + value, 0).toFixed(3);
-      // Kun kort, hvis værdi har ændret sig, opdateres, så browseren ikke skal beregne alle kort forfra.
-      if (panel.style.getPropertyValue('--stack') !== stack) panel.style.setProperty('--stack', stack);
-    });
-  }
-
-  // Højst én opdatering pr. frame, lige før browseren tegner.
-  function queueShowcaseUpdate() {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(updateShowcase);
-  }
-
-  // Ved stor tekst eller zoom skal også den nederste del af kortet kunne nås.
-  function updateShowcaseLayout() {
-    const viewHeight = window.innerHeight - (Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0);
-    cards = panels.map(panel => {
-      const height = panel.firstElementChild.offsetHeight;
-      return { height, fits: height <= viewHeight };
-    });
-    stacked = allowMotion.matches && cards.every(card => card.fits);
-    showcase.toggleAttribute('data-stack', stacked);
-    // Panelernes højde ændrer sig kun ved resize, så den måles her og ikke ved hver scroll.
-    panelHeights = panels.map(panel => panel.offsetHeight);
-    if (!stacked) panels.forEach(panel => panel.style.removeProperty('--stack'));
-    // Links to a marker (e.g. #mokkabar) place the card in the middle of the view.
-    // In the stack, each marker is exactly where its card is in place, so the normal scroll padding is enough.
-    markers.forEach((marker, index) => {
-      const card = cards[index];
-      const offset = Number.parseFloat(getComputedStyle(panels[index]).paddingTop);
-      marker.style.scrollMarginTop = !stacked && card.fits ? `${(viewHeight - card.height) / 2 - offset}px` : '';
-    });
-    updateShowcase();
-  }
-
-  // Tastatur: et kort kan ligge under de næste kort i bunken. Når fokus flytter ind i det,
-  // scrolles der til kortets plads, så det ligger øverst og er helt synligt.
-  showcase.addEventListener('focusin', event => {
-    if (!stacked || !event.target.matches(':focus-visible')) return;
-    const marker = markers[panels.findIndex(panel => panel.contains(event.target))];
-    if (!marker) return;
-    const viewTop = Math.max(0, header.getBoundingClientRect().bottom);
-    if (Math.abs(marker.getBoundingClientRect().top - viewTop) > 1) marker.scrollIntoView({ block: 'start' });
-  });
-
-  const panelSizes = new ResizeObserver(updateShowcaseLayout);
-  panels.forEach(panel => panelSizes.observe(panel));
-  window.addEventListener('scroll', queueShowcaseUpdate, { passive: true });
-  window.addEventListener('resize', updateShowcaseLayout);
-  window.addEventListener('pageshow', updateShowcaseLayout);
-  allowMotion.addEventListener('change', updateShowcaseLayout);
-  updateShowcaseLayout();
-}
-
-document.querySelectorAll('.project-showcase').forEach(setupShowcase);
-
 // Horizontal card track (mobile): the progress bar follows the native scroll position.
 function setupCardTrack(track) {
   const viewport = track.querySelector('.card-track__viewport');
@@ -296,6 +210,8 @@ function setupProcess(list) {
 
 const processList = document.querySelector('.process');
 if (processList) setupProcess(processList);
+
+const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
 // Ord for ord: teksten deles i <span class="word">, så hvert ord kan få sin egen scroll-animation (se style.css).
 // Kun tekstnoderne deles, så fx <strong> bevares. Ordene er almindelige inline-elementer, så teksten læses som før.

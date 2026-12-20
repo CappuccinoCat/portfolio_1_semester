@@ -752,50 +752,6 @@ strong {
   padding: calc(var(--project-gap) / 2) var(--gutter);
 }
 
-/* Fastlåst bunke: JavaScript sætter data-stack, når alle kort kan være på skærmen, og bevægelse ikke er slået fra.
-   Hvert panel er én skærmhøjde og står fast under headeren, så det næste kort glider op over det forrige.
-   --stack (0, 1, 2 …) fortæller, hvor mange kort der ligger oven på kortet. Det skubbes så lidt bagud og op. */
-.project-showcase[data-stack] {
-  --stack-step: 18px;
-}
-
-.project-showcase[data-stack] .project-panel {
-  position: sticky;
-  top: var(--header-height);
-  min-height: var(--project-height);
-  padding-block: 0;
-}
-
-/* Kortet ligger i sit eget lag (will-change), så det kan skubbes og skaleres under scroll uden at blive tegnet forfra. */
-.project-showcase[data-stack] .project-panel > * {
-  position: relative;
-  transform-origin: 50% 0;
-  transform: translateY(calc(var(--stack, 0) * var(--stack-step) * -1)) scale(calc(1 - var(--stack, 0) * .05));
-  will-change: transform;
-}
-
-/* Kort længere nede i bunken bliver mørkere. Et sort lag med opacity giver samme resultat som filter: brightness(),
-   men er langt billigere at ændre for hver frame, især på telefoner. */
-.project-showcase[data-stack] .project-panel > *::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #000;
-  opacity: calc(var(--stack, 0) * .08);
-  pointer-events: none;
-  will-change: opacity;
-}
-
-/* A card with keyboard focus is always fully clear. */
-.project-showcase[data-stack] .project-panel:has(:focus-visible) > * {
-  transform: none;
-}
-
-.project-showcase[data-stack] .project-panel:has(:focus-visible) > *::after {
-  opacity: 0;
-}
-
 /* Forsidens projekter: to kort ved siden af hinanden og ét bredt kort nederst. */
 .project-grid {
   width: min(calc(100% - 2 * var(--gutter)), 1058px);
