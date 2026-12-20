@@ -192,6 +192,14 @@ img {
   outline-offset: 4px;
 }
 
+/* Sektioner og markører får kun fokus fra js/script.js ved navigation og er ikke interaktive,
+   så de skal ikke have en fokusramme (den viste en streg under kontaktsektionen på iPhone). */
+main[tabindex="-1"]:focus-visible,
+section[tabindex="-1"]:focus-visible,
+div[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 .site-footer :focus-visible {
   outline-color: var(--footer-text);
 }
