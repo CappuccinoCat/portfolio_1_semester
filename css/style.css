@@ -1001,14 +1001,15 @@ strong {
   margin: auto;
 }
 
+/* Profiler, mail og telefon står samlet lige under "Kontakt", så kontaktvejene hører sammen. */
 .contact__details {
   grid-column: 1;
   grid-row: 2;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
-  padding: 32px 0 16px;
+  gap: 32px;
+  padding: 24px 0 16px;
 }
 
 .social-links {
@@ -1023,15 +1024,10 @@ strong {
 
 address {
   display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 16px;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 1.125rem;
   font-style: normal;
-}
-
-address span + span {
-  border-left: 1px solid var(--border);
-  padding-left: 20px;
 }
 
 .contact__message {
@@ -1588,13 +1584,7 @@ address span + span {
   }
 
   address {
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  address span + span {
-    border: 0;
-    padding: 0;
+    font-size: 1rem;
   }
 
   .site-footer__inner {
