@@ -64,6 +64,7 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 
 - Hver side har egen `<title>` og `meta description`, `robots`-meta, `rel="canonical"` (samme adresse som `og:url`) og JSON-LD i `<head>`. Forsiden har `WebSite` og `Person` (kun oplysninger, der står på siden), casesiderne har `WebPage`.
 - `robots.txt` tillader alle og peger på `sitemap.xml`, som lister de fire offentlige sider. Kommer der en ny side, skal den tilføjes i `sitemap.xml`, med egen `canonical` og `og:`-metadata.
+- Favicon: `images/favicon.png` (192 × 192) og `images/apple-touch-icon.png` (180 × 180) viser “CC” i JetBrains Mono ExtraBold på primærfarven.
 - Forsidens portræt og casenes forreste skærmbillede har `fetchpriority="high"`. Billeder under skærmbrættet har `loading="lazy"` og `width`/`height`.
 - Knapperne “Live website”, “GitHub” og “Figma” har `aria-label` med projektnavnet, så de er entydige uden for deres sammenhæng.
 - E-mail og telefonnummer må ikke tilføjes i JSON-LD, før de er rettet fra pladsholderne.
