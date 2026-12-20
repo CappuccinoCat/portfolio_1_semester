@@ -42,6 +42,8 @@
 /* Previous/next links at the top, mirroring the pager at the bottom */
 .case-hero__nav {
   grid-area: back;
+  position: relative;
+  z-index: 1; /* keeps the links in front of the background circle */
   display: flex;
   justify-content: space-between;
   column-gap: 32px;
@@ -62,7 +64,8 @@
 .case-hero__role {
   max-width: 600px;
   margin-top: 32px;
-  font-size: 1.125rem;
+  font-size: 1rem;
+  font-weight: 200;
   line-height: 1.444;
 }
 
@@ -1161,7 +1164,7 @@
   /* Role sentence on mobile */
   .case-hero__role {
     margin-top: 28px;
-    font-size: 1rem;
+    font-size: 0.875rem;
     line-height: 1.5;
   }
 
