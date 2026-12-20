@@ -1100,6 +1100,14 @@ address {
   min-height: 110px;
 }
 
+/* iOS zoomer ind på felter med skriftstørrelse under 16px */
+@media (pointer: coarse) {
+  .form-field input,
+  .form-field textarea {
+    font-size: 1rem;
+  }
+}
+
 .form-field ::placeholder {
   color: var(--muted);
   opacity: 1;
