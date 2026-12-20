@@ -96,6 +96,7 @@
 
 /* Screenshot stack: the back card tilts out on hover (Figma variant "hover") */
 .screenshot-stack {
+  --stack-peek: translate(-2.17%, -19.5%) rotate(-3.34deg);
   position: relative;
   aspect-ratio: 612 / 454;
 }
@@ -134,13 +135,38 @@
 
 @media (hover: hover) {
   .screenshot-stack:hover {
-    --stack-back-transform: translate(-2.17%, -19.5%) rotate(-3.34deg);
+    --stack-back-transform: var(--stack-peek);
   }
+}
+
+/* Touchskærme har ingen hover: et tryk vipper det bagerste billede ud og ind igen (klassen sættes af js/script.js). */
+.screenshot-stack.is-open {
+  --stack-back-transform: var(--stack-peek);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .screenshot-stack__back {
     transition: transform 300ms ease-out;
+  }
+}
+
+/* Billedet vipper ud og ind én gang, efter heroen er tonet ind, så man kan se, at der er et billede bagved.
+   Animationen holder ikke sin sluttilstand, så hover (desktop) og tryk (touch) virker bagefter som før. */
+@keyframes stack-peek {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  35%,
+  65% {
+    transform: var(--stack-peek);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screenshot-stack__back {
+    animation: stack-peek 1600ms ease-in-out 1200ms;
   }
 }
 
@@ -830,12 +856,10 @@
     display: none;
   }
 
+  /* Mindre udsving end på desktop, så det bagerste billede ikke dækker linket ovenover. */
   .screenshot-stack {
+    --stack-peek: translate(-2%, -8%) rotate(-3deg);
     aspect-ratio: 355 / 219;
-  }
-
-  .screenshot-stack__back {
-    display: none;
   }
 
   .case-meta {

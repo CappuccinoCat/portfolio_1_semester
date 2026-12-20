@@ -254,6 +254,14 @@ if (root.classList.contains('fx')) {
   document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
 }
 
+// Skærmbillederne øverst på casesiderne: på touchskærme (uden hover) åbner og lukker et tryk billedstakken (se case.css).
+const noHover = window.matchMedia('(hover: none)');
+document.querySelectorAll('.screenshot-stack').forEach(stack => {
+  stack.addEventListener('click', () => {
+    if (noHover.matches) stack.classList.toggle('is-open');
+  });
+});
+
 // Formularen simulerer prototypeforløbet lokalt. Ingen beskeder sendes eller gemmes.
 const form = document.querySelector('[data-contact-form]');
 if (form) setupContactForm(form);
