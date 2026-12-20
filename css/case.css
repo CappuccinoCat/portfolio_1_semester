@@ -189,6 +189,15 @@
   gap: 18px 40px;
 }
 
+/* Desktop: alle fem fakta på én række. Lange værdier ombrydes i deres egen kolonne. */
+@media (min-width: 1081px) {
+  .case-meta__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
+  }
+}
+
 .case-meta__list dt {
   font-size: 1.125rem;
   font-weight: 800;
@@ -888,6 +897,11 @@
 
   .case-meta__list div {
     padding-right: 20px;
+  }
+
+  /* Et ulige sidste faktum (Resultat) bruger hele rækken i stedet for at ombryde i én kolonne. */
+  .case-meta__list div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .case-meta__list dt {

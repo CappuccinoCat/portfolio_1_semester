@@ -518,6 +518,12 @@ a:not(.logo, .button, .skip-link, .site-nav a, [aria-disabled="true"]):hover {
   min-height: 230px;
 }
 
+/* Links fra en kompetence til de projektresultater, der dokumenterer den. */
+.info-box .info-box__proof {
+  font-size: .875rem;
+  color: var(--muted);
+}
+
 .icon-card {
   display: flex;
   align-items: center;
@@ -835,6 +841,17 @@ strong {
 
 .project-card__caption p {
   margin-top: 5px;
+}
+
+/* Rolle og dokumenteret resultat under kortets fagområder. */
+.project-card__caption .project-card__summary {
+  margin-top: 10px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.project-card__summary strong {
+  color: var(--text);
 }
 
 .project-card__actions {
@@ -1420,6 +1437,10 @@ address {
 
   .services .info-box p {
     font-size: .965rem;
+  }
+
+  .services .info-box .info-box__proof {
+    font-size: .875rem;
   }
 
   .projects__intro {

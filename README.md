@@ -10,8 +10,8 @@
 | `.site-header`, `.site-nav`, `.theme-toggle`, `.menu-toggle` | Navigation med ankerlinks, manuelt temavalg og mobilmenu. Menulinks og logo får en tyk streg, der glider ind fra venstre ved hover/fokus. Linket til den sektion, der er i fokus, får `aria-current` (sat af `js/script.js`), og stregen bliver stående. |
 | `.button` | Fælles knap eller handlingslink. Brug `--primary` til den fyldte variant, `--secondary` til kontur, `--large` til projektsektionens kontaktlink og `--submit` til formularens fulde bredde. |
 | `.text-link` | Teksthandling med pil på projektkortet. Understreger (også mail-links og “Alle projekter”) bliver tykkere ved hover. |
-| `.info-box`, `.icon-card` | Kompetence med ikon, overskrift og tekst, eller kompakt værktøjskort med ikon og navn. |
-| `.project-grid`, `.project-card` | Forsidens projekter: to kort side om side og ét bredt kort (`.project-card--wide`) nederst, som stakkes på mobil. Kortet har billede (`__media`/`__image`), titel og metadata (`__caption`) samt ét link “Se casen” (`__link`), hvis klikflade dækker hele kortet. Billedet skifter til mobilversion under 700 px. |
+| `.info-box`, `.icon-card` | Kompetence med ikon, overskrift og tekst, eller kompakt værktøjskort med ikon og navn. `.info-box__proof` er kompetencens “Se det i:”-links til de resultatafsnit på casesiderne, der dokumenterer den (fx `mokkabar.html#resultat-optimering`). |
+| `.project-grid`, `.project-card` | Forsidens projekter: to kort side om side og ét bredt kort (`.project-card--wide`) nederst, som stakkes på mobil. Kortet har billede (`__media`/`__image`), titel og metadata (`__caption`), en kort linje med rolle og dokumenteret resultat (`__summary`) samt ét link “Se casen” (`__link`), hvis klikflade dækker hele kortet. Billedet skifter til mobilversion under 700 px. |
 | `.projects__cta`, `.projects__idea` | Kontaktknappen under projekterne med idéskitsen placeret lodret midt for knappen. |
 | `.reveal` | Elementet toner ind nedefra, når det kommer til syne (se Interaktioner). `--i` forskyder elementer på samme række. |
 | `.intro-text`, `.profile-facts` | Fremhævet introduktion og personlige oplysninger i en definitionsliste. |
@@ -29,7 +29,7 @@ Navnene er generelle, så NaturKlar og HorrorHouse kan genbruge dem.
 | `.text-link--back` | Pil-link til “Forrige projekt” (venstrepil) eller “Næste projekt” (højrepil). Pilen og understregningen følger temaet. |
 | `.case-hero`, `.case-hero__nav` | Casens intro: forrige/næste-projekt øverst (`__nav`, ligger foran heroens baggrundscirkel), H1, intro, handlinger (genbruger `.hero__actions`; NaturKlar og HorrorHouse har også en Figma-knap) og billede. På mobil står billedet før teksten. `.case-hero__role` er afsnittet efter introen om egen rolle og findes på alle tre cases. |
 | `.screenshot-stack` | To skærmbilleder oven på hinanden. Det bagerste vipper frem ved hover som Figmas hover-variant, ved tryk på touchskærme (`is-open`) og én gang automatisk, efter heroen er tonet ind. `--back-bottom` beskærer det bagerste billede fra bunden (HorrorHouse). |
-| `.case-meta` | Projektfakta i en definitionsliste: vandret på desktop, to kolonner på mobil. |
+| `.case-meta` | Projektfakta i en definitionsliste (Rolle, Type, Teknologier, Værktøjer og Resultat): én række på desktop, hvor lange værdier ombrydes i deres kolonne, ombrudt række på tablet og to kolonner på mobil, hvor et ulige sidste faktum fylder hele rækken. Resultat skal være dokumenteret på siden (fx PageSpeed-skærmbillederne). |
 | `.card-track` | Infobokse (`.info-box--compact`) side om side på desktop og som vandret, native scrollbar række med snap og fremdriftsbjælke på mobil. |
 | `.process`, `.process__step` | Nummereret proces i en ordnet liste med stiplede forbindelser: vandret på desktop, lodret på tablet og mobil (til og med 1080 px). Linjerne fyldes med orange (`--progress-line`) ved scroll (`--fill`), og cirklerne markeres i samme farve (`data-active`), begge sat af `js/script.js`. `.process--five` giver plads til fem trin (HorrorHouse). |
 | `.project-showcase--results` | Casens resultater som en lodret række af kort med bredere sidemargen. Bruger `.project-panel` og `.project-marker` (markøren tegner den grå skillelinje mellem kortene). Hvert `.result-card` toner ind med `.reveal`. |
@@ -62,7 +62,9 @@ H1–H3 følger de tilsvarende designstile. H4 er afledt af H3 med PT Sans Bold 
 
 ## SEO
 
-- Hver side har egen `<title>` og `meta description`, `robots`-meta, `rel="canonical"` (samme adresse som `og:url`) og JSON-LD i `<head>`. Forsiden har `WebSite` og `Person` (kun oplysninger, der står på siden), casesiderne har `WebPage`.
+- Hver side har egen `<title>` og `meta description`, `robots`-meta, `rel="canonical"` (samme adresse som `og:url`) og JSON-LD i `<head>`. Beskrivelserne er skrevet answer-first: hvem, rolle og resultat først.
+- Forsidens JSON-LD (`@graph`): `WebSite`, `ProfilePage` med personen som `mainEntity`, `Person` (kun oplysninger, der står på siden, inkl. praktikønsket som `seeks`) og en `ItemList` med de tre cases.
+- Casesidernes JSON-LD (`@graph`): `WebPage` med `author` og `about`, en kort `Person`-node med samme `@id` som forsiden (`https://portfolio.cappuccinocat.dk/#person`) og projektet som `CreativeWork` med live website som `url`, `creator` (soloprojekter) eller `contributor` (HorrorHouse, gruppeprojekt) og GitHub/Figma som `hasPart`. Ændres et projektlink, skal det også rettes her.
 - `robots.txt` tillader alle og peger på `sitemap.xml`, som lister de fire offentlige sider. Kommer der en ny side, skal den tilføjes i `sitemap.xml`, med egen `canonical` og `og:`-metadata.
 - Favicon: `images/favicon.png` (192 × 192) og `images/apple-touch-icon.png` (180 × 180) viser “CC” i JetBrains Mono ExtraBold på primærfarven.
 - Forsidens portræt og casenes forreste skærmbillede har `fetchpriority="high"`. Billeder under skærmbrættet har `loading="lazy"` og `width`/`height`.
