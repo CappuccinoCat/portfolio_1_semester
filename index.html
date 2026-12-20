@@ -295,14 +295,13 @@
     </section>
     <section id="kontakt" class="contact section" aria-labelledby="contact-title" tabindex="-1">
       <div class="container contact__grid">
-        <div class="contact__identity reveal">
-          <img src="images/coffee.webp" alt="" class="contact__coffee" width="244" height="223" loading="lazy">
-          <h2 id="contact-title">Kontakt</h2>
-        </div>
         <div class="contact__message reveal">
-          <h3 class="contact__title">Lad os tale sammen over en kop kaffe</h3>
+          <h2 id="contact-title">Lad os tale sammen over en kop <span class="contact__last-word">kaffe<img src="images/coffee.webp" alt="" class="contact__coffee" width="244" height="223" loading="lazy"></span></h2>
           <p>Har du flere spørgsmål eller overvejer du at ansætte mig som din praktikant, kan du kontakte mig via formularen, e-mail eller telefonnummer.</p>
-          <form class="contact-form" data-contact-form novalidate>
+        </div>
+        <div class="contact__form reveal">
+          <h3 id="contact-form-title">Kontaktformular</h3>
+          <form class="contact-form" data-contact-form aria-labelledby="contact-form-title" novalidate>
             <div class="form-field form-field--name">
               <label class="visually-hidden" for="first-name">Fornavn</label>
               <input id="first-name" type="text" autocomplete="given-name" placeholder="Fornavn" required aria-describedby="first-name-error">
@@ -328,12 +327,12 @@
           </form>
         </div>
         <div class="contact__details">
+          <address><span><strong>Mail:</strong> <a href="mailto:hej@email.dk">hej@email.dk</a></span> <span><strong>Tlf.:</strong> <a href="tel:+4512345678">+45 12 34 56 78</a></span></address>
           <ul class="social-links" aria-label="Sociale profiler">
             <li><a href="https://github.com/CappuccinoCat" aria-label="GitHub (åbner i ny fane)" target="_blank" rel="noopener noreferrer"><img src="images/github.png" alt="" class="theme-light"><img src="images/github-light.png" alt="" class="theme-dark"></a></li>
             <!-- TODO(social): Indsæt LinkedIn-profilens adresse i stedet for #. -->
             <li><a href="#" aria-label="LinkedIn" data-placeholder-link><img src="images/linkedin.png" alt="" class="theme-light"><img src="images/linkedin-light.png" alt="" class="theme-dark"></a></li>
           </ul>
-          <address><span><strong>Mail:</strong> <a href="mailto:hej@email.dk">hej@email.dk</a></span> <span><strong>Tlf.:</strong> <a href="tel:+4512345678">+45 12 34 56 78</a></span></address>
         </div>
       </div>
     </section>
