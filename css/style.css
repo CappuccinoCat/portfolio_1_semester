@@ -1700,7 +1700,8 @@ address span + span {
 }
 
 /* Forskydning (--i), så kort på samme række kommer ind efter hinanden. */
-.services__grid > :nth-child(even) {
+.services__grid > :nth-child(even),
+.project-grid > :nth-child(2) {
   --i: 1;
 }
 
