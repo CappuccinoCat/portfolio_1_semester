@@ -45,7 +45,8 @@
     try {
       if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch { /* Første besøg eller utilgængeligt lager. */ }
-    // Browsere uden scroll-animationer i CSS (fx Firefox) får en lille fallback i script.js via klassen fx.
+    // Browsere med scroll-animationer i CSS får klassen scroll-fx (se style.css). Browsere uden (fx Firefox) får en lille fallback i script.js via klassen fx.
+    if (CSS.supports('animation-timeline: view()')) document.documentElement.classList.add('scroll-fx');
     if (!CSS.supports('animation-timeline: view()') && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
       document.documentElement.classList.add('fx');
     }
@@ -121,7 +122,7 @@
       <h2 class="section-heading reveal" id="brief-title">Opgaven</h2>
       <div class="card-track reveal" data-card-track>
         <img class="card-track__idea" src="images/idea-sketch.webp" alt="" width="314" height="393">
-        <div class="card-track__viewport" role="region" aria-label="Opgave, målgruppe og formål">
+        <section class="card-track__viewport" aria-label="Opgave, målgruppe og formål">
           <ul class="card-track__list">
             <li class="info-box info-box--compact">
               <h3>Opgaven</h3>
@@ -136,7 +137,7 @@
               <p>At promovere eventet og skabe et overskueligt og tilgængeligt tilmeldingsflow, der kan læses tydeligt af brugere med protanopi.</p>
             </li>
           </ul>
-        </div>
+        </section>
         <div class="card-track__progress" aria-hidden="true"><span></span></div>
       </div>
     </section>

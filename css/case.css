@@ -390,8 +390,10 @@
   position: relative;
   margin: 0;
   /* Shrinks the composition on low screens, so the card fits in the view with the next card peeking up below.
-     At least 300 px wide; below that the peek gets smaller instead. */
-  width: min(100%, var(--media-width), max(300px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 58px) * var(--media-ratio))));
+     At least 300 px wide; below that the peek gets smaller instead.
+     The composition's own maximum width is max-width and not a third argument to min(), because W3C's CSS validator rejects min() with var() and max() in it. */
+  width: min(100%, max(300px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 58px) * var(--media-ratio))));
+  max-width: var(--media-width);
   aspect-ratio: var(--media-ratio);
 }
 
@@ -1003,6 +1005,7 @@
   /* The text sits below the image, so the image leaves room for it and for the next card. */
   .result-card__media {
     width: min(100%, max(200px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 260px) * var(--media-ratio))));
+    max-width: none;
     margin-inline: auto;
   }
 

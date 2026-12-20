@@ -1707,30 +1707,26 @@ address {
   --i: 2;
 }
 
-/* Scroll-drevne animationer: tidslinjen er elementets vej gennem skærmen (view()). */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    /* Toner ind nedefra, mens elementet kommer ind på skærmen. */
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry calc(var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%);
-    }
+/* Scroll-drevne animationer: tidslinjen er elementets vej gennem skærmen (view()).
+   Klassen scroll-fx sættes på <html> i <head>, når browseren understøtter det. Det er et JS-tjek og ikke @supports, fordi W3C's CSS-validator ikke kender animation-timeline.
+   animation-timeline og animation-range sættes i js/script.js (setScrollTimeline) af samme grund.
+   Uden tidslinje har animationen ingen varighed og viser bare sluttilstanden. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Toner ind nedefra, mens elementet kommer ind på skærmen. */
+  .scroll-fx .reveal {
+    animation: reveal linear both;
+  }
 
-    /* Ord for ord: hvert ord lyser op, når det når op over den nederste del af skærmen. */
-    [data-words] .word {
-      animation: word-light linear both;
-      animation-timeline: view();
-      animation-range: cover calc(14% + var(--i) * .5%) cover calc(40% + var(--i) * .5%);
-    }
+  /* Ord for ord: hvert ord lyser op, når det når op over den nederste del af skærmen. */
+  .scroll-fx [data-words] .word {
+    animation: word-light linear both;
+  }
 
-    /* Skitserne glider lidt langsommere end siden (parallax). */
-    .about__tree,
-    .projects__idea,
-    .card-track__idea {
-      animation: sketch-drift linear both;
-      animation-timeline: view();
-    }
+  /* Skitserne glider lidt langsommere end siden (parallax). */
+  .scroll-fx .about__tree,
+  .scroll-fx .projects__idea,
+  .scroll-fx .card-track__idea {
+    animation: sketch-drift linear both;
   }
 }
 

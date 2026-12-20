@@ -71,7 +71,8 @@
     try {
       if (localStorage.getItem('portfolio-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch { /* Første besøg eller utilgængeligt lager. */ }
-    // Browsere uden scroll-animationer i CSS (fx Firefox) får en lille fallback i script.js via klassen fx.
+    // Browsere med scroll-animationer i CSS får klassen scroll-fx (se style.css). Browsere uden (fx Firefox) får en lille fallback i script.js via klassen fx.
+    if (CSS.supports('animation-timeline: view()')) document.documentElement.classList.add('scroll-fx');
     if (!CSS.supports('animation-timeline: view()') && matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) {
       document.documentElement.classList.add('fx');
     }

@@ -213,9 +213,24 @@ if (processList) setupProcess(processList);
 
 const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 
+// Scroll-drevne animationer (se style.css): tidslinjen og området sættes her og ikke i CSS, fordi W3C's CSS-validator ikke kender egenskaberne endnu.
+const supportsScrollTimeline = CSS.supports('animation-timeline: view()');
+
+function setScrollTimeline(element, range) {
+  element.style.animationTimeline = 'view()';
+  if (range) element.style.animationRange = range;
+}
+
+if (supportsScrollTimeline) {
+  document.querySelectorAll('.reveal').forEach(element => {
+    setScrollTimeline(element, 'entry calc(var(--i, 0) * 12%) entry calc(70% + var(--i, 0) * 12%)');
+  });
+  document.querySelectorAll('.about__tree, .projects__idea, .card-track__idea').forEach(element => setScrollTimeline(element));
+}
+
 // Ord for ord: teksten deles i <span class="word">, så hvert ord kan få sin egen scroll-animation (se style.css).
 // Kun tekstnoderne deles, så fx <strong> bevares. Ordene er almindelige inline-elementer, så teksten læses som før.
-if (CSS.supports('animation-timeline: view()') && allowMotion.matches) {
+if (supportsScrollTimeline && allowMotion.matches) {
   document.querySelectorAll('[data-words]').forEach(paragraph => {
     const textNodes = [];
     const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
@@ -233,7 +248,9 @@ if (CSS.supports('animation-timeline: view()') && allowMotion.matches) {
         const word = document.createElement('span');
         word.className = 'word';
         word.textContent = part;
-        word.style.setProperty('--i', index++);
+        word.style.setProperty('--i', index);
+        setScrollTimeline(word, `cover calc(14% + ${index} * .5%) cover calc(40% + ${index} * .5%)`);
+        index++;
         fragment.append(word);
       });
       node.replaceWith(fragment);
