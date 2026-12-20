@@ -682,7 +682,7 @@ strong {
   background-size: 22px 22px;
 }
 
-/* Projekternes prikker ligger fast i vinduet, så de står stille, mens karrusellen scroller.
+/* Projekternes prikker ligger fast i vinduet, så de står stille, mens kortene scroller.
    clip-path holder det faste lag inden for sektionen. */
 .projects,
 .case-results {
@@ -782,11 +782,25 @@ strong {
   filter: none;
 }
 
+/* Forsidens projekter: to kort ved siden af hinanden og ét bredt kort nederst. */
+.project-grid {
+  width: min(calc(100% - 2 * var(--gutter)), 1058px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 30px;
+}
+
 .project-card {
   position: relative;
-  width: min(82%,1058px);
+  display: flex;
+  flex-direction: column;
   background: var(--card);
   border: 1px solid var(--border);
+}
+
+.project-card--wide {
+  grid-column: 1 / -1;
 }
 
 /* Billedet er et link til casesiden. "Læs mere" er det link, tastatur og skærmlæser bruger,
@@ -798,32 +812,23 @@ strong {
 .project-card__image {
   display: block;
   aspect-ratio: 1058 / 501;
-  max-height: 64vh;
-  max-height: 64svh;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   background: var(--card);
+}
+
+/* Det brede kort viser et lavere udsnit af skærmbilledet, så det ikke fylder dobbelt så meget i højden. */
+.project-card--wide .project-card__image {
+  aspect-ratio: 1058 / 400;
 }
 
 .project-card__image img {
   width: 100%;
 }
 
-/* Leaves room for the next card to peek up below: the whole card narrows with the image, so the
-   screenshot keeps its proportions. At least 560 px wide; below that the peek gets smaller instead.
-   Very low screens keep the larger image. */
-@media (min-height: 591px) {
-  .project-card {
-    width: min(82%, 1058px, max(560px, calc((var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - var(--caption-space, 120px)) * 1058 / 501)));
-  }
-
-  .project-card__image {
-    max-height: none;
-  }
-}
-
 .project-card__caption {
   position: relative;
+  flex: 1;
   background: var(--card);
   min-height: 114px;
   padding: 22px 30px;
@@ -831,6 +836,15 @@ strong {
   align-items: center;
   justify-content: space-between;
   gap: var(--gap);
+}
+
+/* De to halve kort har titel over knapperne, så teksten har plads i den smalle bredde.
+   På mindre skærme står titlen over knapperne i alle kort (se media queries nedenfor). */
+@media (min-width:1081px) {
+  .project-card:not(.project-card--wide) .project-card__caption {
+    flex-direction: column;
+    align-items: start;
+  }
 }
 
 .project-card__caption p {
@@ -852,10 +866,7 @@ strong {
   font-size: .875rem;
 }
 
-/* Ligger over det fastgjorte panel, når knappen trækkes op mod sidste kort. */
 .projects__cta {
-  position: relative;
-  z-index: 2;
   text-align: center;
   padding: 120px var(--gutter) 98px;
 }
@@ -1119,9 +1130,8 @@ address span + span {
     flex-direction: column;
   }
 
-  /* The stacked caption is taller, so the image leaves more room for the next card. */
-  .project-card {
-    --caption-space: 165px;
+  .project-grid {
+    gap: 20px;
   }
 
   .about__body {
@@ -1403,8 +1413,10 @@ address span + span {
     font-size: .875rem;
   }
 
-  .project-card {
-    width: min(100%,430px);
+  .project-grid {
+    width: min(calc(100% - 2 * var(--gutter)), 430px);
+    grid-template-columns: 1fr;
+    gap: 40px;
   }
 
   /* Skitsen må ikke give vandret scroll på smalle skærme. */
@@ -1418,7 +1430,8 @@ address span + span {
     bottom: 55%;
   }
 
-  .project-card__image {
+  .project-card__image,
+  .project-card--wide .project-card__image {
     aspect-ratio: 362 / 375;
     max-height: 53svh;
   }
@@ -1615,17 +1628,11 @@ address span + span {
   }
 }
 
-/* Mobile: a smaller peek, and the image shrinks so the next card still shows on low phones. */
+/* Mobile (case results): a smaller peek, so the next card still shows on low phones. */
 @media (max-width:700px) and (min-height:591px) {
   .project-showcase {
     --project-gap: 64px;
     --project-peek: 56px;
-  }
-
-  /* The image keeps the card's full width and is cropped at the bottom, like the original mobile design. */
-  .project-card__image {
-    width: 100%;
-    max-height: min(53svh, calc(var(--project-height) - 2 * (var(--project-gap) + var(--project-peek)) - 210px));
   }
 }
 

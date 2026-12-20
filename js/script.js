@@ -124,7 +124,7 @@ window.addEventListener('pageshow', event => {
   if (event.persisted && document.body.classList.contains('menu-open')) setMenu(false);
 });
 
-// Each showcase (homepage projects, case results) is a column of cards.
+// Each showcase (case results) is a column of cards.
 // When every card fits in the view, the showcase becomes a pinned stack: each panel sticks below the header,
 // and the next card slides up over the previous one (see .project-showcase[data-stack] in style.css).
 // Otherwise (reduced motion, large text or zoom) the cards simply scroll with the page.
@@ -133,8 +133,6 @@ const allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)')
 function setupShowcase(showcase) {
   const markers = [...showcase.querySelectorAll('[data-project-marker]')];
   const panels = markers.map(marker => marker.nextElementSibling);
-  // Only the homepage has a call to action directly after the showcase.
-  const cta = showcase.nextElementSibling?.matches('.projects__cta') ? showcase.nextElementSibling : null;
   let cards = [];
   let stacked = false;
 
@@ -175,12 +173,6 @@ function setupShowcase(showcase) {
       const offset = Number.parseFloat(getComputedStyle(panels[index]).paddingTop);
       marker.style.scrollMarginTop = !stacked && card.fits ? `${(viewHeight - card.height) / 2 - offset}px` : '';
     });
-    if (cta) {
-      // Træk knappen op over den tomme plads under sidste kort, så afstanden følger CSS'ens padding.
-      const lastPanel = panels[panels.length - 1];
-      const emptySpace = (lastPanel.clientHeight - lastPanel.firstElementChild.offsetHeight) / 2;
-      cta.style.marginTop = cards.at(-1).fits ? `-${Math.max(0, emptySpace)}px` : '';
-    }
     updateShowcase();
   }
 
