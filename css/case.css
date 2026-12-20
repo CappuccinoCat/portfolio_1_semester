@@ -982,7 +982,7 @@
   }
 
   .case-results__intro {
-    padding-block: 98px 80px;
+    padding-block: 70px 80px;
   }
 
   .case-results__intro p {
@@ -1020,7 +1020,7 @@
 
   .result-card__text p {
     margin-top: 24px;
-    font-size: 1rem;
+    font-size: 0.775rem;
     line-height: 1.5;
   }
 
