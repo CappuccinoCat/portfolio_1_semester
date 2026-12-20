@@ -1,6 +1,6 @@
 /* Case-study pages. Loaded after style.css, which holds the shared tokens and components.
    The first part contains reusable case components. The last part only places each case's screenshots. */
-/* Back link: "Alle projekter" with a left arrow */
+/* Arrow links: "Alle projekter", "Forrige projekt" and "Næste projekt" */
 .text-link--back {
   gap: 8px;
   padding-block: 20px;
@@ -454,7 +454,11 @@
   line-height: 1.444;
 }
 
-.case-reflection .text-link--back {
+.case-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 64px;
   margin-top: 45px;
 }
 
@@ -772,7 +776,11 @@
     line-height: 1.43;
   }
 
-  .case-reflection .text-link--back {
+  .case-pager {
+    column-gap: 32px;
+  }
+
+  .case-pager .text-link--back {
     font-size: 1.125rem;
     line-height: 1.444;
   }
@@ -1004,7 +1012,7 @@
     height: 26px;
   }
 
-  .case-reflection .text-link--back {
+  .case-pager {
     margin-top: 63px;
   }
 
