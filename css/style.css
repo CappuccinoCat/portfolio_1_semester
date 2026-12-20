@@ -817,10 +817,26 @@ strong {
   grid-column: 1 / -1;
 }
 
-/* Billedet er et link til casesiden med eget navn (aria-label i HTML).
-   "Læs mere" er det link, tastaturet bruger, så billedlinket er taget ud af tab-rækkefølgen (tabindex="-1"). */
 .project-card__media {
   display: block;
+}
+
+/* Hele kortet er klikbart: "Se casen" er kortets eneste link, og dets ::before dækker hele kortet.
+   Kortet (position: relative) er derfor det, ::before placeres i forhold til. */
+.project-card__link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Fokusrammen står om hele kortet i stedet for kun om linkteksten. */
+.project-card__link:focus-visible {
+  outline: none;
+}
+
+.project-card__link:focus-visible::before {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
 }
 
 .project-card__image {
@@ -841,7 +857,6 @@ strong {
 }
 
 .project-card__caption {
-  position: relative;
   flex: 1;
   background: var(--card);
   min-height: 114px;
@@ -852,8 +867,8 @@ strong {
   gap: var(--gap);
 }
 
-/* De to halve kort har titel over knapperne, så teksten har plads i den smalle bredde.
-   På mindre skærme står titlen over knapperne i alle kort (se media queries nedenfor). */
+/* De to halve kort har titel over linket, så teksten har plads i den smalle bredde.
+   På mindre skærme står titlen over linket i alle kort (se media queries nedenfor). */
 @media (min-width:1081px) {
   .project-card:not(.project-card--wide) .project-card__caption {
     flex-direction: column;
@@ -868,10 +883,9 @@ strong {
 .project-card__actions {
   display: flex;
   align-items: center;
-  gap: 28px;
 }
 
-/* "Læs mere" stays on one line in narrower cards. */
+/* "Se casen" står på én linje i smalle kort. */
 .project-card__actions .text-link {
   white-space: nowrap;
 }
@@ -1490,19 +1504,6 @@ address {
   .project-card__caption p {
     font-size: .875rem;
     line-height: 1.43;
-  }
-
-  .project-card__actions {
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    gap: clamp(12px,8vw,47px);
-    flex-wrap: wrap;
-  }
-
-  .project-card__actions .button {
-    min-height: 40px;
-    padding: 8px 26px;
-    font-size: .875rem;
   }
 
   .projects__cta {
