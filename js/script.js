@@ -144,11 +144,14 @@ function setupShowcase(showcase) {
   const markers = [...showcase.querySelectorAll('[data-project-marker]')];
   const panels = markers.map(marker => marker.nextElementSibling);
   let cards = [];
+  let panelHeights = [];
   let stacked = false;
+  let queued = false;
 
   const clamp = value => Math.min(1, Math.max(0, value));
 
   function updateShowcase() {
+    queued = false;
     if (!stacked || document.body.classList.contains('menu-open')) return;
     // Kortene står fast lige under headeren.
     const viewTop = Math.max(0, header.getBoundingClientRect().bottom);
@@ -156,14 +159,22 @@ function setupShowcase(showcase) {
     // The markers stay in the normal page flow, so they show where the panels would be without sticky.
     const covered = markers.map((marker, index) => {
       if (index === 0) return 0;
-      const previousHeight = panels[index - 1].offsetHeight;
+      const previousHeight = panelHeights[index - 1];
       return clamp((viewTop + previousHeight - marker.getBoundingClientRect().top) / previousHeight);
     });
     panels.forEach((panel, index) => {
       // Alle kort efter dette tæller med, så de nederste kort i bunken ligger længst tilbage.
-      const stack = covered.slice(index + 1).reduce((sum, value) => sum + value, 0);
-      panel.style.setProperty('--stack', stack.toFixed(3));
+      const stack = covered.slice(index + 1).reduce((sum, value) => sum + value, 0).toFixed(3);
+      // Kun kort, hvis værdi har ændret sig, opdateres, så browseren ikke skal beregne alle kort forfra.
+      if (panel.style.getPropertyValue('--stack') !== stack) panel.style.setProperty('--stack', stack);
     });
+  }
+
+  // Højst én opdatering pr. frame, lige før browseren tegner.
+  function queueShowcaseUpdate() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(updateShowcase);
   }
 
   // Ved stor tekst eller zoom skal også den nederste del af kortet kunne nås.
@@ -175,6 +186,8 @@ function setupShowcase(showcase) {
     });
     stacked = allowMotion.matches && cards.every(card => card.fits);
     showcase.toggleAttribute('data-stack', stacked);
+    // Panelernes højde ændrer sig kun ved resize, så den måles her og ikke ved hver scroll.
+    panelHeights = panels.map(panel => panel.offsetHeight);
     if (!stacked) panels.forEach(panel => panel.style.removeProperty('--stack'));
     // Links to a marker (e.g. #mokkabar) place the card in the middle of the view.
     // In the stack, each marker is exactly where its card is in place, so the normal scroll padding is enough.
@@ -198,7 +211,7 @@ function setupShowcase(showcase) {
 
   const panelSizes = new ResizeObserver(updateShowcaseLayout);
   panels.forEach(panel => panelSizes.observe(panel));
-  window.addEventListener('scroll', updateShowcase, { passive: true });
+  window.addEventListener('scroll', queueShowcaseUpdate, { passive: true });
   window.addEventListener('resize', updateShowcaseLayout);
   window.addEventListener('pageshow', updateShowcaseLayout);
   allowMotion.addEventListener('change', updateShowcaseLayout);

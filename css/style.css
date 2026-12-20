@@ -766,16 +766,34 @@ strong {
   padding-block: 0;
 }
 
+/* Kortet ligger i sit eget lag (will-change), så det kan skubbes og skaleres under scroll uden at blive tegnet forfra. */
 .project-showcase[data-stack] .project-panel > * {
+  position: relative;
   transform-origin: 50% 0;
   transform: translateY(calc(var(--stack, 0) * var(--stack-step) * -1)) scale(calc(1 - var(--stack, 0) * .05));
-  filter: brightness(calc(1 - var(--stack, 0) * .08));
+  will-change: transform;
+}
+
+/* Kort længere nede i bunken bliver mørkere. Et sort lag med opacity giver samme resultat som filter: brightness(),
+   men er langt billigere at ændre for hver frame, især på telefoner. */
+.project-showcase[data-stack] .project-panel > *::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: calc(var(--stack, 0) * .08);
+  pointer-events: none;
+  will-change: opacity;
 }
 
 /* A card with keyboard focus is always fully clear. */
 .project-showcase[data-stack] .project-panel:has(:focus-visible) > * {
   transform: none;
-  filter: none;
+}
+
+.project-showcase[data-stack] .project-panel:has(:focus-visible) > *::after {
+  opacity: 0;
 }
 
 /* Forsidens projekter: to kort ved siden af hinanden og ét bredt kort nederst. */
