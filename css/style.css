@@ -1384,7 +1384,7 @@ address {
   .hero__inner {
     display: block;
     width: calc(100% - 36px);
-    padding-block: 113px 0;
+    padding-block: 97px 0;
   }
 
   .hero__copy {
@@ -1457,7 +1457,7 @@ address {
   }
 
   .services .info-box p {
-    font-size: .965rem;
+    font-size: .885rem;
   }
 
   .services .info-box .info-box__proof {
@@ -1595,22 +1595,34 @@ address {
     padding: 45px var(--gutter) 0;
   }
 
-  .contact__form {
-    padding: 0 var(--gutter) 55px;
+  #contact-title {
+    font-size: 1.675rem;
   }
 
+  .contact__form {
+    padding: 0 var(--gutter) 32px;
+  }
+
+  /* Mail og telefon står lige under formularen på den lyse baggrund. Kun profillinks står i den mørke boks. */
   .contact__details {
+    display: contents;
+  }
+
+  .contact__details address {
     order: 1;
     align-items: center;
     text-align: center;
-    gap: 24px;
-    padding: 35px var(--gutter);
-    background: var(--footer);
-    color: var(--footer-text);
+    padding: 0 var(--gutter) 48px;
   }
 
-  /* Profil- og kontaktlinks står på footerfarven på mobil og får derfor footerens fokusfarve. */
-  .contact__details :focus-visible {
+  .social-links {
+    order: 2;
+    padding: 35px var(--gutter);
+    background: var(--footer);
+  }
+
+  /* Profillinks står på footerfarven på mobil og får derfor footerens fokusfarve. */
+  .social-links :focus-visible {
     outline-color: var(--footer-text);
   }
 
